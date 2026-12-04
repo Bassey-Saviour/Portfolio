@@ -23,14 +23,33 @@ function formatRelativeTime(isoDate: string): string {
   return `${days}d ago`;
 }
 
-function BookCover({ book }: { book: BookItem }) {
+function getBookCoverCandidates(book: BookItem): string[] {
+  const candidates: string[] = [];
   if (book.cover) {
+    candidates.push(book.cover);
+  }
+  const cleanIsbn = book.isbn?.replace(/[^0-9Xx]/g, "");
+  if (cleanIsbn) {
+    candidates.push(
+      `https://covers.openlibrary.org/b/isbn/${cleanIsbn}-M.jpg?default=false`
+    );
+  }
+  return candidates;
+}
+
+function BookCover({ book }: { book: BookItem }) {
+  const candidates = getBookCoverCandidates(book);
+  const [failedIndex, setFailedIndex] = useState(0);
+  const currentSrc = candidates[failedIndex];
+
+  if (currentSrc) {
     return (
       <img
-        src={book.cover}
+        src={currentSrc}
         alt=""
         loading="lazy"
         decoding="async"
+        onError={() => setFailedIndex((prev) => prev + 1)}
         className="h-full w-full object-cover"
       />
     );
@@ -260,7 +279,7 @@ export default function CurrentlyWidget() {
               hidden={!isActive}
             >
               {isActive && (
-                <div className="animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
+                <div className="animate-[softFadeIn_0.8s_cubic-bezier(0.16,1,0.3,1)_both]">
                   {availableSpotifyViews.length > 1 && (
                     <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1">
                       {availableSpotifyViews.map((view) => {
@@ -271,9 +290,9 @@ export default function CurrentlyWidget() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setSpotifyView(view.id)}
-                            className={`font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                            className={`font-mono text-[10px] font-normal uppercase tracking-[0.12em] transition-colors ${
                               active
-                                ? "text-[#D92D27] underline decoration-[#D92D27] underline-offset-4"
+                                ? "text-[#D92D27] underline decoration-[#D92D27] underline-offset-3 decoration-1"
                                 : "text-[#66645D]/70 hover:text-[#171717]"
                             }`}
                           >
@@ -286,7 +305,7 @@ export default function CurrentlyWidget() {
 
                   {activeSpotifyView === "now" && (
                     <div className="flex items-center gap-4 sm:gap-5">
-                      <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-28">
+                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-40">
                         {primaryTrack.cover && (
                           <img
                             src={primaryTrack.cover}
@@ -299,7 +318,7 @@ export default function CurrentlyWidget() {
                         {primaryTrack.isLivePlaying && (
                           <span
                             aria-hidden="true"
-                            className="absolute bottom-2 left-2 flex h-4 items-end gap-[2px] bg-[#171717]/65 px-1.5 py-1"
+                            className="absolute bottom-2 left-2 flex h-4 items-end gap-[2px] bg-[#171717]/25 px-1.5 py-1"
                           >
                             <i className="h-2 w-[2px] bg-[#F1EFE8] animate-[musicBar_0.8s_ease-in-out_infinite_alternate]" />
                             <i className="h-4 w-[2px] bg-[#F1EFE8] animate-[musicBar_1.1s_ease-in-out_infinite_alternate_0.2s]" />
@@ -314,7 +333,7 @@ export default function CurrentlyWidget() {
                         <h3 className="mt-2 truncate font-display text-2xl font-bold leading-[1.05] tracking-tight text-[#171717] sm:text-3xl">
                           {primaryTrack.title}
                         </h3>
-                        <p className="mt-1 truncate text-sm text-[#66645D]">
+                        <p className="mt-0 truncate text-sm text-[#66645D]">
                           {primaryTrack.subtitle}
                         </p>
                         {primaryTrack.badge && (
@@ -458,7 +477,7 @@ export default function CurrentlyWidget() {
                                 {playlist.trackCount !== null
                                   ? `${playlist.trackCount} tracks`
                                   : "Playlist"}
-                                {playlist.owner ? ` · ${playlist.owner}` : ""}
+                                {playlist.owner ? ` - ${playlist.owner}` : ""}
                               </p>
                             </div>
                             {playlist.url && (
@@ -500,12 +519,15 @@ export default function CurrentlyWidget() {
                         key={book.id}
                         className="flex items-start gap-4 border-b border-[#171717]/10 pb-5 md:border-b-0 md:pb-0"
                       >
-                        <div className="aspect-square w-20 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-24">
-                          <BookCover book={book} />
+                        <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-25">
+                          <BookCover
+                            key={`${book.id}-${book.cover ?? ""}-${book.isbn ?? ""}`}
+                            book={book}
+                          />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.14em]">
-                            <span
+                            {/* <span
                               className={
                                 book.status === "Reading" ||
                                 book.status === "Re-reading"
@@ -514,7 +536,7 @@ export default function CurrentlyWidget() {
                               }
                             >
                               {book.status}
-                            </span>
+                            </span> */}
                             {typeof book.progress === "number" && (
                               <span className="text-[#66645D]">
                                 · {book.progress}%
@@ -568,9 +590,9 @@ export default function CurrentlyWidget() {
           >
             {isActive && (
               <div className="max-w-2xl animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
+                {/* <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
                   {[item.category, item.badge].filter(Boolean).join(" · ")}
-                </p>
+                </p> */}
                 <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
                   {item.title}
                 </h3>
@@ -588,7 +610,7 @@ export default function CurrentlyWidget() {
                     aria-label={`Open link for ${item.title}`}
                     className="mt-3 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
                   >
-                    Open ↗
+                    Github ↗
                   </a>
                 )}
               </div>

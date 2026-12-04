@@ -47,12 +47,12 @@ export default function Footer() {
 
       {/* Quiet typographic signature */}
       <div
-        className="relative flex items-center justify-center select-none py-3 sm:py-5 overflow-hidden w-full max-w-full"
+        className="relative flex items-center justify-center select-none pt-3 sm:pt-5 overflow-hidden w-full max-w-full"
       >
-        <span aria-hidden="true" className="font-display text-[clamp(2.8rem,12vw,11rem)] font-black leading-[0.78] tracking-[-0.06em] text-[#171717]/[0.07]">SAVIOUR</span>
+        <span aria-hidden="true" className="font-display text-[clamp(2.8rem,12vw,11rem)] font-extrabold leading-[0.78] tracking-[-0.06em] text-[#171717]/[0.05]">SAVIOUR</span>
       </div>
 
-      <div className="reveal-on-scroll relative z-10 mt-6 flex flex-col gap-8 border-t border-[#171717]/10 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="reveal-on-scroll relative z-10 mt-6 flex flex-col gap-8 border-t border-[#171717]/10 pt-6 sm:mt-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <a
             href="/"
@@ -105,7 +105,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-1 text-xs font-mono text-[#66645D] sm:text-right">
           <span className="flex items-center gap-2 sm:justify-end">
-            Lagos, NG · {lagosTime || "WAT"}
+            Lagos, NG - {lagosTime || "WAT"}
           </span>
           <span>
             © {new Date().getFullYear()} {personalData.name}
