@@ -34,7 +34,7 @@ const hexToRgb = (hex: string): [number, number, number] => {
 
 export default function CursorGrid({
   cellSize = 50,
-  color = "#E8963C",
+  color = "#D92D27",
   radius = 120,
   falloff = "smooth",
   holdTime = 400,

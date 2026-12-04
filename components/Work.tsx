@@ -161,17 +161,17 @@ export default function Work() {
             }}
             aria-hidden="true"
           >
-            <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-[#F2E9DC] select-none whitespace-nowrap">
+            <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
               PROJECTS
             </span>
           </div>
 
           {/* Reframed header text: sits with crystal clarity in front */}
           <div className="reveal-on-scroll relative z-10 pt-1.5 sm:pt-4">
-            <h2 className="text-2xl min-[360px]:text-3xl sm:text-5xl font-display font-bold text-[#F2E9DC] tracking-tight">
-              Work worth<br /><span className="text-[#E8963C]">opening up.</span>
+            <h2 className="text-2xl min-[360px]:text-3xl sm:text-5xl font-display font-bold text-[#171717] tracking-tight">
+              Work worth<br /><span className="text-[#D92D27]">opening up.</span>
             </h2>
-            <p className="text-[#B8A996] text-xs min-[380px]:text-sm sm:text-base mt-2.5 sm:mt-3 max-w-lg leading-relaxed">
+            <p className="text-[#66645D] text-xs min-[380px]:text-sm sm:text-base mt-2.5 sm:mt-3 max-w-lg leading-relaxed">
               Systems, web interfaces, and network infrastructure.
             </p>
           </div>
@@ -198,13 +198,13 @@ export default function Work() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-[#E8963C]/30 bg-[#17141d]/95 backdrop-blur-md px-4 py-3 text-xs font-mono text-[#F2E9DC] shadow-[0_10px_30px_rgba(0,0,0,0.5)] animate-fade-in"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-[#D92D27]/30 bg-[#E9E6DD]/95 backdrop-blur-md px-4 py-3 text-xs font-mono text-[#171717] shadow-[0_10px_30px_rgba(0,0,0,0.5)] animate-fade-in"
         >
-          <span className="h-2 w-2 rounded-full bg-[#E8963C] animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-[#D92D27] animate-pulse" />
           <span>{toast}</span>
           <button
             onClick={() => setToast(null)}
-            className="ml-2 text-[#B8A996] hover:text-[#F2E9DC] p-0.5 transition-colors cursor-pointer"
+            className="ml-2 text-[#66645D] hover:text-[#171717] p-0.5 transition-colors cursor-pointer"
             aria-label="Dismiss notification"
           >
             ✕

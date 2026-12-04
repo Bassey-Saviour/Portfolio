@@ -24,11 +24,11 @@ export const experienceData: ExperienceItem[] = [
     title: "Telecommunications & Networking Intern",
     dateRange: "Jan–Jun 2025",
     summary:
-      "Sat at the front line of infrastructure and people. When a network issue came in — from an office, a conference room, or the staff residential quarters — traced it back to source in the data room and worked with a supervisor (often coordinating remote access to switches and routers) until resolved. Over six months this expanded into onboarding new employees' and interns' network setups, coordinating with the ISP when faults were upstream, and joining the infrastructure team to maintain and deploy servers.",
+      "Supported the telecommunications team across offices, conference rooms, and staff residences. Traced faults from the report to the data room, worked with a supervisor on switch and router access, and followed each issue through to resolution. The role also included employee onboarding, ISP escalation, and server maintenance work.",
     highlights: [
-      "Improved network reliability for hundreds of end users by configuring and testing enterprise switches/routers via Cisco CLI, following structured field-operations troubleshooting workflows.",
-      "Reduced faults and downtime for 50+ residents in the KBR residential area, logging findings and escalating systemic patterns to senior engineers.",
-      "Compiled incident and maintenance reports from active infrastructure site visits, feeding into the team's continuous-improvement process.",
+      "Configured and tested enterprise switches and routers with Cisco CLI for hundreds of end users.",
+      "Investigated recurring faults affecting more than 50 KBR residents, then logged and escalated the patterns.",
+      "Prepared incident and maintenance reports from infrastructure site visits.",
     ],
     tags: ["Cisco CLI", "PuTTY", "Switch & Router Config", "LAN/WAN Diagnostics", "Data Room Operations", "Server Deployment"],
   },
@@ -38,7 +38,7 @@ export const experienceData: ExperienceItem[] = [
     title: "Lead Product Designer",
     dateRange: "2025–2026",
     summary:
-      "Google Developer Group's Babcock University chapter — a university-wide community open beyond the computing faculty. Led and contributed to design across the chapter's flagship initiatives — Orbit, the BIV Innovation Summit, and Babcock 100 (see Work section) — alongside day-to-day event and community materials.",
+      "Led design for GDG Babcock, a university-wide developer community. Worked across Orbit, BIV Innovation Summit, Babcock 100, and the chapter's everyday event materials.",
     highlights: [
       "Led design across flagship initiatives including Orbit, BIV Innovation Summit 2026, and Babcock 100.",
       "Established community design standards for event branding, presentation decks, and web portals.",
@@ -70,10 +70,10 @@ export const experienceData: ExperienceItem[] = [
     id: "eventnav",
     company: "EventNav",
     title: "Co-Founder & COO",
-    dateRange: "2025-present",
+    dateRange: "2025–present",
     status: "Development Paused",
     summary:
-      "Co-founded EventNav, owning day-to-day operations and driving product decisions — UI/UX direction, feature prioritization, roadmap calls — while balancing this against the founding team's bandwidth across other ventures. Development is currently paused, but the role sharpened how to structure ambiguous, resource-constrained work and translate ideas into decisions a small team can actually execute on.",
+      "Co-founded EventNav and led day-to-day operations, product direction, feature priorities, and roadmap decisions. The project is paused, but the work built a practical habit of turning ambiguous ideas into decisions a small team could act on.",
     highlights: [
       "Defined product architecture and core feature scope for MVP, balancing technical feasibility against launch timelines.",
       "Spearheaded user research and produced Figma interface designs for discovery, ticketing, and interactive venue navigation.",
@@ -87,10 +87,10 @@ export const experienceData: ExperienceItem[] = [
     title: "Graphics Designer",
     dateRange: "May-Jul 2026",
     summary:
-      "Graphic designer for the ministry, including program flyers, youtube tumbnails, birthday flyers and institution branding",
+      "Designed digital and print materials for Imprint Global, including programme flyers, YouTube thumbnails, birthday graphics, and institutional branding.",
     highlights: [
-      "Created and edited high-quality graphics for programs and events",
-      "Produced professional youtube thumbnails, promotional flyers, and presentation slides.",
+      "Created graphics for programmes and events across digital and print formats.",
+      "Produced YouTube thumbnails, promotional flyers, and presentation slides.",
       "Designed and maintained the ministry's visual identity across digital and print platforms.",
     ],
     tags: ["Figma", "Canva", "Graphics Design", "Youtube Thumbnails", "Promotional Flyers", "Design Systems"],

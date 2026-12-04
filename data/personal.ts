@@ -12,11 +12,28 @@ export interface CurrentlyItem {
   badge?: string;
   url?: string;
   details?: string;
+  cover?: string;
+}
+
+export interface BookItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  author: string;
+  status: "Reading" | "Up Next" | "Finished" | "Re-reading";
+  genre?: string;
+  year?: number | string;
+  isbn?: string;
+  cover?: string;
+  url?: string;
+  note?: string;
+  progress?: number;
 }
 
 export interface CurrentlyConfig {
   lastUpdated: string;
   items: CurrentlyItem[];
+  books?: BookItem[];
 }
 
 export interface PersonalInfo {
@@ -57,7 +74,8 @@ export const personalData: PersonalInfo = {
   badge: "Available for NYSC / Roles · Lagos",
   location: "Lagos, Nigeria",
   education: {
-    degree: "B.Sc. Computer Science", honor: "First Class Honours",
+    degree: "B.Sc. Computer Science",
+    honor: "First Class Honours",
     field: "Computer Science & Systems Infrastructure",
   },
   about: {
@@ -67,7 +85,8 @@ export const personalData: PersonalInfo = {
     ],
   },
   contact: {
-    email: "basseysaviour230@gmail.com", // [TODO: confirm preferred contact email]
+    email: "basseysaviour230@gmail.com",
+    phone: "+234 906 723 5713",
     location: "Lagos, Nigeria",
     socials: [
       {
@@ -78,7 +97,7 @@ export const personalData: PersonalInfo = {
       },
       {
         label: "LinkedIn",
-        url: "https://www.linkedin.com/in/saviour-bassey1/",
+        url: "https://www.linkedin.com/in/saviour-bassey-323061330",
         icon: "linkedin",
         isExternal: true,
       },
@@ -91,8 +110,8 @@ export const personalData: PersonalInfo = {
   },
   cv: {
     fileName: "Saviour_Bassey_CV.pdf",
-    downloadUrl: "#contact", // [TODO: upload real PDF to /public/Saviour_Bassey_CV.pdf]
-    lastUpdated: "2025",
+    downloadUrl: "/Saviour_Bassey_CV.pdf",
+    lastUpdated: "2026",
   },
   currently: {
     lastUpdated: "Sept 2026",
@@ -101,18 +120,18 @@ export const personalData: PersonalInfo = {
         id: "listening",
         category: "Listening",
         title: "Higher",
-        subtitle: "Burna Boy — I Told Them...",
-        badge: "Heavy Rotation",
+        subtitle: "Burna Boy",
+        badge: "I Told Them...",
         url: "https://open.spotify.com",
-        details: "Afrobeats with crisp brass arrangements and driving rhythmic clarity",
+        cover: "/rotation/higher.svg",
       },
       {
         id: "reading",
         category: "Reading",
-        title: "Designing Data-Intensive Applications",
-        subtitle: "Martin Kleppmann",
-        badge: "Chapter 7: Transactions",
-        details: "Reliability, partition tolerance, and maintainability in distributed systems",
+        title: "The Kremlin Conspiracy",
+        subtitle: "A Novel",
+        badge: "Joel C. Rosenberg",
+        cover: "/rotation/designing-data.svg",
       },
       {
         id: "building",
@@ -120,7 +139,8 @@ export const personalData: PersonalInfo = {
         title: "Trace Lines & System Ergonomics",
         subtitle: "Custom network diagram topology & Next.js 16 architectures",
         badge: "In Active Dev",
-        details: "Bridging physical data room diagnostics to clean browser interfaces",
+        details:
+          "Bridging physical data room diagnostics to clean browser interfaces",
       },
       {
         id: "exploring",
@@ -128,7 +148,34 @@ export const personalData: PersonalInfo = {
         title: "Wireshark & Packet Tracing",
         subtitle: "Low-level protocol analysis & BGP routing mechanics",
         badge: "Deep Dive",
-        details: "Hands-on analysis from Cisco switches to remote core gateways",
+        details:
+          "Hands-on analysis from Cisco switches to remote core gateways",
+      },
+    ],
+    books: [
+      {
+        id: "kremlin-conspiracy",
+        title: "The Kremlin Conspiracy",
+        subtitle: "A Novel",
+        author: "Joel C. Rosenberg",
+        status: "Reading",
+        genre: "Political Thriller",
+        year: 2018,
+        isbn: "978-1496406170",
+        note: "Fast-paced geopolitics and intelligence tradecraft.",
+      },
+      {
+        id: "designing-data-intensive",
+        title: "Designing Data-Intensive Applications",
+        subtitle: "Reliable, Scalable, and Maintainable Systems",
+        author: "Martin Kleppmann",
+        status: "Re-reading",
+        genre: "Systems Engineering",
+        year: 2017,
+        isbn: "978-1449373320",
+        cover: "/rotation/designing-data.svg",
+        url: "https://dataintensive.net",
+        note: "My go-to reference for replication, consensus, and distributed state.",
       },
     ],
   },

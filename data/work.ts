@@ -47,9 +47,9 @@ export const workData: WorkItem[] = [
         type: "github",
       },
       secondary: {
-        label: "Download App",
-        url: "https://github.com/Bassey-Saviour",
-        type: "download",
+        label: "Project Specs",
+        url: "https://github.com/Bayes-vest",
+        type: "external",
       },
     },
   },

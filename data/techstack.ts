@@ -18,7 +18,7 @@ export const techStackData: TechTool[] = [
   {
     name: "Next.js",
     category: "Fullstack React Framework",
-    color: "#F2E9DC",
+    color: "#171717",
     bg: "rgba(242,233,220,.08)",
     type: "next",
     proficiency: 90,
@@ -68,7 +68,7 @@ export const techStackData: TechTool[] = [
   {
     name: "Shadcn UI",
     category: "Accessible Component System",
-    color: "#F2E9DC",
+    color: "#171717",
     bg: "rgba(242,233,220,.08)",
     type: "shadcn",
     proficiency: 90,
@@ -257,7 +257,7 @@ export const techStackData: TechTool[] = [
   {
     name: "GitHub",
     category: "Code Collaboration & CI/CD",
-    color: "#F2E9DC",
+    color: "#171717",
     bg: "rgba(242,233,220,.08)",
     type: "github",
     proficiency: 86,
@@ -287,7 +287,7 @@ export const techStackData: TechTool[] = [
   {
     name: "Vercel",
     category: "Edge Deployment & Hosting",
-    color: "#F2E9DC",
+    color: "#171717",
     bg: "rgba(242,233,220,.08)",
     type: "vercel",
     proficiency: 86,

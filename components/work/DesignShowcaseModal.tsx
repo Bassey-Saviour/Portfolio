@@ -75,18 +75,18 @@ export default function DesignShowcaseModal({
   }, []);
 
   // Horizontal mouse-wheel scrolling for the filmstrip
-  useEffect(() => {
-    const el = thumbnailsRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (e.deltaY !== 0) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY;
-      }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [slides.length]);
+  // useEffect(() => {
+  //   const el = thumbnailsRef.current;
+  //   if (!el) return;
+  //   const onWheel = (e: WheelEvent) => {
+  //     if (e.deltaY !== 0) {
+  //       e.preventDefault();
+  //       el.scrollLeft += e.deltaY;
+  //     }
+  //   };
+  //   el.addEventListener("wheel", onWheel, { passive: false });
+  //   return () => el.removeEventListener("wheel", onWheel);
+  // }, [slides.length]);
 
   const scrollThumbnailIntoView = (idx: number) => {
     if (!thumbnailsRef.current) return;
@@ -151,18 +151,18 @@ export default function DesignShowcaseModal({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl max-h-[92vh] my-auto flex flex-col rounded-2xl sm:rounded-3xl border border-[#F2E9DC]/15 bg-[#14121a]/95 backdrop-blur-2xl shadow-[0_30px_100px_rgba(0,0,0,0.9)] overflow-hidden"
+          className="relative w-full max-w-4xl max-h-[92vh] my-auto flex flex-col rounded-2xl sm:rounded-3xl border border-[#171717]/15 bg-[#E9E6DD]/95 backdrop-blur-2xl shadow-[0_30px_100px_rgba(0,0,0,0.9)] overflow-hidden"
         >
           {/* Modal Header */}
-          <div className="flex items-center justify-between border-b border-[#F2E9DC]/[0.08] px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between border-b border-[#171717]/[0.08] px-5 py-4 sm:px-6">
             <div>
-              <h3 className="font-display font-semibold text-lg sm:text-xl text-[#F2E9DC]">
+              <h3 className="font-display font-semibold text-lg sm:text-xl text-[#171717]">
                 {item.title}
               </h3>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-[#F2E9DC]/80">
+              <span className="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-sans font-medium text-[#171717]/80">
                 {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
               </span>
 
@@ -170,7 +170,7 @@ export default function DesignShowcaseModal({
                 type="button"
                 onClick={() => setIsZoomed(true)}
                 title="Expand Artwork"
-                className="h-8 w-8 rounded-full border border-white/10 bg-white/[0.05] text-[#B8A996] hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-white/10 bg-white/[0.05] text-[#66645D] hover:text-black/70 hover:border-white/70 hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Enlarge artwork view"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -182,7 +182,7 @@ export default function DesignShowcaseModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close design showcase"
-                className="h-8 w-8 rounded-full border border-white/10 bg-white/[0.05] text-[#B8A996] hover:text-white hover:bg-white/10 flex items-center justify-center text-sm transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full  border border-white/10 bg-white/[0.05] text-[#66645D] hover:text-[#D92D27] hover:bg-white/10 hover:font-bold hover:border-2xl hover:border-[#D92D27] flex items-center justify-center transition-colors cursor-pointer"
               >
                 ✕
               </button>
@@ -195,7 +195,7 @@ export default function DesignShowcaseModal({
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[4/3] sm:aspect-[16/10] md:h-[46vh] max-h-[500px] w-full rounded-2xl overflow-hidden bg-[#0d0b12] border border-white/[0.08] flex items-center justify-center group/viewer select-none shadow-[inset_0_2px_24px_rgba(0,0,0,0.7)]"
+              className="relative aspect-[4/3] sm:aspect-[16/10] md:h-[46vh] max-h-[500px] w-full rounded-2xl overflow-hidden bg-[#E4E1D8] border border-white/[0.08] flex items-center justify-center group/viewer select-none shadow-[inset_0_2px_24px_rgba(0,0,0,0.7)]"
             >
               {/* Dynamic ambient color glow from flyer itself */}
               <Image
@@ -224,7 +224,7 @@ export default function DesignShowcaseModal({
               </div>
 
               {/* Slide Counter on stage for mobile */}
-              <span className="sm:hidden absolute bottom-3 right-3 z-10 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-[#F2E9DC]/80 border border-white/10">
+              <span className="sm:hidden absolute bottom-3 right-3 z-10 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-[#171717]/80 border border-white/10">
                 {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
               </span>
 
@@ -239,8 +239,8 @@ export default function DesignShowcaseModal({
                   disabled={!canGoPrev}
                   aria-label="Previous artwork"
                   className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full backdrop-blur-xl border transition-all duration-200 shadow-xl ${canGoPrev
-                    ? "bg-[#100f14]/85 text-[#F2E9DC] hover:text-[#E8963C] border-white/15 hover:border-[#E8963C]/50 hover:scale-105 active:scale-95 cursor-pointer"
-                    : "bg-[#100f14]/30 text-[#F2E9DC]/20 border-white/5 cursor-not-allowed opacity-30"
+                    ? "bg-[#F1EFE8]/85 text-[#171717] hover:text-[#D92D27] border-white/15 hover:border-[#D92D27]/50 hover:scale-105 active:scale-95 cursor-pointer"
+                    : "bg-[#F1EFE8]/30 text-[#171717]/20 border-white/5 cursor-not-allowed opacity-30"
                     }`}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -260,8 +260,8 @@ export default function DesignShowcaseModal({
                   disabled={!canGoNext}
                   aria-label="Next artwork"
                   className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full backdrop-blur-xl border transition-all duration-200 shadow-xl ${canGoNext
-                    ? "bg-[#100f14]/85 text-[#F2E9DC] hover:text-[#E8963C] border-white/15 hover:border-[#E8963C]/50 hover:scale-105 active:scale-95 cursor-pointer"
-                    : "bg-[#100f14]/30 text-[#F2E9DC]/20 border-white/5 cursor-not-allowed opacity-30"
+                    ? "bg-[#F1EFE8]/85 text-[#171717] hover:text-[#D92D27] border-white/15 hover:border-[#D92D27]/50 hover:scale-105 active:scale-95 cursor-pointer"
+                    : "bg-[#F1EFE8]/30 text-[#171717]/20 border-white/5 cursor-not-allowed opacity-30"
                     }`}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -274,17 +274,17 @@ export default function DesignShowcaseModal({
             {/* Silky Filmstrip Thumbnail Catalog */}
             {slides.length > 1 && (
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#B8A996]/60 px-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#66645D]/60 px-1">
                   <div className="flex items-center gap-2">
-                    <span>Deliverables</span>
-                    <span className="text-[#F2E9DC]/50 font-mono">
+                    {/* <span>Deliverables</span>
+                    <span className="text-[#171717]/50 font-mono">
                       {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
-                    </span>
+                    </span> */}
                   </div>
 
                   {/* Quick scroll arrows for easy end-to-end navigation */}
                   <div className="flex items-center gap-1">
-                    <button
+                    {/* <button
                       type="button"
                       onClick={() => {
                         if (thumbnailsRef.current) {
@@ -293,7 +293,7 @@ export default function DesignShowcaseModal({
                       }}
                       aria-label="Scroll thumbnails left"
                       title="Previous thumbnails"
-                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#E8963C]/40 text-[#B8A996] hover:text-[#F2E9DC] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
+                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#D92D27]/40 text-[#66645D] hover:text-[#171717] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
                     >
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M15 19l-7-7 7-7" />
@@ -308,18 +308,18 @@ export default function DesignShowcaseModal({
                       }}
                       aria-label="Scroll thumbnails right"
                       title="Next thumbnails"
-                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#E8963C]/40 text-[#B8A996] hover:text-[#F2E9DC] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
+                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#D92D27]/40 text-[#66645D] hover:text-[#171717] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
                     >
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 5l7 7-7 7" />
                       </svg>
-                    </button>
+                    </button> */}
                   </div>
                 </div>
 
                 <div
                   ref={thumbnailsRef}
-                  className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto px-2 py-2.5 scroll-px-2 no-scrollbar scroll-smooth"
+                  className="flex items-center gap-2.5 sm:gap-2.5 overflow-x-auto px-2 py-2.5 scroll-px-2 scrollbar-thin scrollbar-thumb-black/85 scroll-smooth"
                 >
                   {slides.map((slide, idx) => {
                     const isActive = idx === activeIndex;
@@ -332,7 +332,7 @@ export default function DesignShowcaseModal({
                           scrollThumbnailIntoView(idx);
                         }}
                         className={`group/thumb relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-all duration-200 cursor-pointer ${isActive
-                          ? "border-[#E8963C] ring-2 ring-[#E8963C]/40 scale-[1.03] shadow-[0_4px_16px_rgba(232,150,60,0.25)]"
+                          ? "border-[#D92D27] ring-2 ring-[#D92D27]/40 scale-[1.03] shadow-[0_4px_16px_rgba(232,150,60,0.25)]"
                           : "border-white/10 hover:border-white/30 opacity-60 hover:opacity-100"
                           }`}
                       >
@@ -349,9 +349,9 @@ export default function DesignShowcaseModal({
                             : "bg-black/40 group-hover/thumb:bg-transparent"
                             }`}
                         />
-                        <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 py-0.2 text-[9px] font-mono text-[#F2E9DC]/90 border border-white/10">
+                        {/* <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 py-0.2 text-[9px] font-mono text-[#171717]/90 border border-white/10">
                           {formatIdx(idx + 1)}
-                        </span>
+                        </span> */}
                       </button>
                     );
                   })}
@@ -360,38 +360,38 @@ export default function DesignShowcaseModal({
             )}
 
             {/* Narrative & Contribution Breakdown */}
-            <div className="rounded-2xl border border-[#F2E9DC]/[0.08] bg-white/[0.02] p-4 sm:p-5 space-y-3">
+            <div className="rounded-2xl border border-[#171717]/[0.08] bg-white/[0.02] p-4 sm:p-5 space-y-3">
               <div>
-                <h4 className="font-display font-semibold text-base sm:text-lg text-[#F2E9DC]">
+                <h4 className="font-display font-semibold text-base sm:text-lg text-[#171717]">
                   {activeSlide.title}
                 </h4>
               </div>
-              <p className="text-xs sm:text-sm text-[#B8A996] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#66645D] leading-relaxed">
                 {activeSlide.description}
               </p>
-              {activeSlide.tags && (
+              {/* {activeSlide.tags && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {activeSlide.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-block rounded-md bg-white/[0.04] border border-white/[0.06] text-[10.5px] font-mono text-[#B8A996]/75 px-2.5 py-0.5 pointer-events-none select-none"
+                      className="inline-block rounded-md bg-white/[0.04] border border-white/[0.06] text-[10.5px] font-mono text-[#66645D]/75 px-2.5 py-0.5 pointer-events-none select-none"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              )}
+              )} */}
             </div>
           </div>
 
           {/* Modal Footer Actions */}
-          <div className="flex items-center justify-between border-t border-[#F2E9DC]/[0.08] px-5 py-3.5 sm:px-6 bg-[#121017]">
+          <div className="flex items-center justify-between border-t border-[#171717]/[0.08] px-5 py-3.5 sm:px-6 bg-[#F1EFE8]">
             {item.links?.secondary ? (
               <a
                 href={item.links.secondary.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/ext inline-flex items-center gap-2 text-xs font-mono text-[#F2E9DC] hover:text-[#E8963C] transition-colors"
+                className="group/ext inline-flex items-center gap-2 text-xs font-mono text-[#171717] hover:text-[#D92D27] transition-colors"
               >
                 {item.links.secondary.type === "instagram" ? (
                   <>
@@ -405,10 +405,10 @@ export default function DesignShowcaseModal({
                     <span className="sm:hidden">{item.links.secondary.label}</span>
                   </>
                 )}
-                <IconArrowUpRight className="h-3.5 w-3.5 text-[#E8963C] transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
+                <IconArrowUpRight className="h-3.5 w-3.5 text-[#D92D27] transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
               </a>
             ) : (
-              <span className="text-xs font-mono text-[#B8A996]/60">
+              <span className="text-xs font-mono text-[#66645D]/60">
                 Production Design Archive
               </span>
             )}
@@ -441,9 +441,9 @@ export default function DesignShowcaseModal({
 
             {/* Floating Top Controls */}
             <div className="absolute top-4 sm:top-7 left-4 sm:left-7 right-4 sm:right-7 flex items-center justify-between z-30 pointer-events-none gap-3">
-              <div className="rounded-full bg-black/85 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-xs font-mono text-[#F2E9DC] pointer-events-auto shadow-xl max-w-[calc(100%-3.5rem)] truncate">
+              <div className="rounded-full bg-white/50 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-xs font-sans text-[#171717] pointer-events-auto shadow-xl max-w-[calc(100%-3.5rem)] truncate">
                 <span className="truncate">{activeSlide.title}</span>{" "}
-                <span className="text-[#E8963C] shrink-0">
+                <span className="text-[#D92D27] shrink-0 font-semibold">
                   ({formatIdx(activeIndex + 1)}/{formatIdx(slides.length)})
                 </span>
               </div>
@@ -451,7 +451,7 @@ export default function DesignShowcaseModal({
               <button
                 type="button"
                 onClick={() => setIsZoomed(false)}
-                className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-full bg-black/80 hover:bg-black border border-white/25 hover:border-[#E8963C] text-white flex items-center justify-center text-sm sm:text-base transition-all cursor-pointer shadow-2xl pointer-events-auto hover:scale-105 active:scale-95"
+                className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-full bg-black/80 hover:bg-black border border-white/25 hover:border-[#D92D27] text-white hover:text-[#D92D27] hover:font-bold flex items-center justify-center text-sm sm:text-base transition-all cursor-pointer shadow-2xl pointer-events-auto hover:scale-105 active:scale-95"
                 aria-label="Close zoomed view"
               >
                 ✕
@@ -469,7 +469,7 @@ export default function DesignShowcaseModal({
                   }}
                   disabled={!canGoPrev}
                   className={`absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-black/70 border border-white/15 text-white flex items-center justify-center transition-all ${canGoPrev
-                    ? "hover:border-[#E8963C] hover:text-[#E8963C] cursor-pointer hover:scale-105"
+                    ? "hover:border-[#D92D27] hover:text-[#D92D27] cursor-pointer hover:scale-105"
                     : "opacity-25 cursor-not-allowed"
                     }`}
                   aria-label="Previous image"
@@ -486,7 +486,7 @@ export default function DesignShowcaseModal({
                   }}
                   disabled={!canGoNext}
                   className={`absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-black/70 border border-white/15 text-white flex items-center justify-center transition-all ${canGoNext
-                    ? "hover:border-[#E8963C] hover:text-[#E8963C] cursor-pointer hover:scale-105"
+                    ? "hover:border-[#D92D27] hover:text-[#D92D27] cursor-pointer hover:scale-105"
                     : "opacity-25 cursor-not-allowed"
                     }`}
                   aria-label="Next image"

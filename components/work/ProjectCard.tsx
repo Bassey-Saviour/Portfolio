@@ -43,7 +43,7 @@ function ActionLink({
       case "download":
         return (
           <svg
-            className="w-3.5 h-3.5 text-[#E8963C] transition-transform duration-200 group-hover/link:translate-y-0.5"
+            className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-200 group-hover/link:translate-y-0.5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -59,7 +59,7 @@ function ActionLink({
       case "gallery":
         return (
           <svg
-            className="w-3.5 h-3.5 text-[#E8963C] transition-transform duration-200 group-hover/link:scale-110"
+            className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-200 group-hover/link:scale-110"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -75,7 +75,7 @@ function ActionLink({
       case "live":
       default:
         return (
-          <IconArrowUpRight className="h-3.5 w-3.5 text-[#E8963C] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+          <IconArrowUpRight className="h-3.5 w-3.5 text-[#D92D27] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
         );
     }
   };
@@ -88,8 +88,8 @@ function ActionLink({
         onClick={() => onOpenShowcase(item, 0)}
         className={`group/link inline-flex items-center gap-1.5 py-1 min-h-[36px] text-xs font-mono transition-colors duration-200 cursor-pointer ${
           isPrimary
-            ? "text-[#B8A996] hover:text-[#E8963C]"
-            : "text-[#F2E9DC] hover:text-[#E8963C]"
+            ? "text-[#66645D] hover:text-[#D92D27]"
+            : "text-[#171717] hover:text-[#D92D27]"
         }`}
       >
         {renderIcon()}
@@ -111,15 +111,15 @@ function ActionLink({
         }
         className={`group/link inline-flex items-center gap-1.5 py-1 min-h-[36px] text-xs font-mono transition-colors duration-200 cursor-pointer ${
           isPrimary
-            ? "text-[#B8A996] hover:text-[#E8963C]"
-            : "text-[#F2E9DC] hover:text-[#E8963C]"
+            ? "text-[#66645D] hover:text-[#D92D27]"
+            : "text-[#171717] hover:text-[#D92D27]"
         }`}
       >
         {isPrimary && renderIcon()}
         <span>{link.label}</span>
         {!isPrimary && renderIcon()}
         {isPending && (
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.05] text-[#B8A996]/60">
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.05] text-[#66645D]/60">
             Soon
           </span>
         )}
@@ -135,8 +135,8 @@ function ActionLink({
       rel="noopener noreferrer"
       className={`group/link inline-flex items-center gap-1.5 py-1 min-h-[36px] text-xs font-mono transition-colors duration-200 ${
         isPrimary
-          ? "text-[#B8A996] hover:text-[#E8963C]"
-          : "text-[#F2E9DC] hover:text-[#E8963C]"
+          ? "text-[#66645D] hover:text-[#D92D27]"
+          : "text-[#171717] hover:text-[#D92D27]"
       }`}
     >
       {isPrimary && renderIcon()}
@@ -264,7 +264,7 @@ export default function ProjectCard({
           transformOrigin: "top center",
           willChange: "transform, opacity",
         }}
-        className="spotlight-card group relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#F2E9DC]/[0.07] bg-[#13111a] hover:bg-[#15131e] backdrop-blur-md p-4 min-[380px]:p-5 sm:p-7 lg:p-8 shadow-[0_-12px_44px_rgba(0,0,0,0.55)] hover:shadow-[0_-16px_52px_rgba(0,0,0,0.7)] transition-all duration-500 ease-out"
+        className="spotlight-card group relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#171717]/[0.07] bg-[#E9E6DD] hover:bg-[#E4E1D8] backdrop-blur-md p-4 min-[380px]:p-5 sm:p-7 lg:p-8 shadow-[0_-12px_44px_rgba(0,0,0,0.55)] hover:shadow-[0_-16px_52px_rgba(0,0,0,0.7)] transition-all duration-500 ease-out"
       >
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] lg:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6 lg:gap-8 items-center">
           {/* Left Column: Text & Meta */}
@@ -272,22 +272,22 @@ export default function ProjectCard({
             <div>
               {/* Project Index & Role */}
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <span className="font-mono text-xs sm:text-sm text-[#E8963C]/90 font-medium">
+                <span className="font-mono text-xs sm:text-sm text-[#D92D27]/90 font-medium">
                   0{index + 1}
                 </span>
-                {/* <span className="w-1 h-1 rounded-full bg-[#B8A996]/30" /> */}
-                <span className="text-[10px] min-[360px]:text-[11px] font-mono uppercase tracking-widest text-[#B8A996]/75">
+                {/* <span className="w-1 h-1 rounded-full bg-[#66645D]/30" /> */}
+                <span className="text-[10px] min-[360px]:text-[11px] font-mono uppercase tracking-widest text-[#66645D]/75">
                   {item.roleTag}
                 </span>
               </div>
 
               {/* Title */}
-              <h3 className="font-display font-bold text-xl min-[380px]:text-2xl sm:text-3xl text-[#F2E9DC] group-hover:text-white transition-colors duration-300 tracking-tight mt-2 sm:mt-3">
+              <h3 className="font-display font-bold text-xl min-[380px]:text-2xl sm:text-3xl text-[#171717] group-hover:text-[#D92D27] transition-colors duration-300 tracking-tight mt-2 sm:mt-3">
                 {item.title}
               </h3>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-[#B8A996] leading-relaxed mt-2 sm:mt-2.5 max-w-md transition-colors duration-300 group-hover:text-[#C5B7A6]">
+              <p className="text-xs sm:text-sm text-[#66645D] leading-relaxed mt-2 sm:mt-2.5 max-w-md transition-colors duration-300 group-hover:text-[#3F3E39]">
                 {item.description}
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function ProjectCard({
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="soft-chip px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-mono text-[#B8A996]/80"
+                    className="soft-chip px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-mono text-[#66645D]/80"
                   >
                     {tag}
                   </span>
@@ -308,7 +308,7 @@ export default function ProjectCard({
 
               {/* Action Links */}
               {item.links && (
-                <div className="flex items-center gap-3.5 sm:gap-4 pt-2.5 sm:pt-3 border-t border-[#F2E9DC]/[0.06]">
+                <div className="flex items-center gap-3.5 sm:gap-4 pt-2.5 sm:pt-3 border-t border-[#171717]/[0.06]">
                   <ActionLink
                     link={item.links.primary}
                     item={item}
@@ -333,7 +333,7 @@ export default function ProjectCard({
             onClick={() => {
               if (hasShowcase) onOpenShowcase(0);
             }}
-            className={`order-1 md:order-2 relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#181520] border border-white/[0.05] ${
+            className={`order-1 md:order-2 relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#DFDBD1] border border-[#171717]/10 ${
               hasShowcase ? "cursor-pointer" : ""
             }`}
           >
@@ -349,7 +349,7 @@ export default function ProjectCard({
             {/* Gallery Stack SVG Indicator (clean floating icon directly on media) */}
             {hasShowcase && !isPending && (
               <div
-                className="absolute right-3.5 top-3.5 sm:right-4 sm:top-4 z-10 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#F2E9DC]/80 group-hover:text-[#F2E9DC] group-hover:scale-110 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
+                className="absolute right-3.5 top-3.5 sm:right-4 sm:top-4 z-10 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#171717]/80 group-hover:text-[#171717] group-hover:scale-110 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]"
                 title={`Open gallery (${item.showcaseItems?.length} items)`}
                 aria-label={`Open gallery with ${item.showcaseItems?.length} items`}
               >

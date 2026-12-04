@@ -1,35 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Syne, Caveat } from "next/font/google";
+import { Archivo, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 
-const caveat = Caveat({
-  variable: "--font-handwritten",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["500", "700", "800"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const archivoBody = Archivo({
   variable: "--font-body",
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const robotoMono = Roboto_Mono({
   variable: "--font-mono",
   weight: ["400", "500"],
   subsets: ["latin"],
@@ -61,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1C1712",
+  themeColor: "#F1EFE8",
   width: "device-width",
   initialScale: 1,
 };
@@ -74,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${caveat.variable} ${syne.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} scroll-smooth`}
+      className={`${archivo.variable} ${archivoBody.variable} ${robotoMono.variable} scroll-smooth`}
     >
       <head>
         <script
@@ -91,7 +78,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#1C1712] text-[#F2E9DC] font-body min-h-screen antialiased selection:bg-[#E8963C]/20 selection:text-[#E8963C]">
+      <body className="bg-[#F1EFE8] text-[#171717] font-body min-h-screen antialiased selection:bg-[#D92D27] selection:text-[#F1EFE8]">
         {children}
       </body>
     </html>

@@ -63,27 +63,8 @@ export default function Experience() {
       id="experience"
       className="relative py-16 sm:py-20 md:py-28 lg:py-32 will-change-transform"
     >
-      {/* 1. Hairline Horizon Seam: Delicate, clean gradient rule */}
-      <div
-        className="absolute top-0 left-0 right-0 w-full h-[1px] pointer-events-none z-10"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(232, 150, 60, 0.08) 20%, rgba(242, 233, 220, 0.18) 50%, rgba(232, 150, 60, 0.08) 80%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 2. Very subtle ambient dawn: strictly below the seam, feathers naturally */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-32 pointer-events-none z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 100% at 50% 0%, rgba(232, 150, 60, 0.07) 0%, rgba(232, 150, 60, 0.018) 45%, transparent 80%)",
-        }}
-        aria-hidden="true"
-      />
       <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 items-start">
-        <div className="relative reveal-on-scroll lg:sticky lg:top-28 lg:self-start">
+        <div className="relative reveal-on-scroll lg:sticky lg:top-38 lg:self-start">
           {/* Monumental Watermark: "EXPERIENCE" — Left-aligned flush with header text */}
           <div
             ref={watermarkRef}
@@ -97,52 +78,19 @@ export default function Experience() {
             }}
             aria-hidden="true"
           >
-            <span className="font-display font-black uppercase text-[clamp(3.0rem,13.5vw,7.8rem)] leading-none tracking-[-0.03em] inline-block text-[#F2E9DC] select-none whitespace-nowrap">
+            <span className="font-display font-black uppercase text-[clamp(3.0rem,13.5vw,7.8rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
               EXPERIENCE
             </span>
           </div>
 
           <div className="relative z-10 pt-1.5 sm:pt-4">
-            <span className="section-kicker">Work Experience</span>
-            <h2 className="mt-3 font-display text-3xl min-[360px]:text-4xl sm:text-5xl font-bold tracking-tight text-[#F2E9DC]">
-              Experience,<br /><span className="text-[#4F7CAC]">distilled.</span>
+            <h2 className="font-display text-3xl min-[360px]:text-4xl sm:text-5xl font-bold tracking-tight text-[#171717]">
+              Experience,<br /><span className="text-[#1F3A62]">distilled.</span>
             </h2>
-            <p className="mt-4 sm:mt-5 max-w-xs text-xs min-[380px]:text-sm leading-relaxed text-[#B8A996]">
+            <p className="mt-4 sm:mt-5 max-w-xs text-xs min-[380px]:text-sm leading-relaxed text-[#66645D]">
               My professional journey working in teams and institutions, coupled with my impact.
             </p>
           </div>
-
-          {/* Interactive Quick-Jump Positions Rail (Desktop) */}
-          {/* <div className="hidden lg:flex flex-col gap-2 pt-6 border-t border-[#F2E9DC]/10 mt-8">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#B8A996]/50">
-              Positions held
-            </span>
-            <div className="space-y-2 font-mono text-xs">
-              {experienceData.map((item, idx) => {
-                const isActive = openId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleToggle(item.id)}
-                    className={`group flex items-center gap-2.5 text-left transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "text-[#E8963C] font-medium"
-                        : "text-[#B8A996]/60 hover:text-[#F2E9DC]"
-                    }`}
-                  >
-                    <span className="text-[10px] opacity-70">0{idx + 1}</span>
-                    <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                      {item.company}
-                    </span>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E8963C] shadow-[0_0_6px_rgba(232,150,60,0.6)]" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div> */}
         </div>
 
         <div className="reveal-on-scroll reveal-delay-200 space-y-3">
@@ -154,8 +102,8 @@ export default function Experience() {
                 key={item.id}
                 id={`exp-${item.id}`}
                 className={`scroll-mt-28 overflow-hidden rounded-2xl border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen
-                  ? "border-[#F2E9DC]/18 bg-[#211d28]/75 shadow-[0_20px_50px_rgba(0,0,0,.22)]"
-                  : "border-[#F2E9DC]/[0.07] bg-[#17141d]/35 hover:border-[#F2E9DC]/16 hover:bg-[#211d28]/45"
+                  ? "border-[#171717]/18 bg-[#DEDAD0]/75 shadow-[0_20px_50px_rgba(0,0,0,.22)]"
+                  : "border-[#171717]/[0.07] bg-[#E9E6DD]/35 hover:border-[#171717]/16 hover:bg-[#DEDAD0]/45"
                   }`}
               >
                 <button
@@ -164,19 +112,19 @@ export default function Experience() {
                   aria-expanded={isOpen}
                   className="group flex w-full items-start gap-3 min-[380px]:gap-4 p-4 min-[380px]:p-5 sm:p-6 text-left cursor-pointer focus:outline-none"
                 >
-                  <span className="mt-0.5 font-mono text-[11px] text-[#E8963C] transition-transform duration-300 group-hover:scale-110">
+                  <span className="mt-0.5 font-mono text-[11px] text-[#D92D27] transition-transform duration-300 group-hover:scale-110">
                     0{index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <span className="font-display text-lg min-[380px]:text-xl font-semibold tracking-tight text-[#F2E9DC] sm:text-2xl transition-colors duration-300 group-hover:text-[#F2E9DC]">
+                      <span className="font-display text-lg min-[380px]:text-xl font-semibold tracking-tight text-[#171717] sm:text-2xl transition-colors duration-300 group-hover:text-[#171717]">
                         {item.company}
                       </span>
-                      <span className="font-mono text-[11px] text-[#B8A996]">
+                      <span className="font-mono text-[11px] text-[#66645D]">
                         {item.dateRange}
                       </span>
                     </span>
-                    <span className="mt-1 block text-xs min-[380px]:text-sm text-[#F3B866]">
+                    <span className="mt-1 block text-xs min-[380px]:text-sm text-[#D92D27]">
                       {item.title}
                     </span>
                     <div
@@ -188,16 +136,16 @@ export default function Experience() {
                     >
                       <span
                         id={`exp-teaser-inner-${item.id}`}
-                        className="overflow-hidden block max-w-xl text-xs leading-relaxed text-[#B8A996]"
+                        className="overflow-hidden block max-w-xl text-xs leading-relaxed text-[#66645D]"
                       >
                         {shortSummary}
                       </span>
                     </div>
                   </span>
                   <span
-                    className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#F2E9DC]/10 text-lg text-[#B8A996] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isOpen
-                      ? "rotate-45 bg-[#E8963C] text-[#f8f9fa] border-transparent scale-105 shadow-[0_0_12px_rgba(232,150,60,0.2)]"
-                      : "group-hover:border-[#E8963C]/50 group-hover:text-[#F2E9DC]"
+                    className={`mt-1 flex h-7 w-7 shrink-0 items-center text-sm justify-center rounded-full border border-[#171717]/10 text-[#66645D] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isOpen
+                      ? "rotate-45 bg-[#D92D27] text-[#F1EFE8] border-transparent scale-105 shadow-[0_0_12px_rgba(232,150,60,0.2)]"
+                      : "group-hover:border-[#D92D27]/50 group-hover:text-[#171717]"
                       }`}
                   >
                     +
@@ -211,18 +159,18 @@ export default function Experience() {
                   data-open={isOpen ? "true" : "false"}
                 >
                   <div id={`exp-inner-${item.id}`} className="accordion-inner">
-                    <div className="border-t border-[#F2E9DC]/8 px-4 pb-5 pt-4 min-[380px]:px-5 min-[380px]:pb-6 sm:px-6">
-                      <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#B8A996]">
+                    <div className="border-t border-[#171717]/8 px-4 pb-5 pt-4 min-[380px]:px-5 min-[380px]:pb-6 sm:px-6">
+                      <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#66645D]">
                         {item.summary}
                       </p>
                       <div className="mt-5 grid gap-2 sm:grid-cols-3">
                         {item.highlights.map((highlight) => (
                           <div
                             key={highlight}
-                            className="group/item rounded-xl bg-[#F2E9DC]/4.5 p-3 text-xs leading-relaxed text-[#F2E9DC]/85 transition-all duration-300 hover:bg-[#F2E9DC]/8 hover:-translate-y-0.5"
+                            className="group/item rounded-xl bg-[#171717]/4.5 p-3 text-xs leading-relaxed text-[#171717]/85 transition-all duration-300 hover:bg-[#171717]/8 hover:-translate-y-0.5"
                           >
-                            <span className="mr-1 text-[#E8963C] inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
-                              ↗
+                            <span className="mr-1 text-[#D92D27] inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
+                              *
                             </span>
                             {highlight}
                           </div>
@@ -236,17 +184,17 @@ export default function Experience() {
                               href={sub.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group flex items-center justify-between gap-4 rounded-xl border border-[#F2E9DC]/[0.07] bg-[#100f14]/35 px-4 py-3 transition-all duration-300 hover:border-[#4F7CAC]/45 hover:bg-[#100f14]/60 hover:-translate-y-0.5"
+                              className="group flex items-center justify-between gap-4 rounded-xl border border-[#171717]/[0.07] bg-[#F1EFE8]/35 px-4 py-3 transition-all duration-300 hover:border-[#1F3A62]/45 hover:bg-[#F1EFE8]/60 hover:-translate-y-0.5"
                             >
                               <span>
-                                <span className="block text-sm font-medium text-[#F2E9DC] transition-colors group-hover:text-[#7fa9d7]">
+                                <span className="block text-sm font-medium text-[#171717] transition-colors group-hover:text-[#1F3A62]">
                                   {sub.title}
                                 </span>
-                                <span className="mt-0.5 block text-xs text-[#B8A996]">
+                                <span className="mt-0.5 block text-xs text-[#66645D]">
                                   {sub.description}
                                 </span>
                               </span>
-                              <IconArrowUpRight className="h-4 w-4 shrink-0 text-[#4F7CAC] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                              <IconArrowUpRight className="h-4 w-4 shrink-0 text-[#1F3A62] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                             </a>
                           ))}
                         </div>
@@ -255,7 +203,7 @@ export default function Experience() {
                         {item.tags?.map((tag) => (
                           <span
                             key={tag}
-                            className="soft-chip px-2.5 py-1 text-[10px] font-mono text-[#B8A996]"
+                            className="soft-chip px-2.5 py-1 text-[10px] font-mono text-[#66645D]"
                           >
                             {tag}
                           </span>

@@ -94,6 +94,10 @@ export default function CommandPalette() {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
+      const targetPath = id === "hero" ? "/" : `/${id}`;
+      if (typeof window !== "undefined") {
+        window.history.pushState(null, "", targetPath);
+      }
     }
   };
 
@@ -212,7 +216,7 @@ export default function CommandPalette() {
         id: "proj-bayesvest",
         category: "PROJECTS",
         label: "BayesVest",
-        keywords: ["bayesvest", "fintech", "finance", "quantitative", "algorithm"],
+        keywords: ["bayesvest", "fintech", "finance", "quantitative", "algorithm", "bayesian", "pymc3"],
         icon: (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 17L17 7M7 7h10v10" />
@@ -224,13 +228,13 @@ export default function CommandPalette() {
         },
       },
       {
-        id: "proj-totalenergies",
+        id: "proj-babcock100",
         category: "PROJECTS",
-        label: "TotalEnergies EP Nigeria",
-        keywords: ["totalenergies", "network", "infrastructure", "enterprise", "cisco"],
+        label: "Babcock 100",
+        keywords: ["babcock", "100", "recognition", "platform", "product design", "figma", "student"],
         icon: (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 17L17 7M7 7h10v10" />
           </svg>
         ),
         perform: ({ close }) => {
@@ -239,13 +243,13 @@ export default function CommandPalette() {
         },
       },
       {
-        id: "proj-gdg",
+        id: "proj-orbit",
         category: "PROJECTS",
-        label: "GDG Babcock Community",
-        keywords: ["gdg", "babcock", "community", "google", "brand", "design"],
+        label: "Orbit Tech Summit",
+        keywords: ["orbit", "summit", "event", "branding", "gdg", "babcock", "keynote"],
         icon: (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 17L17 7M7 7h10v10" />
           </svg>
         ),
         perform: ({ close }) => {
@@ -254,10 +258,25 @@ export default function CommandPalette() {
         },
       },
       {
-        id: "proj-devfest",
+        id: "proj-biv",
         category: "PROJECTS",
-        label: "DevFest Lagos 2024",
-        keywords: ["devfest", "lagos", "conference", "identity", "brand"],
+        label: "BIV Innovation Summit 2026",
+        keywords: ["biv", "summit", "accreditation", "passes", "tech operations", "av"],
+        icon: (
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        ),
+        perform: ({ close }) => {
+          scrollToElement("work");
+          close();
+        },
+      },
+      {
+        id: "proj-imprint",
+        category: "PROJECTS",
+        label: "Imprint Global",
+        keywords: ["imprint", "global", "flyers", "brand", "visual design", "graphics", "church"],
         icon: (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 17L17 7M7 7h10v10" />
@@ -288,16 +307,15 @@ export default function CommandPalette() {
       {
         id: "act-download-cv",
         category: "ACTIONS",
-        label: "Download CV",
-        keywords: ["cv", "resume", "download", "pdf"],
+        label: "View / Download Resume",
+        keywords: ["cv", "resume", "download", "pdf", "profile", "view"],
         icon: (
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
         ),
-        perform: ({ close, showToast }) => {
-          scrollToElement("contact");
-          showToast("Navigated to CV / Contact");
+        perform: ({ close }) => {
+          window.open("/resume", "_blank");
           close();
         },
       },
@@ -319,7 +337,7 @@ export default function CommandPalette() {
         keywords: ["linkedin", "connect", "network", "profile"],
         icon: <IconLinkedin className="w-4 h-4" />,
         perform: ({ close }) => {
-          window.open("https://www.linkedin.com/in/saviour-bassey1/", "_blank", "noopener,noreferrer");
+          window.open("https://www.linkedin.com/in/saviour-bassey-323061330", "_blank", "noopener,noreferrer");
           close();
         },
       },
@@ -404,11 +422,11 @@ export default function CommandPalette() {
     >
       {/* Sleek, compact command modal (max-w-[440px]) */}
       <div
-        className="command-dialog-enter relative w-full max-w-[440px] rounded-xl border border-white/[0.12] bg-[#121018]/95 shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_24px_rgba(0,0,0,0.5)] backdrop-blur-2xl overflow-hidden flex flex-col"
+        className="command-dialog-enter relative w-full max-w-[440px] rounded-xl border border-white/[0.12] bg-[#ECEAE3]/95 shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_24px_rgba(0,0,0,0.5)] backdrop-blur-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Bar */}
-        <div className="flex items-center px-4 py-3 border-b border-white/[0.08] bg-[#171420]/50">
+        <div className="flex items-center px-4 py-3 border-b border-white/[0.08] bg-[#E9E6DD]/50">
           <input
             ref={inputRef}
             type="text"
@@ -417,14 +435,14 @@ export default function CommandPalette() {
             onKeyDown={handleInputKeyDown}
             placeholder="Where to?"
             style={{ outline: "none", boxShadow: "none" }}
-            className="w-full bg-transparent text-[13px] sm:text-sm font-normal text-[#F2E9DC] placeholder-[#B8A996]/45 placeholder:text-xs border-none outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 tracking-normal shadow-none"
+            className="w-full bg-transparent text-[13px] sm:text-sm font-normal text-[#171717] placeholder-[#66645D]/45 placeholder:text-xs border-none outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 tracking-normal shadow-none"
           />
 
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-[10px] font-mono text-[#B8A996]/60 hover:text-[#F2E9DC] px-1 py-0.5 rounded cursor-pointer"
+              className="text-[10px] font-mono text-[#66645D]/60 hover:text-[#171717] px-1 py-0.5 rounded cursor-pointer"
             >
               ✕
             </button>
@@ -433,8 +451,8 @@ export default function CommandPalette() {
 
         {/* Toast confirmation */}
         {toastMessage && (
-          <div className="mx-3 mt-2 py-1.5 px-2.5 rounded-lg bg-[#E8963C]/15 border border-[#E8963C]/30 flex items-center gap-2 text-[11px] font-mono text-[#F2E9DC]">
-            <IconCheck className="w-3.5 h-3.5 text-[#E8963C] shrink-0" />
+          <div className="mx-3 mt-2 py-1.5 px-2.5 rounded-lg bg-[#D92D27]/15 border border-[#D92D27]/30 flex items-center gap-2 text-[11px] font-mono text-[#171717]">
+            <IconCheck className="w-3.5 h-3.5 text-[#D92D27] shrink-0" />
             <span className="truncate">{toastMessage}</span>
           </div>
         )}
@@ -446,14 +464,14 @@ export default function CommandPalette() {
         >
           {filteredCommands.length === 0 ? (
             <div className="py-8 px-4 text-center">
-              <p className="text-xs text-[#B8A996]">
+              <p className="text-xs text-[#66645D]">
                 No commands matching &ldquo;{query}&rdquo;
               </p>
             </div>
           ) : (
             Object.entries(groupedCategories).map(([category, items]) => (
               <div key={category} className="mb-1.5 last:mb-0">
-                <div className="px-2.5 pt-2 pb-1 text-[10px] font-mono font-medium tracking-widest text-[#B8A996]/45 uppercase">
+                <div className="px-2.5 pt-2 pb-1 text-[10px] font-mono font-medium tracking-widest text-[#66645D]/45 uppercase">
                   {category}
                 </div>
 
@@ -472,12 +490,12 @@ export default function CommandPalette() {
                         onMouseEnter={() => setActiveId(cmd.id)}
                         onMouseLeave={() => setActiveId(null)}
                         className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-100 cursor-pointer ${isHoveredOrActive
-                          ? "bg-[#221c30] text-[#F2E9DC]"
-                          : "text-[#B8A996] hover:bg-[#1a1725] hover:text-[#F2E9DC]"
+                          ? "bg-[#DEDAD0] text-[#171717]"
+                          : "text-[#66645D] hover:bg-[#E4E1D8] hover:text-[#171717]"
                           }`}
                       >
                         <span
-                          className={`shrink-0 transition-colors ${isHoveredOrActive ? "text-[#E8963C]" : "text-[#B8A996]/70"
+                          className={`shrink-0 transition-colors ${isHoveredOrActive ? "text-[#D92D27]" : "text-[#66645D]/70"
                             }`}
                         >
                           {cmd.icon}
@@ -495,7 +513,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Minimal Footer */}
-        <div className="px-3.5 py-2 bg-[#0c0a10]/80 border-t border-white/[0.06] flex items-center gap-4 text-[9.5px] font-mono tracking-wider text-[#B8A996]/45 select-none">
+        <div className="px-3.5 py-2 bg-[#E9E6DD]/80 border-t border-white/[0.06] flex items-center gap-4 text-[9.5px] font-mono tracking-wider text-[#66645D]/45 select-none">
           <span>↑↓ NAVIGATE</span>
           <span>↵ SELECT</span>
           <span>ESC CLOSE</span>

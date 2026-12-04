@@ -6,76 +6,12 @@ import { IconDownload, IconMail, IconGithub, IconLinkedin } from "./Icons";
 import InteractiveAsterisk from "./hero/InteractiveAsterisk";
 import { useIntro } from "./loading/IntroContext";
 
-// =============================================================================
-// BACKGROUND: Seamless Site Atmosphere & Fluted Glass Columns
-// Harmonized with site-shell: #100f14 base, #E8963C amber & #4F7CAC cobalt blooms
-// =============================================================================
 function HeroAtmosphere() {
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0"
-      style={{
-        maskImage: "linear-gradient(to bottom, black 0%, black 50%, transparent 98%)",
-        WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 50%, transparent 98%)",
-      }}
-    >
-      {/* 1. Base gradient that melts seamlessly into the site-shell #100f14 canvas */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#100f14]/35 via-[#100f14]/10 to-transparent" />
-
-      {/* 2. Top-left warm amber flare (subtly toned down for clean editorial background) */}
-      <div
-        className="absolute -top-32 -left-28 w-[52rem] h-[52rem] rounded-full opacity-20 blur-[160px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(232, 150, 60, 0.08) 0%, rgba(200, 110, 30, 0.03) 40%, transparent 70%)",
-        }}
-      />
-
-      {/* 3. Center-right complementary cobalt bloom (subtly softened) */}
-      <div
-        className="absolute top-1/4 right-[5%] w-[42rem] h-[46rem] rounded-full opacity-15 blur-[160px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(79, 124, 172, 0.06) 0%, rgba(50, 80, 120, 0.02) 45%, transparent 70%)",
-        }}
-      />
-
-      {/* 4. Right side vertical fluted columns — subtle, architectural, melting away before the bottom */}
-      <div
-        className="absolute top-0 right-0 w-full md:w-[54%] lg:w-[45%] h-full flex justify-end opacity-35"
-        style={{
-          maskImage: "linear-gradient(to bottom, black 0%, black 50%, transparent 95%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 50%, transparent 95%)",
-        }}
-      >
-        {[
-          { glow: "from-[#E8963C]/[0.015] to-transparent", border: "border-[#E8963C]/[0.04]" },
-          { glow: "from-[#E8963C]/[0.025] to-transparent", border: "border-[#E8963C]/[0.05]" },
-          { glow: "from-[#E8963C]/[0.04] via-[#E8963C]/[0.015] to-transparent", border: "border-[#E8963C]/[0.06]" },
-          { glow: "from-[#E8963C]/[0.06] via-[#E8963C]/[0.02] to-transparent", border: "border-[#E8963C]/[0.08]" },
-          { glow: "from-[#E8963C]/[0.09] via-[#E8963C]/[0.03] to-transparent", border: "border-[#E8963C]/[0.10]" },
-          { glow: "from-[#E8963C]/[0.12] via-[#E8963C]/[0.04] to-transparent", border: "border-[#E8963C]/[0.12]" },
-        ].map((col, idx) => (
-          <div
-            key={`pillar-${idx}`}
-            className={`relative h-full flex-1 border-l ${col.border} bg-gradient-to-b ${col.glow}`}
-          >
-            {/* Subtle luminous vertical highlight streak */}
-            <div className="absolute top-0 left-0 w-[1px] h-1/2 bg-gradient-to-b from-[#ff9a3d]/15 via-[#E8963C]/05 to-transparent" />
-          </div>
-        ))}
-      </div>
-
-      {/* 5. Delicate noise texture overlay for high-end editorial grain */}
-      <div
-        className="absolute inset-0 opacity-[0.025] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)",
-          backgroundSize: "24px 24px",
-        }}
-      />
+    <div aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
+      <div className="absolute inset-y-0 right-0 hidden w-[38%] bg-[#D92D27] lg:block" />
+      <div className="absolute right-[38%] top-0 hidden h-full w-px bg-[#171717] lg:block" />
+      <div className="absolute bottom-0 left-0 h-px w-full bg-[#171717]/20" />
     </div>
   );
 }
@@ -157,7 +93,7 @@ function ScrambleLetter({
 
       {/* 2. Visible animated & scrambling character centered over the locked slot */}
       <span
-        className="absolute inset-0 flex items-center justify-center transform-gpu text-[#F5EFE6] will-change-transform font-black tracking-tight"
+        className="absolute inset-0 flex items-center justify-center transform-gpu text-[#171717] will-change-transform font-black tracking-tight"
         style={{
           transform: hasEntered ? "translateY(0%)" : "translateY(18px)",
           opacity: hasEntered ? 1 : 0,
@@ -253,8 +189,8 @@ export default function Hero() {
             const currentOffset = (1 - eased) * startOffsetVw;
             const currentScale = isMob ? (1.00 + eased * 0.12) : (0.85 + eased * 0.43);
             const currentOpacity = isMob
-              ? Math.max(0.10 + progress * 0.05, 0)
-              : Math.max((1 + progress * 1.18) * 0.026, 0);
+              ? Math.max(0.18 + progress * 0.07, 0)
+              : Math.max((1 + progress * 1.18) * 0.075, 0);
             const currentY = isMob ? (5 - eased * 5) : 36;
 
             watermarkRef.current.style.transform = `translate3d(calc(-50% + ${currentOffset}vw), ${currentY}%, 0) scale(${currentScale})`;
@@ -325,7 +261,7 @@ export default function Hero() {
                 transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
               }}
             >
-              <span className="font-mono text-[10.5px] sm:text-xs tracking-[0.20em] uppercase text-[#B8A996]/85 font-medium block select-none">
+              <span className="font-mono text-[10.5px] sm:text-xs tracking-[0.20em] uppercase text-[#66645D]/85 font-medium block select-none">
                 I AM
               </span>
             </div>
@@ -361,7 +297,7 @@ export default function Hero() {
                 transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
               }}
             >
-              <span className="font-mono text-[9px] min-[360px]:text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#B8A996]/85 font-medium block select-none">
+              <span className="font-mono text-[9px] min-[360px]:text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#171717] font-semibold block select-none">
                 SYSTEMS ENGINEER, SKILLS COLLECTOR
               </span>
             </div>
@@ -378,7 +314,7 @@ export default function Hero() {
             }}
           >
             {/* Tagline */}
-            <p className="font-body text-xs min-[360px]:text-sm text-[#B8A996] tracking-normal leading-relaxed mb-2.5 min-[380px]:mb-3 font-normal">
+            <p className="font-body text-xs min-[360px]:text-sm text-[#66645D] tracking-normal leading-relaxed mb-2.5 min-[380px]:mb-3 font-normal">
               I build systems, then make them make sense.
             </p>
 
@@ -386,21 +322,24 @@ export default function Hero() {
             <div className="flex flex-wrap items-center justify-center gap-2 min-[380px]:gap-2.5 mt-0.5">
               {/* Primary View Resume Pill */}
               <a
-                href={personalData.cv?.downloadUrl || "#contact"}
-                target={personalData.cv?.downloadUrl ? "_blank" : undefined}
-                rel={personalData.cv?.downloadUrl ? "noopener noreferrer" : undefined}
-                className="group inline-flex items-center gap-2 px-4 min-[380px]:px-5 py-2 min-[380px]:py-2.5 rounded-full bg-[#E8963C] hover:bg-[#d5842d] text-[#1C1712] font-display font-semibold text-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 shadow-[0_3px_12px_rgba(232,150,60,0.3)]"
+                href="/resume"
+                className="group inline-flex items-center gap-2 px-4 min-[380px]:px-5 py-2 min-[380px]:py-2.5 rounded-full bg-[#D92D27] hover:bg-[#BC211D] text-[#171717] font-display font-semibold text-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 shadow-[0_3px_12px_rgba(232,150,60,0.3)]"
               >
-                <IconDownload className="w-3.5 h-3.5 text-[#1C1712] transition-transform duration-300 group-hover:translate-y-0.5" />
+                <IconDownload className="w-3.5 h-3.5 text-[#171717] transition-transform duration-300 group-hover:translate-y-0.5" />
                 <span>View Resume</span>
               </a>
 
               {/* Secondary Contact Me Pill */}
               <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 px-4 min-[380px]:px-5 py-2 min-[380px]:py-2.5 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/20 hover:border-[#E8963C]/70 text-[#F2E9DC] font-display font-medium text-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 backdrop-blur-md shadow-[0_3px_12px_rgba(0,0,0,0.3)]"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                  window.history.pushState(null, "", "/contact");
+                }}
+                className="group inline-flex items-center gap-2 px-4 min-[380px]:px-5 py-2 min-[380px]:py-2.5 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/20 hover:border-[#D92D27]/70 text-[#171717] font-display font-medium text-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 backdrop-blur-md shadow-[0_3px_12px_rgba(0,0,0,0.3)]"
               >
-                <IconMail className="w-3.5 h-3.5 text-[#E8963C] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                <IconMail className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span>Contact Me</span>
               </a>
 
@@ -413,7 +352,7 @@ export default function Hero() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/15 hover:border-[#E8963C]/60 text-[#B8A996] hover:text-[#F2E9DC] transition-all duration-300 hover:scale-110 hover:rotate-6 backdrop-blur-md"
+                  className="p-2 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/15 hover:border-[#D92D27]/60 text-[#66645D] hover:text-[#171717] transition-all duration-300 hover:scale-110 hover:rotate-6 backdrop-blur-md"
                   aria-label="GitHub Profile"
                 >
                   <IconGithub className="w-3.5 h-3.5" />
@@ -425,7 +364,7 @@ export default function Hero() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/15 hover:border-[#E8963C]/60 text-[#B8A996] hover:text-[#F2E9DC] transition-all duration-300 hover:scale-110 hover:-rotate-6 backdrop-blur-md"
+                  className="p-2 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/15 hover:border-[#D92D27]/60 text-[#66645D] hover:text-[#171717] transition-all duration-300 hover:scale-110 hover:-rotate-6 backdrop-blur-md"
                   aria-label="LinkedIn Profile"
                 >
                   <IconLinkedin className="w-3.5 h-3.5" />
@@ -448,7 +387,7 @@ export default function Hero() {
             }}
           >
             {/* Tagline */}
-            <p className="font-body text-[0.95rem] text-[#B8A996] tracking-normal leading-relaxed mb-4 font-normal">
+            <p className="font-body text-[0.95rem] text-[#66645D] tracking-normal leading-relaxed mb-4 font-normal">
               I build systems, then make them make sense.
             </p>
 
@@ -456,21 +395,24 @@ export default function Hero() {
             <div className="flex items-center gap-3 mt-0.5">
               {/* Primary View Resume Pill */}
               <a
-                href={personalData.cv?.downloadUrl || "#contact"}
-                target={personalData.cv?.downloadUrl ? "_blank" : undefined}
-                rel={personalData.cv?.downloadUrl ? "noopener noreferrer" : undefined}
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8963C] hover:bg-[#d5842d] text-[#1C1712] font-display font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 shadow-[0_3px_12px_rgba(232,150,60,0.3)]"
+                href="/resume"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D92D27] hover:bg-[#BC211D] text-[#171717] font-display font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 shadow-[0_3px_12px_rgba(232,150,60,0.3)]"
               >
-                <IconDownload className="w-3.5 h-3.5 text-[#1C1712] transition-transform duration-300 group-hover:translate-y-0.5" />
+                <IconDownload className="w-3.5 h-3.5 text-[#171717] transition-transform duration-300 group-hover:translate-y-0.5" />
                 <span>View Resume</span>
               </a>
 
               {/* Secondary Contact Me Pill */}
               <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/20 hover:border-[#E8963C]/70 text-[#F2E9DC] font-display font-medium text-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 backdrop-blur-md shadow-[0_3px_12px_rgba(0,0,0,0.3)]"
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                  window.history.pushState(null, "", "/contact");
+                }}
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/20 hover:border-[#D92D27]/70 text-[#171717] font-display font-medium text-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-98 backdrop-blur-md shadow-[0_3px_12px_rgba(0,0,0,0.3)]"
               >
-                <IconMail className="w-3.5 h-3.5 text-[#E8963C] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                <IconMail className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span>Contact Me</span>
               </a>
 
@@ -483,7 +425,7 @@ export default function Hero() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/15 hover:border-[#E8963C]/60 text-[#B8A996] hover:text-[#F2E9DC] transition-all duration-300 hover:scale-110 hover:rotate-6 backdrop-blur-md"
+                  className="p-2 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/15 hover:border-[#D92D27]/60 text-[#66645D] hover:text-[#171717] transition-all duration-300 hover:scale-110 hover:rotate-6 backdrop-blur-md"
                   aria-label="GitHub Profile"
                 >
                   <IconGithub className="w-3.5 h-3.5" />
@@ -495,7 +437,7 @@ export default function Hero() {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[#2A231C]/70 hover:bg-[#2A231C] border border-[#F2E9DC]/15 hover:border-[#E8963C]/60 text-[#B8A996] hover:text-[#F2E9DC] transition-all duration-300 hover:scale-110 hover:-rotate-6 backdrop-blur-md"
+                  className="p-2 rounded-full bg-[#E0DCD2]/70 hover:bg-[#E0DCD2] border border-[#171717]/15 hover:border-[#D92D27]/60 text-[#66645D] hover:text-[#171717] transition-all duration-300 hover:scale-110 hover:-rotate-6 backdrop-blur-md"
                   aria-label="LinkedIn Profile"
                 >
                   <IconLinkedin className="w-3.5 h-3.5" />
@@ -514,7 +456,7 @@ export default function Hero() {
         ref={watermarkRef}
         className="absolute left-1/2 bottom-0 pointer-events-none select-none z-10 overflow-hidden leading-none w-full text-center will-change-transform"
         style={{
-          opacity: hasEntered ? (isMobile ? 0.11 : 0.038) : 0,
+          opacity: hasEntered ? (isMobile ? 0.19 : 0.09) : 0,
           transform: isMobile
             ? "translate3d(-50%, 5%, 0) scale(1.0)"
             : "translate3d(-50%, 38%, 0) scale(0.95)",
@@ -528,37 +470,16 @@ export default function Hero() {
         }}
         aria-hidden="true"
       >
-        <span className="font-display font-black uppercase text-[clamp(4.8rem,22vw,14rem)] leading-[0.74] tracking-tight inline-block text-[#F5EFE6] select-none whitespace-nowrap">
+        <span className="font-display font-black uppercase text-[clamp(4.8rem,22vw,14rem)] leading-[0.74] tracking-tight inline-block text-[#171717] select-none whitespace-nowrap">
           WELCOME
         </span>
       </div>
 
-      {/* 4. Thematic Horizon Seam: Soft, blended division rule harmonized with site amber and cream tones */}
+      {/* Grounded horizon rule */}
       <div
         className="absolute bottom-0 left-0 right-0 w-full h-[1px] pointer-events-none z-20"
         style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(232, 150, 60, 0.12) 12%, rgba(242, 233, 220, 0.20) 42%, rgba(232, 150, 60, 0.34) 75%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Pronounced luminous amber ribbon hugging the seam */}
-      <div
-        className="absolute -bottom-[1px] left-0 right-0 w-full h-[2px] pointer-events-none z-10 blur-[2px]"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 5%, rgba(232, 150, 60, 0.15) 20%, rgba(232, 150, 60, 0.42) 65%, rgba(232, 150, 60, 0.25) 85%, transparent 98%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Atmospheric diffused amber bloom radiating softly below the line */}
-      <div
-        className="absolute -bottom-3 right-0 w-4/5 md:w-3/5 h-8 pointer-events-none z-0 blur-lg opacity-85"
-        style={{
-          background:
-            "radial-gradient(ellipse at 65% 50%, rgba(232, 150, 60, 0.30) 0%, rgba(232, 150, 60, 0.12) 45%, transparent 75%)",
+          background: "rgba(23, 23, 23, 0.18)",
         }}
         aria-hidden="true"
       />
@@ -571,5 +492,4 @@ export default function Hero() {
     </section>
   );
 }
-
 
