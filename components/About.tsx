@@ -148,14 +148,14 @@ export default function About() {
           {/* Real, human narrative with zero AI buzzwords */}
           <div className="reveal-on-scroll reveal-delay-150 mt-3.5 sm:mt-5 max-w-xl text-xs sm:text-[13.5px] leading-relaxed text-[#66645D]/90">
             <p>
-              Computer Science graduate with a habit of picking up whatever skills a project demands. Whether that&apos;s configuring enterprise networks at TotalEnergies, building out web interfaces, or getting the visual details right, I care about things that feel solid and actually work.
+              First-class computer Science graduate with a habit of picking up whatever skills a project demands. Whether that&apos;s configuring enterprise networks at TotalEnergies, building out web interfaces, or getting the visual details right, I care about things that feel solid and actually work.
             </p>
           </div>
 
           <div className="reveal-on-scroll reveal-delay-350 mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-[#171717]/15 bg-[#E9E6DD] px-3 py-1.5 text-[10px] font-mono font-medium uppercase tracking-[0.1em] text-[#171717]">
+            {/* <span className="rounded-full border border-[#171717]/15 bg-[#E9E6DD] px-3 py-1.5 text-[10px] font-mono font-medium uppercase tracking-[0.1em] text-[#171717]">
               First-Class Honours · 4.87 CGPA
-            </span>
+            </span> */}
             <a
               href="/resume"
               className="btn-shimmer btn-tactile group inline-flex items-center gap-2 rounded-full bg-[#D92D27] px-5 py-2.5 text-xs font-display font-semibold text-[#171717] shadow-[0_2px_12px_rgba(232,150,60,0.25)] hover:shadow-[0_4px_24px_rgba(232,150,60,0.45)]"
