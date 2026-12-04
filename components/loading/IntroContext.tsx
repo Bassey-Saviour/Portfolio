@@ -22,8 +22,6 @@ export interface IntroContextValue {
 
 const IntroContext = createContext<IntroContextValue | null>(null);
 
-const STORAGE_KEY = "portfolio_intro_seen";
-
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<IntroPhase>("loading");
   const [progress, setProgress] = useState(0);
@@ -32,23 +30,13 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   phaseRef.current = phase;
 
   const skipIntro = useCallback(() => {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "true");
-    } catch {
-      // ignore
-    }
     setPhase("complete");
     setProgress(100);
     document.body.style.overflow = "";
   }, []);
 
   const replayIntro = useCallback(() => {
-    try {
-      sessionStorage.removeItem(STORAGE_KEY);
-      window.location.reload();
-    } catch {
-      // ignore
-    }
+    window.location.reload();
   }, []);
 
   // Expose replay function on window for interactive testing and debugging
@@ -60,18 +48,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
-    // 1. Session check: if already seen this session, skip immediately
-    try {
-      const alreadySeen = sessionStorage.getItem(STORAGE_KEY);
-      if (alreadySeen) {
-        setPhase("complete");
-        setProgress(100);
-        return;
-      }
-    } catch {
-      // If sessionStorage is restricted, proceed with intro
-    }
 
     // Lock page scrolling while intro is active
     const originalOverflow = document.body.style.overflow;
@@ -126,9 +102,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
       setProgress(100);
       setPhase("complete");
       document.body.style.overflow = originalOverflow;
-      try {
-        sessionStorage.setItem(STORAGE_KEY, "true");
-      } catch {}
       return;
     }
 
@@ -172,11 +145,6 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             setTimeout(() => {
               setPhase("complete");
               document.body.style.overflow = originalOverflow;
-              try {
-                sessionStorage.setItem(STORAGE_KEY, "true");
-              } catch {
-                // ignore
-              }
             }, 1050);
           }, 200);
         }

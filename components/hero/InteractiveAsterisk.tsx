@@ -11,7 +11,7 @@ import { useIntro } from "@/components/loading/IntroContext";
  * - Loading Phase: Spins actively with organic floating hover on the white loading screen.
  * - Transition Phase: Performs a dynamic gravitational swing arc: swoops from top-left,
  *   plunges down near the bottom of the viewport with a rotational speed burst,
- *   then curves gracefully upward and settles into the hero position while shifting to cream (#F2E9DC).
+ *   then curves gracefully upward and settles into the hero position while shifting to cream (#171717).
  * - Hero Phase: Fully interactive with drag, fling physics, click bob-away recoil, and hover.
  */
 export default function InteractiveAsterisk() {
@@ -347,23 +347,23 @@ export default function InteractiveAsterisk() {
         }
       }}
     >
-      {/* Clean, Flat Graphic 6-Point Asterisk: Solid white on mobile, original subtle cream on desktop */}
+      {/* Clean, flat 6-point asterisk with deliberate contrast in every phase */}
       <g
         fill={
           phase === "loading"
-            ? "#100f14"
+            ? "#171717"
             : isMobileScreen
-            ? "#FFFFFF"
-            : "#F2E9DC"
+            ? "#D92D27"
+            : "#171717"
         }
         opacity={
           phase === "loading"
             ? 0.92
             : phase === "transitioning"
-            ? isMobileScreen ? 0.95 : 0.10
+            ? isMobileScreen ? 1 : 0.22
             : isHovered || isDraggingState
-            ? isMobileScreen ? 1.0 : 0.18
-            : isMobileScreen ? 1.0 : 0.10
+            ? isMobileScreen ? 1.0 : 0.24
+            : isMobileScreen ? 1.0 : 0.16
         }
         style={{
           transition: isTransitioning
@@ -409,7 +409,7 @@ export default function InteractiveAsterisk() {
         {createPortal(
           <div
             ref={portalContainerRef}
-            className="fixed top-0 left-0 z-90 pointer-events-none select-none overflow-visible will-change-transform"
+            className="fixed top-0 left-0 z-[90] pointer-events-none select-none overflow-visible will-change-transform"
             style={{
               width: asteriskDimension,
               height: asteriskDimension,

@@ -1,148 +1,601 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
-import { personalData, CurrentlyItem } from "@/data/personal";
+import React, { useEffect, useRef, useState } from "react";
+import { BookItem, CurrentlyItem, personalData } from "@/data/personal";
+import type {
+  SpotifyPlaylist,
+  SpotifyRecentTrack,
+  SpotifySnapshot,
+  SpotifyTrack,
+} from "@/lib/spotify";
+
+type SpotifySubView = "now" | "recent" | "top" | "playlists";
+
+function formatRelativeTime(isoDate: string): string {
+  const diffMs = Date.now() - new Date(isoDate).getTime();
+  if (!Number.isFinite(diffMs) || diffMs < 0) return "";
+  const mins = Math.floor(diffMs / 60_000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
+function BookCover({ book }: { book: BookItem }) {
+  if (book.cover) {
+    return (
+      <img
+        src={book.cover}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full flex-col justify-between bg-[#1F3A62] p-2.5 text-[#F1EFE8]"
+    >
+      <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#F1EFE8]/70">
+        {book.genre || "Book"}
+      </span>
+      <span className="line-clamp-3 font-display text-xs font-bold leading-tight tracking-tight">
+        {book.title}
+      </span>
+    </div>
+  );
+}
 
 export default function CurrentlyWidget() {
   const items = personalData.currently?.items || [];
-  const [activeId, setActiveId] = useState<string>(items[0]?.id || "listening");
-  const tabRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({});
-  const [indicator, setIndicator] = useState<{ left: number; width: number }>({
-    left: 0,
-    width: 0,
-  });
-  const [hasMeasured, setHasMeasured] = useState(false);
-
-  const updateIndicator = useCallback(() => {
-    const el = tabRefs.current[activeId];
-    if (el) {
-      setIndicator({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
-      });
-      setHasMeasured(true);
-    }
-  }, [activeId]);
+  const books = personalData.currently?.books || [];
+  const [activeId, setActiveId] = useState(items[0]?.id || "listening");
+  const [spotify, setSpotify] = useState<SpotifySnapshot | null>(null);
+  const [spotifyView, setSpotifyView] = useState<SpotifySubView>("now");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
-    updateIndicator();
-    window.addEventListener("resize", updateIndicator);
-    return () => window.removeEventListener("resize", updateIndicator);
-  }, [updateIndicator]);
+    const controller = new AbortController();
+    let timerId: number | undefined;
 
-  if (items.length === 0) return null;
+    async function fetchSpotify() {
+      let nextDelayMs: number | null = 60_000;
 
-  const activeItem: CurrentlyItem =
-    items.find((item) => item.id === activeId) || items[0];
+      try {
+        const res = await fetch("/api/spotify", {
+          signal: controller.signal,
+        });
+        if (res.ok) {
+          const data = (await res.json()) as SpotifySnapshot;
+          if (!controller.signal.aborted) {
+            setSpotify(data);
+            if (!data.configured || data.expired) {
+              nextDelayMs = null;
+            } else if (data.rateLimited) {
+              nextDelayMs = Math.max(30, data.retryAfterSeconds ?? 60) * 1000;
+            }
+          }
+        }
+      } catch {
+        // Silently retain static fallback when offline or aborted.
+      }
+
+      if (!controller.signal.aborted && nextDelayMs !== null) {
+        timerId = window.setTimeout(fetchSpotify, nextDelayMs);
+      }
+    }
+
+    fetchSpotify();
+    return () => {
+      controller.abort();
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
+    };
+  }, []);
+
+  if (!items.length) return null;
+
+  const fallbackListening = items.find((item) => item.id === "listening");
+  const fallbackReading = items.find((item) => item.id === "reading");
+
+  const primaryTrack: {
+    title: string;
+    subtitle: string;
+    badge?: string;
+    cover?: string | null;
+    url?: string | null;
+    kicker: string;
+    isLivePlaying: boolean;
+  } = (() => {
+    if (spotify?.configured && spotify.nowPlaying) {
+      return {
+        title: spotify.nowPlaying.title,
+        subtitle: spotify.nowPlaying.artist,
+        badge: spotify.nowPlaying.album,
+        cover: spotify.nowPlaying.albumArt,
+        url: spotify.nowPlaying.url,
+        kicker: spotify.nowPlaying.isPlaying
+          ? "Now playing · Spotify"
+          : "Paused · Spotify",
+        isLivePlaying: Boolean(spotify.nowPlaying.isPlaying),
+      };
+    }
+
+    if (spotify?.configured && spotify.recentTracks.length > 0) {
+      const latest = spotify.recentTracks[0];
+      return {
+        title: latest.title,
+        subtitle: latest.artist,
+        badge: latest.album,
+        cover: latest.albumArt,
+        url: latest.url,
+        kicker: `Last played · ${formatRelativeTime(latest.playedAt) || "Spotify"}`,
+        isLivePlaying: false,
+      };
+    }
+
+    return {
+      title: fallbackListening?.title || "",
+      subtitle: fallbackListening?.subtitle || "",
+      badge: fallbackListening?.badge,
+      cover: fallbackListening?.cover,
+      url: fallbackListening?.url,
+      kicker: "In rotation",
+      isLivePlaying: true,
+    };
+  })();
+
+  const availableSpotifyViews: Array<{ id: SpotifySubView; label: string }> = [
+    { id: "now", label: "Now" },
+    ...(spotify?.recentTracks?.length
+      ? [{ id: "recent" as const, label: "Recent" }]
+      : []),
+    ...(spotify?.topTracks?.length
+      ? [{ id: "top" as const, label: "Favorites" }]
+      : []),
+    ...(spotify?.playlists?.length
+      ? [{ id: "playlists" as const, label: "Playlists" }]
+      : []),
+  ];
+
+  const activeSpotifyView: SpotifySubView = availableSpotifyViews.some(
+    (v) => v.id === spotifyView
+  )
+    ? spotifyView
+    : "now";
+
+  const readingBooks: BookItem[] =
+    books.length > 0
+      ? books
+      : fallbackReading
+      ? [
+          {
+            id: fallbackReading.id,
+            title: fallbackReading.title,
+            subtitle: fallbackReading.subtitle,
+            author: fallbackReading.badge || "",
+            status: "Reading",
+            cover: fallbackReading.cover,
+            url: fallbackReading.url,
+            note: fallbackReading.details,
+          },
+        ]
+      : [];
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex = index;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % items.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + items.length) % items.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = items.length - 1;
+    } else {
+      return;
+    }
+
+    e.preventDefault();
+    const target = items[nextIndex];
+    if (target) {
+      setActiveId(target.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
-    <section className="w-full my-12 sm:my-16">
-      {/* Section Header with hairline rule */}
-      <div className="mb-6 sm:mb-8">
-        <div className="flex items-baseline justify-between mb-3">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E8963C]">
-            In rotation
-          </p>
-          
-        </div>
-        <hr className="border-t border-[#F2E9DC]/10" />
+    <section className="w-full min-h-50 my-12 sm:my-16">
+      <div
+        role="tablist"
+        aria-label="Currently in rotation"
+        className="mb-6 flex flex-nowrap items-center justify-center overflow-x-auto border-b border-[#171717]/15 gap-x-6 sm:gap-x-8"
+      >
+        {items.map((item, idx) => {
+          const isSelected = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              id={`currently-tab-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => setActiveId(item.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
+              className={`shrink-0 border-b-2 pb-3 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors duration-200 ${
+                isSelected
+                  ? "border-[#D92D27] text-[#171717]"
+                  : "border-transparent text-[#66645D]/65 hover:text-[#171717]"
+              }`}
+            >
+              {item.category}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Grounded Minimalist Tabs with seamless sliding underline */}
-      <div className="relative pb-3 border-b border-[#F2E9DC]/10 mb-8 sm:mb-10">
-        <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-          {items.map((item) => {
-            const isActive = item.id === activeId;
-            return (
-              <button
-                key={item.id}
-                ref={(el) => {
-                  tabRefs.current[item.id] = el;
-                }}
-                type="button"
-                onClick={() => setActiveId(item.id)}
-                className={`group py-1 text-xs sm:text-sm font-mono transition-colors duration-250 cursor-pointer ${
-                  isActive
-                    ? "text-[#F2E9DC] font-medium"
-                    : "text-[#B8A996]/50 hover:text-[#B8A996]"
-                }`}
-              >
-                <span>{item.category}</span>
-              </button>
-            );
-          })}
-        </div>
+      {items.map((item: CurrentlyItem) => {
+        const isActive = item.id === activeId;
 
-        {/* Seamless sliding active indicator (no dot, soft rounded line) */}
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-px h-[2px] bg-[#E8963C] rounded-full pointer-events-none transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]"
-          style={{
-            left: `${indicator.left}px`,
-            width: `${indicator.width}px`,
-            opacity: hasMeasured ? 1 : 0,
-          }}
-        />
-      </div>
+        if (item.id === "listening") {
+          return (
+            <div
+              key={item.id}
+              id={`currently-panel-${item.id}`}
+              role="tabpanel"
+              aria-labelledby={`currently-tab-${item.id}`}
+              hidden={!isActive}
+            >
+              {isActive && (
+                <div className="animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
+                  {availableSpotifyViews.length > 1 && (
+                    <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                      {availableSpotifyViews.map((view) => {
+                        const active = view.id === activeSpotifyView;
+                        return (
+                          <button
+                            key={view.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setSpotifyView(view.id)}
+                            className={`font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                              active
+                                ? "text-[#D92D27] underline decoration-[#D92D27] underline-offset-4"
+                                : "text-[#66645D]/70 hover:text-[#171717]"
+                            }`}
+                          >
+                            {view.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
-      {/* Active Item Showcase with soft dissolution fade */}
-      {activeItem && (
-        <div
-          key={activeItem.id}
-          className="min-h-[120px] animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]"
-        >
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 sm:gap-4">
-              <div className="flex items-center gap-3 flex-wrap">
-                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#F2E9DC]">
-                  {activeItem.title}
+                  {activeSpotifyView === "now" && (
+                    <div className="flex items-center gap-4 sm:gap-5">
+                      <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-28">
+                        {primaryTrack.cover && (
+                          <img
+                            src={primaryTrack.cover}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        )}
+                        {primaryTrack.isLivePlaying && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-2 left-2 flex h-4 items-end gap-[2px] bg-[#171717]/65 px-1.5 py-1"
+                          >
+                            <i className="h-2 w-[2px] bg-[#F1EFE8] animate-[musicBar_0.8s_ease-in-out_infinite_alternate]" />
+                            <i className="h-4 w-[2px] bg-[#F1EFE8] animate-[musicBar_1.1s_ease-in-out_infinite_alternate_0.2s]" />
+                            <i className="h-3 w-[2px] bg-[#F1EFE8] animate-[musicBar_0.6s_ease-in-out_infinite_alternate_0.4s]" />
+                          </span>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
+                          {primaryTrack.kicker}
+                        </p>
+                        <h3 className="mt-2 truncate font-display text-2xl font-bold leading-[1.05] tracking-tight text-[#171717] sm:text-3xl">
+                          {primaryTrack.title}
+                        </h3>
+                        <p className="mt-1 truncate text-sm text-[#66645D]">
+                          {primaryTrack.subtitle}
+                        </p>
+                        {primaryTrack.badge && (
+                          <p className="mt-2 truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#171717]/65">
+                            {primaryTrack.badge}
+                          </p>
+                        )}
+                        {primaryTrack.url && (
+                          <a
+                            href={primaryTrack.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
+                            aria-label={`Open ${primaryTrack.title} on Spotify`}
+                          >
+                            Open in Spotify ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeSpotifyView === "recent" && (
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {(spotify?.recentTracks || []).map(
+                        (track: SpotifyRecentTrack) => (
+                          <li
+                            key={`${track.id}-${track.playedAt}`}
+                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                          >
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                              {track.albumArt && (
+                                <img
+                                  src={track.albumArt}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-full w-full object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                                {track.title}
+                              </p>
+                              <p className="truncate text-xs text-[#66645D]">
+                                {track.artist}
+                              </p>
+                              <p className="mt-0.5 font-mono text-[10px] text-[#66645D]/75">
+                                {formatRelativeTime(track.playedAt)}
+                              </p>
+                            </div>
+                            {track.url && (
+                              <a
+                                href={track.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${track.title} on Spotify`}
+                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                              >
+                                ↗
+                              </a>
+                            )}
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  )}
+
+                  {activeSpotifyView === "top" && (
+                    <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {(spotify?.topTracks || []).map(
+                        (track: SpotifyTrack, idx: number) => (
+                          <li
+                            key={track.id}
+                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                          >
+                            <span className="w-5 shrink-0 font-mono text-[11px] text-[#D92D27]">
+                              0{idx + 1}
+                            </span>
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                              {track.albumArt && (
+                                <img
+                                  src={track.albumArt}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-full w-full object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                                {track.title}
+                              </p>
+                              <p className="truncate text-xs text-[#66645D]">
+                                {track.artist}
+                              </p>
+                            </div>
+                            {track.url && (
+                              <a
+                                href={track.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${track.title} on Spotify`}
+                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                              >
+                                ↗
+                              </a>
+                            )}
+                          </li>
+                        )
+                      )}
+                    </ol>
+                  )}
+
+                  {activeSpotifyView === "playlists" && (
+                    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {(spotify?.playlists || []).map(
+                        (playlist: SpotifyPlaylist) => (
+                          <li
+                            key={playlist.id}
+                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                          >
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                              {playlist.image && (
+                                <img
+                                  src={playlist.image}
+                                  alt=""
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-full w-full object-cover"
+                                />
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                                {playlist.name}
+                              </p>
+                              <p className="truncate font-mono text-[10px] uppercase tracking-[0.08em] text-[#66645D]">
+                                {playlist.trackCount !== null
+                                  ? `${playlist.trackCount} tracks`
+                                  : "Playlist"}
+                                {playlist.owner ? ` · ${playlist.owner}` : ""}
+                              </p>
+                            </div>
+                            {playlist.url && (
+                              <a
+                                href={playlist.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${playlist.name} playlist on Spotify`}
+                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                              >
+                                ↗
+                              </a>
+                            )}
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        }
+
+        if (item.id === "reading") {
+          return (
+            <div
+              key={item.id}
+              id={`currently-panel-${item.id}`}
+              role="tabpanel"
+              aria-labelledby={`currently-tab-${item.id}`}
+              hidden={!isActive}
+            >
+              {isActive && (
+                <div className="animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
+                  <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+                    {readingBooks.map((book) => (
+                      <li
+                        key={book.id}
+                        className="flex items-start gap-4 border-b border-[#171717]/10 pb-5 md:border-b-0 md:pb-0"
+                      >
+                        <div className="aspect-square w-20 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-24">
+                          <BookCover book={book} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.14em]">
+                            <span
+                              className={
+                                book.status === "Reading" ||
+                                book.status === "Re-reading"
+                                  ? "text-[#D92D27]"
+                                  : "text-[#66645D]"
+                              }
+                            >
+                              {book.status}
+                            </span>
+                            {typeof book.progress === "number" && (
+                              <span className="text-[#66645D]">
+                                · {book.progress}%
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="mt-1.5 font-display text-xl font-bold leading-[1.08] tracking-tight text-[#171717] sm:text-2xl">
+                            {book.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-[#171717]/80">
+                            {book.author}
+                          </p>
+                          {(book.genre || book.year) && (
+                            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#66645D]">
+                              {[book.genre, book.year].filter(Boolean).join(" · ")}
+                            </p>
+                          )}
+                          {book.note && (
+                            <p className="mt-2 text-xs leading-relaxed text-[#66645D]">
+                              {book.note}
+                            </p>
+                          )}
+                          {book.url && (
+                            <a
+                              href={book.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open link for ${book.title}`}
+                              className="mt-2 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
+                            >
+                              Open ↗
+                            </a>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          );
+        }
+
+        return (
+          <div
+            key={item.id}
+            id={`currently-panel-${item.id}`}
+            role="tabpanel"
+            aria-labelledby={`currently-tab-${item.id}`}
+            hidden={!isActive}
+          >
+            {isActive && (
+              <div className="max-w-2xl animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
+                  {[item.category, item.badge].filter(Boolean).join(" · ")}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
+                  {item.title}
                 </h3>
-
-                {activeItem.id === "listening" && (
-                  <div
-                    aria-hidden="true"
-                    className="inline-flex items-end gap-[2.5px] h-4 w-4 mb-1"
-                    title="Now playing"
-                  >
-                    <span className="w-[2.5px] bg-[#E8963C] rounded-full animate-[musicBar_0.8s_ease-in-out_infinite_alternate]" />
-                    <span className="w-[2.5px] bg-[#E8963C] rounded-full animate-[musicBar_1.1s_ease-in-out_infinite_alternate_0.2s]" />
-                    <span className="w-[2.5px] bg-[#E8963C] rounded-full animate-[musicBar_0.6s_ease-in-out_infinite_alternate_0.4s]" />
-                  </div>
+                <p className="mt-2 text-sm text-[#66645D]">{item.subtitle}</p>
+                {item.details && (
+                  <p className="mt-2 text-xs leading-relaxed text-[#66645D]/85">
+                    {item.details}
+                  </p>
                 )}
-              </div>
-
-              <div className="flex items-center gap-3">
-                {activeItem.badge && (
-                  <span className="font-mono text-xs text-[#E8963C]/80">
-                    {activeItem.badge}
-                  </span>
-                )}
-                {activeItem.url && (
+                {item.url && (
                   <a
-                    href={activeItem.url}
+                    href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#E8963C] hover:text-[#f3b866] transition-colors font-mono text-sm"
-                    aria-label={`Open link for ${activeItem.title}`}
+                    aria-label={`Open link for ${item.title}`}
+                    className="mt-3 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
                   >
-                    ↗
+                    Open ↗
                   </a>
                 )}
               </div>
-            </div>
-
-            <p className="font-mono text-xs sm:text-sm text-[#E8963C]">
-              {activeItem.subtitle}
-            </p>
-
-            {activeItem.details && (
-              <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#B8A996] max-w-2xl">
-                {activeItem.details}
-              </p>
             )}
           </div>
-        </div>
-      )}
+        );
+      })}
     </section>
   );
 }

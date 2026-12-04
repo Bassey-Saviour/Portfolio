@@ -56,6 +56,8 @@ export default function SectionTracker() {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
+      const targetPath = id === "hero" ? "/" : `/${id}`;
+      window.history.pushState(null, "", targetPath);
     }
   };
 
@@ -68,58 +70,44 @@ export default function SectionTracker() {
         {/* Delicate vertical spine line on the right */}
         <div
           aria-hidden="true"
-          className="absolute right-0 top-3 bottom-3 w-px bg-gradient-to-b from-transparent via-[#F2E9DC]/10 to-transparent"
+          className="absolute right-0 top-3 bottom-3 w-px bg-[#171717]/20"
         />
 
         {SECTIONS.map((section, idx) => {
           const isActive = section.id === activeSection;
           const isPassed = activeIndex > idx;
+          const sectionPath = section.id === "hero" ? "/" : `/${section.id}`;
 
           return (
             <a
               key={section.id}
-              href={`#${section.id}`}
+              href={sectionPath}
               onClick={(e) => scrollToSection(e, section.id)}
-              className="group flex items-center justify-end gap-3 cursor-pointer py-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#E8963C]/40 rounded-full transition-transform duration-300 hover:scale-[1.02]"
+              className="group flex items-center justify-end gap-3 cursor-pointer py-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D92D27]/40 transition-transform duration-200"
             >
               {/* Section label with persistent padding and chill spring pill entrance */}
               <div className="relative flex items-center justify-end">
-                {/* Independent Active Pill Layer — never collapses padding */}
-                <div
-                  className={`absolute inset-0 rounded-full transition-all duration-300 pointer-events-none ${
-                    isActive
-                      ? "bg-[#211d28]/75 border border-[#F2E9DC]/14 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.35)] opacity-100 scale-100"
-                      : "bg-transparent border border-transparent opacity-0 scale-90"
-                  }`}
-                  style={{
-                    transitionTimingFunction: "cubic-bezier(0.34, 1.38, 0.64, 1)",
-                  }}
-                  aria-hidden="true"
-                />
-
-                {/* Permanent text slot preserving exact width and padding */}
                 <span
-                  className={`relative z-10 inline-block px-2.5 py-1 text-[11px] font-display transition-colors duration-250 select-none ${
+                  className={`relative z-10 inline-block py-1 text-[11px] font-display transition-colors duration-200 select-none ${
                     isActive
-                      ? "text-[#F2E9DC] font-medium tracking-wide"
+                      ? "text-[#D92D27] font-semibold tracking-wide"
                       : isPassed
-                      ? "text-[#B8A996]/45 font-normal tracking-normal group-hover:text-[#F2E9DC]/80"
-                      : "text-[#B8A996]/20 font-normal tracking-normal group-hover:text-[#B8A996]/60"
+                      ? "text-[#66645D]/45 font-normal tracking-normal group-hover:text-[#171717]/80"
+                      : "text-[#66645D]/20 font-normal tracking-normal group-hover:text-[#66645D]/60"
                   }`}
                 >
                   {section.label}
                 </span>
               </div>
 
-              {/* Soft marker on the vertical track line */}
               <div className="relative z-10 -mr-[3.5px] flex items-center justify-center">
                 <span
                   className={`transition-all duration-350 block ${
                     isActive
-                      ? "w-2 h-2 rounded-full bg-[#E8963C] shadow-[0_0_8px_rgba(232,150,60,0.4)] scale-110"
+                      ? "w-2 h-2 bg-[#D92D27]"
                       : isPassed
-                      ? "w-1.5 h-1.5 rounded-full bg-[#B8A996]/30 group-hover:bg-[#E8963C]/60 group-hover:scale-125"
-                      : "w-1.5 h-1.5 rounded-full bg-[#F2E9DC]/12 group-hover:bg-[#B8A996]/40 group-hover:scale-125"
+                      ? "w-1.5 h-1.5 bg-[#66645D]/40 group-hover:bg-[#D92D27]"
+                      : "w-1.5 h-1.5 bg-[#171717]/20 group-hover:bg-[#66645D]"
                   }`}
                   style={{
                     transitionTimingFunction: "cubic-bezier(0.34, 1.38, 0.64, 1)",

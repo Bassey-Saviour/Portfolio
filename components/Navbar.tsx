@@ -49,6 +49,18 @@ export default function Navbar() {
     const rafId = requestAnimationFrame(handleScroll);
     const timerId = setTimeout(handleScroll, 100);
 
+    // If arriving at a direct route like /about, /work, etc., smooth scroll to that section
+    const cleanPath = window.location.pathname.replace(/^\//, "");
+    const targetId = cleanPath || window.location.hash.replace(/^#/, "");
+    if (targetId && ["about", "work", "experience", "contact"].includes(targetId)) {
+      setTimeout(() => {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 150);
+    }
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
 
@@ -62,11 +74,33 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "About", href: "#about", id: "about" },
-    { label: "Work", href: "#work", id: "work" },
-    { label: "Experience", href: "#experience", id: "experience" },
-    { label: "Contact", href: "#contact", id: "contact" },
+    { label: "About", href: "/about", id: "about" },
+    { label: "Work", href: "/work", id: "work" },
+    { label: "Experience", href: "/experience", id: "experience" },
+    { label: "Contact", href: "/contact", id: "contact" },
   ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id: string) => {
+    if (typeof window !== "undefined") {
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", href);
+      }
+    }
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("hero");
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", "/");
+      }
+    }
+  };
 
   return (
     <header
@@ -75,20 +109,21 @@ export default function Navbar() {
         ? "translate-y-0 opacity-100"
         : "-translate-y-full opacity-0 pointer-events-none"
         } ${isScrolled
-          ? "bg-[#100f14]/85 backdrop-blur-xl border-b border-[#F2E9DC]/10 py-3 sm:py-2.5 shadow-sm shadow-black/30"
+          ? "bg-[#F1EFE8] border-b border-[#171717]/20 py-3 sm:py-2.5"
           : "bg-transparent py-4 sm:py-5 border-b border-transparent"
         }`}
     >
       <div className="max-w-5xl lg:max-w-6xl mx-auto px-4 min-[380px]:px-6 sm:px-8 lg:px-12 flex items-center justify-between">
         {/* Brand */}
         <a
-          href="#hero"
+          href="/"
+          onClick={handleLogoClick}
           className="group flex items-center gap-3 text-left focus:outline-none transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
         >
           <div>
-            <div className="font-display font-bold text-xl sm:text-2xl text-[#F2E9DC] tracking-tight">
-              <span className="text-[#E8963C] transition-colors group-hover:text-[#f3b866]">Saviour</span>{" "}
-              <span className="transition-colors group-hover:text-white">Bassey</span>
+            <div className="font-display font-bold text-xl sm:text-2xl text-[#171717] tracking-tight">
+              <span className="text-[#D92D27] transition-colors group-hover:text-[#D92D27]">Saviour</span>{" "}
+              <span className="transition-colors group-hover:text-[#D92D27]">Bassey</span>
             </div>
           </div>
         </a>
@@ -101,9 +136,10 @@ export default function Navbar() {
               <a
                 key={link.id}
                 href={link.href}
-                className={`relative py-1 text-xs font-medium rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive
-                  ? "bg-[#E8963C] text-[#1C1712] font-semibold shadow-[0_2px_12px_rgba(232,150,60,0.3)] scale-[1.03] px-3.5"
-                  : "text-[#B8A996] hover:text-[#F2E9DC] hover:scale-[1.02] animated-underline"
+                onClick={(e) => handleNavClick(e, link.href, link.id)}
+                className={`relative py-1 text-xs font-medium transition-colors duration-200 ${isActive
+                  ? "text-[#D92D27] font-semibold animated-underline"
+                  : "text-[#66645D] hover:text-[#171717] animated-underline"
                   }`}
               >
                 {link.label}
@@ -112,12 +148,12 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Actions: Command Palette Trigger & Desktop CV / Contact */}
+        {/* Actions: Command Palette Trigger & Desktop Resume Button */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={openCommandPalette}
-            className="flex items-center justify-center p-2 text-[#B8A996] hover:text-[#F2E9DC] transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
+            className="flex items-center justify-center p-2 text-[#66645D] hover:text-[#171717] transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
             aria-label="Open command palette (Cmd+K)"
             title="Command Palette (Cmd+K)"
           >
@@ -125,11 +161,11 @@ export default function Navbar() {
           </button>
 
           <a
-            href="#contact"
-            className="hidden sm:flex btn-shimmer btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-[#F2E9DC] bg-[#211d28]/75 hover:bg-[#352D24] hover:border-[#E8963C]/50 hover:shadow-[0_4px_20px_rgba(232,150,60,0.15)] px-4 py-2 sm:px-5 rounded-full transition-all duration-300 border border-[#F2E9DC]/15 backdrop-blur-xl"
+            href="/resume"
+            className="hidden sm:flex btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-[#F1EFE8] bg-[#171717] hover:bg-[#D92D27] px-4 py-2 sm:px-5 transition-colors duration-200"
           >
-            <IconDownload className="w-3.5 h-3.5 text-[#E8963C] transition-transform duration-300 group-hover:translate-y-0.5" />
-            <span>CV / Contact</span>
+            <IconDownload className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-300 group-hover:translate-y-0.5" />
+            <span>Resume</span>
           </a>
         </div>
       </div>

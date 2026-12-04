@@ -24,23 +24,23 @@ export default function TechPopover({ tool, index, totalInRow = 11, onClose }: T
       className={`popover-enter absolute bottom-[calc(100%+10px)] ${alignClass} pointer-events-auto z-50 select-none`}
       role="tooltip"
     >
-      <div className="relative w-60 sm:w-64 rounded-xl border border-white/[0.10] bg-[#121018]/98 p-3 sm:p-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-all duration-300">
-        {/* Row 1: Brand Icon + Tool Name (prominent, full space) and Percentage */}
+      <div className="relative min-w-60 w-max overflow-hidden rounded-2xl bg-[#222222] p-3.5 text-[#F1EFE8] shadow-[0_14px_28px_rgba(23,23,23,0.18)]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.04] border border-white/[0.06]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F1EFE8]">
               <BrandMark type={tool.type} color={tool.color} className="h-3.5 w-3.5" />
             </div>
-            <h3 className="font-display text-[13px] font-bold tracking-tight text-[#F2E9DC] truncate">
+            <div>
+            <h3 className="font-display text-sm font-bold tracking-tight text-[#F1EFE8] truncate">
               {tool.name}
             </h3>
+            <p className="text-xs leading-relaxed text-[#F1EFE8]/70 text-nowrap">
+              {tool.category}
+            </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="font-mono text-[11px] font-semibold text-[#F2E9DC]">
-              {tool.proficiency}%
-            </span>
-            {onClose && (
+          {onClose && (
               <button
                 type="button"
                 onClick={(e) => {
@@ -48,35 +48,16 @@ export default function TechPopover({ tool, index, totalInRow = 11, onClose }: T
                   onClose();
                 }}
                 aria-label="Dismiss inspector"
-                className="h-4 w-4 rounded-full flex items-center justify-center text-[#B8A996] hover:text-[#F2E9DC] hover:bg-white/10 transition-colors text-[10px] cursor-pointer active:scale-95"
+                className="h-5 w-5 rounded-sm flex items-center justify-center text-[#F1EFE8]/60 hover:text-[#171717] hover:bg-[#F1EFE8] transition-colors text-[10px]"
               >
                 ✕
               </button>
             )}
-          </div>
         </div>
-
-        {/* Row 2: Category / Role description (full width, zero cut off or truncation) */}
-        <p className="mt-1 text-[10px] font-mono text-[#B8A996]/75 leading-tight">
+        {/* <p className="pt-2.5 text-xs leading-relaxed text-[#F1EFE8]/70">
           {tool.category}
-        </p>
+        </p> */}
 
-        {/* Row 3: Hairline Progress Bar */}
-        <div className="mt-2.5 relative h-1 w-full rounded-full bg-white/[0.08] overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-500 ease-out"
-            style={{
-              width: `${tool.proficiency}%`,
-              backgroundColor: tool.color,
-            }}
-          />
-        </div>
-
-        {/* Row 4: Clean Typographic Level (NO PILL) */}
-        <div className="mt-1.5 flex items-center justify-between font-mono text-[9px] text-[#B8A996]/60">
-          <span className="uppercase tracking-wider">Proficiency</span>
-          <span className="text-[#F2E9DC]/80 font-medium">{tool.level}</span>
-        </div>
       </div>
     </div>
   );
