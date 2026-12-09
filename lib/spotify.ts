@@ -58,6 +58,11 @@ interface RawSpotifyTrack {
   };
 }
 
+interface RawSpotifyContext {
+  type?: string;
+  uri?: string;
+}
+
 interface RawSpotifyPlaylist {
   id?: string;
   name?: string;
@@ -114,6 +119,13 @@ export function isSpotifyConfigured(): boolean {
 function pickImage(images?: RawSpotifyImage[]): string | null {
   if (!images || images.length === 0) return null;
   return images[1]?.url ?? images[0]?.url ?? null;
+}
+
+function extractPlaylistId(context?: RawSpotifyContext | null): string | null {
+  if (context?.type !== "playlist" || !context.uri) return null;
+  const parts = context.uri.split(":");
+  const idx = parts.indexOf("playlist");
+  return idx !== -1 && parts[idx + 1] ? parts[idx + 1] : null;
 }
 
 function mapTrack(raw: RawSpotifyTrack): SpotifyTrack | null {
@@ -262,17 +274,22 @@ export async function getSpotifySnapshot(): Promise<SpotifySnapshot> {
     spotifyGet<{
       is_playing?: boolean;
       progress_ms?: number;
+      context?: RawSpotifyContext | null;
       item?: RawSpotifyTrack | null;
     }>("/me/player/currently-playing", accessToken),
     spotifyGet<{
-      items?: Array<{ track?: RawSpotifyTrack; played_at?: string }>;
-    }>("/me/player/recently-played?limit=8", accessToken),
+      items?: Array<{
+        track?: RawSpotifyTrack;
+        played_at?: string;
+        context?: RawSpotifyContext | null;
+      }>;
+    }>("/me/player/recently-played?limit=50", accessToken),
     spotifyGet<{
       items?: RawSpotifyTrack[];
     }>("/me/top/tracks?time_range=short_term&limit=4", accessToken),
     spotifyGet<{
       items?: Array<RawSpotifyPlaylist | null>;
-    }>("/me/playlists?limit=20", accessToken),
+    }>("/me/playlists?limit=50", accessToken),
   ]);
 
   let rateLimited = false;
@@ -340,18 +357,55 @@ export async function getSpotifySnapshot(): Promise<SpotifySnapshot> {
     }
   }
 
-  const playlists: SpotifyPlaylist[] = [];
+  const recentPlaylistIds: string[] = [];
+  const seenPlaylistIds = new Set<string>();
+  const currentPlaylistId = extractPlaylistId(currentlyData?.context);
+  if (currentPlaylistId) {
+    seenPlaylistIds.add(currentPlaylistId);
+    recentPlaylistIds.push(currentPlaylistId);
+  }
+  if (recentData?.items) {
+    for (const entry of recentData.items) {
+      const playlistId = extractPlaylistId(entry.context);
+      if (playlistId && !seenPlaylistIds.has(playlistId)) {
+        seenPlaylistIds.add(playlistId);
+        recentPlaylistIds.push(playlistId);
+      }
+    }
+  }
+
+  const publicPlaylists: SpotifyPlaylist[] = [];
+  const publicPlaylistMap = new Map<string, SpotifyPlaylist>();
   if (playlistsData?.items) {
     for (const raw of playlistsData.items) {
       if (!raw?.id || !raw?.name || raw.public !== true) continue;
-      playlists.push({
+      const mapped: SpotifyPlaylist = {
         id: raw.id,
         name: raw.name,
         trackCount: raw.items?.total ?? raw.tracks?.total ?? null,
         image: pickImage(raw.images),
         url: raw.external_urls?.spotify ?? null,
         owner: raw.owner?.display_name ?? "",
-      });
+      };
+      publicPlaylists.push(mapped);
+      publicPlaylistMap.set(mapped.id, mapped);
+    }
+  }
+
+  const playlists: SpotifyPlaylist[] = [];
+  const addedPlaylistIds = new Set<string>();
+  for (const id of recentPlaylistIds) {
+    const match = publicPlaylistMap.get(id);
+    if (match) {
+      playlists.push(match);
+      addedPlaylistIds.add(id);
+      if (playlists.length >= 4) break;
+    }
+  }
+  if (playlists.length < 4) {
+    for (const playlist of publicPlaylists) {
+      if (addedPlaylistIds.has(playlist.id)) continue;
+      playlists.push(playlist);
       if (playlists.length >= 4) break;
     }
   }
