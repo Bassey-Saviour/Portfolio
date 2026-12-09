@@ -153,7 +153,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openCommandPalette}
-            className="flex items-center justify-center p-2 text-[#66645D] hover:text-[#171717] transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95"
+            className={`flex items-center justify-center p-2 hover:text-[#171717] transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95 ${isScrolled? "text-[#66645D]" : "text-[#171717]"}`}
             aria-label="Open command palette (Cmd+K)"
             title="Command Palette (Cmd+K)"
           >
@@ -162,9 +162,9 @@ export default function Navbar() {
 
           <a
             href="/resume"
-            className="hidden sm:flex btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-[#F1EFE8] bg-[#171717] hover:bg-[#D92D27] px-4 py-2 sm:px-5 transition-colors duration-200"
+            className={`hidden sm:flex btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-[#F1EFE8] bg-[#171717] px-4 py-2 sm:px-5 transition-all duration-200 ${isScrolled ? "hover:bg-[#D92D27]" : "-hover:translate-y-0.5 hover:scale-102"}`}
           >
-            <IconDownload className="w-3.5 h-3.5 text-[#D92D27] transition-transform duration-300 group-hover:translate-y-0.5" />
+            <IconDownload className={`w-3.5 h-3.5 text-[#D92D27] transition-transform duration-200 group-hover:translate-y-0.5  ${isScrolled && "group-hover:text-[#171717]" }`} />
             <span>Resume</span>
           </a>
         </div>
