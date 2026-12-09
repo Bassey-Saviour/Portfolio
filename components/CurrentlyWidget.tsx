@@ -318,7 +318,7 @@ export default function CurrentlyWidget() {
                         {primaryTrack.isLivePlaying && (
                           <span
                             aria-hidden="true"
-                            className="absolute bottom-2 left-2 flex h-4 items-end gap-[2px] bg-[#171717]/25 px-1.5 py-1"
+                            className="absolute bottom-2 left-2 flex h-5.5 items-end gap-[2px] bg-[#171717]/15 px-1.5 py-1"
                           >
                             <i className="h-2 w-[2px] bg-[#F1EFE8] animate-[musicBar_0.8s_ease-in-out_infinite_alternate]" />
                             <i className="h-4 w-[2px] bg-[#F1EFE8] animate-[musicBar_1.1s_ease-in-out_infinite_alternate_0.2s]" />
