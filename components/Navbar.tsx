@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { IconDownload, IconCommand } from "./Icons";
+import { IconBrandMark, IconDownload, IconCommand } from "./Icons";
 import { openCommandPalette } from "./command/CommandPalette";
 
 export default function Navbar() {
@@ -118,8 +118,9 @@ export default function Navbar() {
         <a
           href="/"
           onClick={handleLogoClick}
-          className="group flex items-center gap-3 text-left focus:outline-none transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
+          className="group flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
         >
+          <IconBrandMark className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
           <div>
             <div className="font-display font-bold text-xl sm:text-2xl text-[#171717] tracking-tight">
               <span className="text-[#D92D27] transition-colors group-hover:text-[#D92D27]">Saviour</span>{" "}
