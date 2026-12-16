@@ -75,6 +75,7 @@ export default function CurrentlyWidget() {
   const books = personalData.currently?.books || [];
   const [activeId, setActiveId] = useState(items[0]?.id || "listening");
   const [spotify, setSpotify] = useState<SpotifySnapshot | null>(null);
+  const [isLoadingSpotify, setIsLoadingSpotify] = useState(true);
   const [spotifyView, setSpotifyView] = useState<SpotifySubView>("now");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -102,6 +103,10 @@ export default function CurrentlyWidget() {
         }
       } catch {
         // Silently retain static fallback when offline or aborted.
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoadingSpotify(false);
+        }
       }
 
       if (!controller.signal.aborted && nextDelayMs !== null) {
@@ -233,7 +238,7 @@ export default function CurrentlyWidget() {
   };
 
   return (
-    <section className="w-full min-h-50 my-12 sm:my-16">
+    <section id="currently" className="w-full min-h-50 my-12 sm:my-16">
       <div
         role="tablist"
         aria-label="Currently in rotation"
@@ -303,7 +308,28 @@ export default function CurrentlyWidget() {
                     </div>
                   )}
 
-                  {activeSpotifyView === "now" && (
+                  {activeSpotifyView === "now" && isLoadingSpotify && (
+                    <div
+                      aria-busy="true"
+                      aria-label="Loading Spotify playback"
+                      className="flex items-center gap-4 sm:gap-5"
+                    >
+                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0]/50 animate-pulse sm:w-40" />
+                      <div className="min-w-0 flex-1 max-w-xs space-y-2.5">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#66645D]">
+                          Syncing Spotify…
+                        </p>
+                        <div className="h-7 w-48 rounded-sm bg-[#DEDAD0]/80 animate-pulse sm:h-8 sm:w-56" />
+                        <div className="h-4 w-32 rounded-sm bg-[#DEDAD0]/60 animate-pulse" />
+                        <div className="h-3 w-24 rounded-sm bg-[#DEDAD0]/40 animate-pulse" />
+                        <div className="pt-1">
+                          <div className="h-3.5 w-28 rounded-sm bg-[#DEDAD0]/50 animate-pulse" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeSpotifyView === "now" && !isLoadingSpotify && (
                     <div className="flex items-center gap-4 sm:gap-5">
                       <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-40">
                         {primaryTrack.cover && (
