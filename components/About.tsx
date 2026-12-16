@@ -148,7 +148,7 @@ export default function About() {
           {/* Real, human narrative with zero AI buzzwords */}
           <div className="reveal-on-scroll reveal-delay-150 mt-3.5 sm:mt-5 max-w-xl text-xs sm:text-[13.5px] leading-relaxed text-[#66645D]/90">
             <p>
-              First-class computer Science graduate with a habit of picking up whatever skills a project demands. Whether that&apos;s configuring enterprise networks at TotalEnergies, building out web interfaces, or getting the visual details right, I care about things that feel solid and actually work.
+              First-class computer Science graduate with a habit of picking up whatever skills a project demands. That ranges from configuring networks at total energies, designing and building web interfaces and developing backend systems. I care about things that feel solid and actually work.
             </p>
           </div>
 
