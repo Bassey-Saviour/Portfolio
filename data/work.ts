@@ -35,7 +35,7 @@ export const workData: WorkItem[] = [
     id: "bayesvest",
     title: "BayesVest",
     description:
-      "Bayesian portfolio recommendation system that replaces static robo-advisor questionnaires with continuous, adaptive predictions.",
+      "A Bayesian portfolio recommendation app that updates investment allocations as market data changes, built around ongoing probability modeling.",
     roleTag: "Product & Documentation",
     tags: ["PyMC3", "scikit-learn", "Flutter"],
     image: "/projects/bayesvest.webp",
@@ -57,7 +57,7 @@ export const workData: WorkItem[] = [
     id: "babcock-100",
     title: "Babcock 100",
     description:
-      "A recognition platform run by GDG on Campus Babcock that identifies and publicly documents 100 students shaping the university each year, through a structured five-criteria nomination and review process.",
+      "A student recognition platform for GDG on Campus Babcock that highlights 100 standout students each year through a five-criteria nomination and review process.",
     roleTag: "Full UI/UX Design",
     tags: ["Figma", "Product Design"],
     image: "/projects/babcock100.webp",
@@ -79,7 +79,7 @@ export const workData: WorkItem[] = [
     id: "orbit",
     title: "Orbit",
     description:
-      "A 3-day industry summit by GDG on Campus Babcock built around \"Closing the Distance\" — connecting students with the tech industry through company field trips, unscripted industry conversations, and a closing career fair with recruiters.",
+      "A 3-day tech summit by GDG on Campus Babcock built around \"Closing the Distance\", connecting students with people in the industry through company visits and a recruiter career fair.",
     roleTag: "Design Team Lead",
     tags: ["Event Branding", "Figma", "Visual Identity"],
     image: "/projects/orbit/orbit-1.webp",
@@ -100,7 +100,7 @@ export const workData: WorkItem[] = [
         title: "The Orbit Conference — Keynote Lineup",
         category: "Event Branding",
         description:
-          "Official widescreen marquee banner announcing the summit lineup, schedule, and theme 'Closing The Distance — Innovation Beyond Limits' for GDG on Campus Babcock.",
+          "Main widescreen banner for GDG on Campus Babcock announcing the summit lineup, schedule, and theme 'Closing The Distance: Innovation Beyond Limits'.",
         image: "/projects/orbit/orbit-1.webp",
         tags: ["Widescreen Banner", "Keynote Grid", "Visual Identity", "Typography"],
       },
@@ -108,7 +108,7 @@ export const workData: WorkItem[] = [
         title: "Full Speaker & Partner Grid",
         category: "Summit Poster",
         description:
-          "High-resolution vertical summit poster highlighting all 13 keynote speakers, industry leaders, and panelists spanning MasterCard, Google, Moniepoint, and Digital Encode.",
+          "Vertical summit poster featuring all 13 keynote speakers and panelists from MasterCard, Google, Moniepoint, and Digital Encode.",
         image: "/projects/orbit/orbit-2.webp",
         tags: ["Speaker Grid", "Conference Poster", "Editorial Layout", "Print Design"],
       },
@@ -116,7 +116,7 @@ export const workData: WorkItem[] = [
         title: "Speaker Feature — Mayowa Adewumi",
         category: "Speaker Spotlight",
         description:
-          "Social announcement graphic spotlighting Mayowa Adewumi, Regional Manager of Security Solutions at MasterCard, engineered with Orbit's signature ultraviolet cosmic grid.",
+          "Announcement graphic for Mayowa Adewumi, Regional Manager of Security Solutions at MasterCard, using Orbit's ultraviolet grid.",
         image: "/projects/orbit/orbit-3.webp",
         tags: ["Speaker Spotlight", "MasterCard", "Social Campaign", "Cosmic Grid"],
       },
@@ -124,7 +124,7 @@ export const workData: WorkItem[] = [
         title: "Panelist Feature — Adeife Adeoye",
         category: "Panelist Spotlight",
         description:
-          "Editorial feature spotlight for Adeife Adeoye, Founder of Remote WorkHER, combining high-fashion portraiture with neon violet plinths and clear event metadata.",
+          "Panelist spotlight for Adeife Adeoye, Founder of Remote WorkHER, pairing portrait photography with violet lighting and session details.",
         image: "/projects/orbit/orbit-4.webp",
         tags: ["Panelist Profile", "Tech Diversity", "Neon Lighting", "Social Feed"],
       },
@@ -132,7 +132,7 @@ export const workData: WorkItem[] = [
         title: "Gadget Cartel x ORBIT — Grand Raffle Draw",
         category: "Brand Partnership",
         description:
-          "High-energy promotional poster for the official summit raffle draw sponsored by Gadget Cartel, showcasing prizes including an Apple MacBook Air M1 and Oraimo powerbanks with integrated QR registration.",
+          "Promotional poster for the summit raffle sponsored by Gadget Cartel, highlighting prizes like an Apple MacBook Air M1 and Oraimo powerbanks with QR registration.",
         image: "/projects/orbit/orbit-5.webp",
         tags: ["Sponsor Collateral", "Raffle Campaign", "3D Product Render", "Promotional"],
       },
@@ -140,7 +140,7 @@ export const workData: WorkItem[] = [
         title: "Introducing ORBIT — Campaign Carousel (01)",
         category: "Social Carousel",
         description:
-          "Opening slide of the viral Instagram carousel campaign demystifying ORBIT for university students with an intriguing headline and kinetic celestial speed streaks.",
+          "Opening slide of the Instagram carousel introducing ORBIT to university students with a bold headline and light-streak backdrop.",
         image: "/projects/orbit/orbit-6.webp",
         tags: ["Carousel Hook", "Social Storytelling", "Kinetic Streaks", "Copywriting"],
       },
@@ -148,7 +148,7 @@ export const workData: WorkItem[] = [
         title: "The Problem — Mind The Gap (02)",
         category: "Social Carousel",
         description:
-          "Problem-framing carousel slide highlighting the gap between theoretical classroom learning and real-world tech careers, establishing ORBIT's core purpose.",
+          "Second carousel slide pointing out the gap between classroom theory and practical tech work to set up why ORBIT exists.",
         image: "/projects/orbit/orbit-7.webp",
         tags: ["Problem Framing", "Infographic", "Educational", "Brand Narrative"],
       },
@@ -156,7 +156,7 @@ export const workData: WorkItem[] = [
         title: "4 Days. Real Conversations (03)",
         category: "Social Carousel",
         description:
-          "Feature breakdown slide detailing the 4 core pillars of ORBIT: Virtual Hackathon, Industry Field Trip, Panel Discussions, and the Mega Career Fair.",
+          "Agenda breakdown slide covering the four parts of ORBIT: Virtual Hackathon, Industry Field Trip, Panel Discussions, and Mega Career Fair.",
         image: "/projects/orbit/orbit-8.webp",
         tags: ["Event Pillars", "Iconography", "Agenda Overview", "Visual Structure"],
       },
@@ -164,7 +164,7 @@ export const workData: WorkItem[] = [
         title: "Why This Matters — Access (04)",
         category: "Social Carousel",
         description:
-          "Persuasive editorial slide reframing networking from impersonal job applications to direct, high-trust conversations with recruiters and tech executives.",
+          "Slide focused on giving students direct, face-to-face conversations with recruiters and tech leads.",
         image: "/projects/orbit/orbit-9.webp",
         tags: ["Value Proposition", "Typography Hierarchy", "Social Post", "Content Strategy"],
       },
@@ -172,7 +172,7 @@ export const workData: WorkItem[] = [
         title: "The Room Is Being Built — Call to Action (05)",
         category: "Social Carousel",
         description:
-          "Closing activation slide urging students to register and share with peers, driving record registrations for GDG on Campus Babcock.",
+          "Closing slide encouraging students to register and share the event with friends, helping drive sign-ups for GDG on Campus Babcock.",
         image: "/projects/orbit/orbit-10.webp",
         tags: ["Call to Action", "Viral Loop", "Community Growth", "Closing Slide"],
       },
@@ -182,7 +182,7 @@ export const workData: WorkItem[] = [
     id: "biv-summit",
     title: "BIV Innovation Summit 2026",
     description:
-      "One of 50 core committee students coordinating Babcock's 600+ attendee innovation summit (featuring 20+ speakers and a Federal Minister). Drove technical operations — speaker deck collation, AV projection, and outfitting 6 breakout lab venues (mics, displays, logistics) — alongside designing all official accreditation passes (attendee, volunteer, VIP, and Principal Officers including the Vice-Chancellor).",
+      "Part of the 50-person core committee for Babcock's 600+ attendee innovation summit with 20+ speakers and a Federal Minister. I handled technical operations and AV across 6 breakout labs while designing the accreditation passes for guests, volunteers, and university leadership.",
     roleTag: "Core Committee · Technical Operations & Design",
     tags: ["Tech Operations", "Accreditation Design", "AV Logistics", "Event Branding"],
     image: "/projects/ai_biv/biv-1.webp",
@@ -203,7 +203,7 @@ export const workData: WorkItem[] = [
         title: "Official Protocol Accreditation Pass",
         category: "Accreditation System",
         description:
-          "Executive lanyard badge system designed for protocol officers, VIP liaisons, and diplomatic delegates. Features double-sided security layout with clean royal blue geometry, high-contrast typography, and official summit emblem.",
+          "Lanyard badge for protocol officers and VIP liaisons, using a double-sided royal blue layout with the summit emblem.",
         image: "/projects/ai_biv/biv-1.webp",
         tags: ["Lanyard Mockup", "Security Print", "Identity System", "Color Coding"],
       },
@@ -211,7 +211,7 @@ export const workData: WorkItem[] = [
         title: "Welfare & Logistics Team Pass",
         category: "Accreditation System",
         description:
-          "Distinctive magenta-rose accreditation pass for the summit catering, welfare, and logistics committee, providing instant visual categorization for hall managers and security coordinators across all venues.",
+          "Magenta accreditation pass for the catering and logistics crew so hall managers and security could spot them quickly across venues.",
         image: "/projects/ai_biv/biv-2.webp",
         tags: ["Venue Access", "Color Wayfinding", "Print Production", "Identity"],
       },
@@ -219,7 +219,7 @@ export const workData: WorkItem[] = [
         title: "Keynote Announcement — Prof. Afolarin Ojewole",
         category: "Executive Speaker",
         description:
-          "Official digital announcement graphic for Vice-Chancellor Prof. Afolarin Ojewole. Built on a commanding deep ultramarine and fiery gold gradient ribbon motif, emphasizing academic prestige and institutional leadership.",
+          "Speaker announcement graphic for Vice-Chancellor Prof. Afolarin Ojewole, set on a deep blue and gold ribbon layout.",
         image: "/projects/ai_biv/biv-3.webp",
         tags: ["Keynote Poster", "Executive Feature", "Editorial Composition", "Digital Media"],
       },
@@ -227,7 +227,7 @@ export const workData: WorkItem[] = [
         title: "Press & Media Delegation Pass",
         category: "Accreditation System",
         description:
-          "High-visibility violet and warm cream media badge for accredited press correspondents, broadcast crews, and campus journalists, granting unrestricted floor and photography zone access.",
+          "Violet and cream media badge for accredited press and campus photographers covering the main floor and photo zones.",
         image: "/projects/ai_biv/biv-4.webp",
         tags: ["Press Credential", "Tiered Access", "Print Specification", "Visual Hierarchy"],
       },
@@ -235,7 +235,7 @@ export const workData: WorkItem[] = [
         title: "Principal Officer — Dr. Olaniyi Arije",
         category: "Institutional Leadership",
         description:
-          "High-impact speaker profile feature for Dr. Olaniyi Arije, Vice President of Advancement and Development. Designed with dynamic kinetic curves and bold typography for multi-channel social promotion.",
+          "Speaker profile graphic for Dr. Olaniyi Arije, Vice President of Advancement and Development, formatted for social announcements.",
         image: "/projects/ai_biv/biv-5.webp",
         tags: ["Leadership Poster", "Kinetic Ribbon", "Institutional Brand", "Social Campaign"],
       },
@@ -243,7 +243,7 @@ export const workData: WorkItem[] = [
         title: "Global Keynote — Abdullah Alsalmani",
         category: "Global Speaker",
         description:
-          "International keynote speaker spotlight for Abdullah Alsalmani, Co-Founder & CEO of Spacepoint 'SPACE.' Crafted with futuristic amber halo highlights and crisp modern sans-serif typography.",
+          "Keynote speaker spotlight for Abdullah Alsalmani, Co-Founder and CEO of Spacepoint 'SPACE.', styled with warm amber accents.",
         image: "/projects/ai_biv/biv-6.webp",
         tags: ["International Speaker", "Tech Founder", "Speaker Spotlight", "Event Branding"],
       },
@@ -251,7 +251,7 @@ export const workData: WorkItem[] = [
         title: "Guest Support & Volunteer Pass",
         category: "Accreditation System",
         description:
-          "Warm tangerine and mocha lanyard pass featuring an inviting 'Ask Me Anything' backplate and friendly typography, facilitating effortless attendee assistance across all 6 breakout halls.",
+          "Orange and brown volunteer lanyard with an 'Ask Me Anything' backplate so attendees could find help easily around the 6 breakout halls.",
         image: "/projects/ai_biv/biv-7.webp",
         tags: ["Volunteer Pass", "Attendee UX", "Wayfinding", "Print Design"],
       },
@@ -259,7 +259,7 @@ export const workData: WorkItem[] = [
         title: "Registration & Help Desk Pass",
         category: "Accreditation System",
         description:
-          "Crisp cyan and silver registration desk credential equipped with friendly prompt iconography, worn by frontline check-in coordinators onboarding 600+ summit attendees.",
+          "Cyan and silver credential worn by the front-desk coordinators checking in over 600 attendees.",
         image: "/projects/ai_biv/biv-8.webp",
         tags: ["Registration Badge", "Check-in Logistics", "Frontline Identity", "Print Ready"],
       },
@@ -267,7 +267,7 @@ export const workData: WorkItem[] = [
         title: "Ushering & Delegate Hospitality Pass",
         category: "Accreditation System",
         description:
-          "Vibrant berry-magenta and blush pink accreditation pass for the ushering and guest hospitality team, guiding attendees and VIPs through keynote auditoriums and breakout sessions.",
+          "Berry-pink accreditation pass for the ushering team guiding guests and VIPs between the main auditorium and breakout rooms.",
         image: "/projects/ai_biv/biv-9.webp",
         tags: ["Hospitality Pass", "Color Coding", "Print System", "Wayfinding"],
       },
@@ -275,7 +275,7 @@ export const workData: WorkItem[] = [
         title: "Technical & AV Operations Pass",
         category: "Accreditation System",
         description:
-          "High-contrast lime green and oceanic teal badge for the technical operations crew handling live streaming, projection, sound engineering, and breakout lab hardware.",
+          "Lime and teal badge for the technical crew running livestreams, stage audio, and breakout lab hardware.",
         image: "/projects/ai_biv/biv-10.webp",
         tags: ["Technical Crew", "AV Operations", "Stage Access", "Event Badge"],
       },
@@ -283,7 +283,7 @@ export const workData: WorkItem[] = [
         title: "Breakout Lab Venue Sign — Track 01 (Healthcare)",
         category: "Wayfinding & Signage",
         description:
-          "Crisp architectural venue placard for Track One: 'AI in Digital Healthcare Infrastructure' facilitated by Okikioluwa Onamade. Crafted with vibrant scarlet geometry, 3D paper elevation, and dark dynamic directional motifs.",
+          "Room sign for Track One ('AI in Digital Healthcare Infrastructure', facilitated by Okikioluwa Onamade) using red geometric accents.",
         image: "/projects/ai_biv/biv-11.webp",
         tags: ["Venue Signage", "Wayfinding", "Healthcare Track", "Print Design"],
       },
@@ -291,7 +291,7 @@ export const workData: WorkItem[] = [
         title: "Breakout Lab Venue Sign — Track 04 (Smart Governance)",
         category: "Wayfinding & Signage",
         description:
-          "High-contrast slate navy and ice-silver venue sign for Track Four: 'Smart Governance: AI for Public Administration' facilitated by Dr. Uche Nwachukwu. Built for rapid corridor wayfinding across Babcock's innovation halls.",
+          "Navy and silver room sign for Track Four ('Smart Governance: AI for Public Administration', facilitated by Dr. Uche Nwachukwu) to help attendees navigate the halls.",
         image: "/projects/ai_biv/biv-12.webp",
         tags: ["Venue Signage", "Wayfinding", "Public Sector AI", "Print Design"],
       },
@@ -301,7 +301,7 @@ export const workData: WorkItem[] = [
     id: "imprint-global",
     title: "Imprint Global",
     description:
-      "Graphic design for the ministry across digital and print touchpoints — producing promotional program flyers, high-CTR YouTube thumbnails, event announcement graphics, and brand merchandise mockups.",
+      "Ongoing graphic design work for the ministry, from Sunday flyers and event announcements to YouTube thumbnails and merch mockups.",
     roleTag: "Graphics Design & Brand Collateral",
     tags: ["Figma", "Canva", "Program Flyers", "Visual Systems"],
     image: "/projects/imprint-global/colossians-commentary.webp",
@@ -322,7 +322,7 @@ export const workData: WorkItem[] = [
         title: "A Commentary on the Book of Colossians",
         category: "Sermon Series",
         description:
-          "Cinematic sermon series promotional artwork featuring dramatic celestial lighting, sculpted 3D title lettering, and warm golden atmospheric depth tailored for Sunday broadcast and print distribution.",
+          "Sermon series promo artwork built around 3D title lettering and warm gold lighting for Sunday screens and print flyers.",
         image: "/projects/imprint-global/colossians-commentary.webp",
         tags: ["Cinematic Lighting", "Title Typography", "Print Pre-press", "Visual Hierarchy"],
       },
@@ -330,7 +330,7 @@ export const workData: WorkItem[] = [
         title: "Special Thanksgiving Service",
         category: "Event Promotion",
         description:
-          "Vibrant cultural celebration flyer integrating West African talking drum iconography, ornamental golden harp arches, and rich terracotta-maroon gradients for Imprint Global's annual thanksgiving assembly.",
+          "Celebration flyer combining talking drum artwork, gold arch details, and warm terracotta tones for Imprint Global's annual thanksgiving service.",
         image: "/projects/imprint-global/thanksgiving-service.webp",
         tags: ["Cultural Identity", "Event Promotion", "Color Harmony", "Print Layout"],
       },
@@ -338,7 +338,7 @@ export const workData: WorkItem[] = [
         title: "Concerning Spirituals (Part II)",
         category: "Teaching Series",
         description:
-          "High-contrast teaching series poster juxtaposing deep obsidian shadows with a descending fiery golden dove and scripture watermarking, engineered for arresting digital social feed engagement.",
+          "Dark-toned teaching series poster featuring a gold dove and subtle scripture text in the background for social announcements.",
         image: "/projects/imprint-global/concerning-spirituals.webp",
         tags: ["Atmospheric Lighting", "Typography", "Social Feed Media", "Creative Direction"],
       },
@@ -346,7 +346,7 @@ export const workData: WorkItem[] = [
         title: "Yaba & Surulere Fellowship Launch",
         category: "Metro Outreach",
         description:
-          "Bold urban outreach campaign graphic capturing the iconic Lagos streetscape and Danfo yellow transit aesthetic to announce regional fellowship community expansions across UNILAG, YABATECH, and Surulere.",
+          "Lagos-inspired outreach flyer using Danfo yellow transit visuals to announce new fellowship locations around UNILAG, YABATECH, and Surulere.",
         image: "/projects/imprint-global/fellowship-launch-yaba.webp",
         tags: ["Urban Outreach", "Billboard Layout", "Transit Graphic", "Vector Typography"],
       },
@@ -354,7 +354,7 @@ export const workData: WorkItem[] = [
         title: "Welcome to July — New Month Feature",
         category: "Digital Media",
         description:
-          "Clean modern 3D typographic centerpiece atop an illuminated plinth with translucent glass panels and immersive neon-cyan illumination for monthly digital social broadcast.",
+          "Monthly welcome graphic featuring 3D lettering on a lit stage with cyan highlights for social channels.",
         image: "/projects/imprint-global/welcome-to-july.webp",
         tags: ["3D Typography", "Glassmorphism", "Digital Broadcast", "Lighting Composition"],
       },
@@ -362,7 +362,7 @@ export const workData: WorkItem[] = [
         title: "Leadership & Worker Recognition",
         category: "Personnel Feature",
         description:
-          "Editorial-grade commemorative graphic honoring ministry department leads, combining warm neutral paper tones, structured portrait framing, and layered watermark lettering.",
+          "Commemorative portrait graphic honoring ministry department leads on warm neutral tones with layered background type.",
         image: "/projects/imprint-global/birthday-feature.webp",
         tags: ["Editorial Layout", "Portrait Framing", "Brand Consistency", "Watermark Design"],
       },
@@ -370,7 +370,7 @@ export const workData: WorkItem[] = [
         title: "Broadcast Giving & Lower-Third System",
         category: "Livestream Graphics",
         description:
-          "High-legibility broadcast lower-third displaying multibank offering channels (Access Naira & Dollar) optimized for YouTube 1080p livestreams and sanctuary projection displays.",
+          "Clean livestream lower-third showing Access Bank Naira and Dollar giving details, sized for 1080p YouTube broadcasts and sanctuary screens.",
         image: "/projects/imprint-global/broadcast-giving-banner.webp",
         tags: ["Broadcast Lower-Third", "Stream Overlay", "Information Design", "Pre-render"],
       },

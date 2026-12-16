@@ -3,6 +3,9 @@
 @layer base {
   :root { --bg:#f1efe8; --surface:#e9e6dd; --surface-strong:#dedad0; --ink:#171717; --muted:#66645d; --rule:#c8c4b9; --signal:#d92d27; --system:#1f3a62; --ease-out:cubic-bezier(.22,1,.36,1); }
   html { background:var(--bg); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type:y proximity; }
+  }
   body { background:var(--bg); color:var(--ink); font-family:var(--font-body),Arial,sans-serif; line-height:1.58; overflow-x:hidden; }
   h1,h2,h3,h4,h5,h6,.font-display { font-family:var(--font-display),Arial,sans-serif; letter-spacing:-.045em; }
   code,pre,.font-mono { font-family:var(--font-mono),monospace; }

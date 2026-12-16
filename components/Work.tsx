@@ -14,6 +14,7 @@ export default function Work() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const headerRef = useRef<HTMLDivElement | null>(null);
   const watermarkRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -110,6 +111,103 @@ export default function Work() {
     };
   }, []);
 
+  // Stronger gentle center-snap while browsing inside the Work deck (never traps leaving the section)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let settleTimer: number | undefined;
+    let isPointerActive = false;
+    let suppressUntil = 0;
+
+    const handlePointerDown = () => {
+      isPointerActive = true;
+      if (settleTimer !== undefined) {
+        window.clearTimeout(settleTimer);
+      }
+    };
+
+    const handlePointerUp = () => {
+      isPointerActive = false;
+      scheduleSettle();
+    };
+
+    const handleDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a[href^="#"], a[href^="/"], aside[aria-label="Section navigation"]')) {
+        suppressUntil = Date.now() + 950;
+      }
+    };
+
+    const settleToCenter = () => {
+      if (isPointerActive || Date.now() < suppressUntil || !listRef.current) return;
+
+      const cards = Array.from(listRef.current.children) as HTMLElement[];
+      if (!cards.length) return;
+
+      const viewportCenter = window.innerHeight * 0.5;
+      const firstRect = cards[0].getBoundingClientRect();
+      const lastRect = cards[cards.length - 1].getBoundingClientRect();
+      const firstCenter = firstRect.top + firstRect.height * 0.5;
+      const lastCenter = lastRect.top + lastRect.height * 0.5;
+
+      // Only engage once the deck has reached center and release cleanly past the last card
+      if (firstCenter > viewportCenter + 40 || lastCenter < viewportCenter - 40) {
+        return;
+      }
+
+      let bestCard: HTMLElement | null = null;
+      let bestAbsDist = Infinity;
+      let bestHeight = 0;
+
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height * 0.5;
+        const absDist = Math.abs(cardCenter - viewportCenter);
+        if (absDist < bestAbsDist) {
+          bestAbsDist = absDist;
+          bestCard = card;
+          bestHeight = rect.height;
+        }
+      }
+
+      const snapRadius = Math.max(window.innerHeight * 0.42, bestHeight * 0.95);
+      if (bestCard && bestAbsDist > 10 && bestAbsDist < snapRadius) {
+        suppressUntil = Date.now() + 650;
+        bestCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    function scheduleSettle() {
+      if (settleTimer !== undefined) {
+        window.clearTimeout(settleTimer);
+      }
+      settleTimer = window.setTimeout(settleToCenter, 130);
+    }
+
+    const handleScroll = () => {
+      if (!isPointerActive && Date.now() >= suppressUntil) {
+        scheduleSettle();
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("pointerup", handlePointerUp, { passive: true });
+    window.addEventListener("pointercancel", handlePointerUp, { passive: true });
+    document.addEventListener("click", handleDocClick, true);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+      document.removeEventListener("click", handleDocClick, true);
+      if (settleTimer !== undefined) {
+        window.clearTimeout(settleTimer);
+      }
+    };
+  }, []);
+
   const openShowcase = (item: WorkItem, slideIdx: number = 0) => {
     setShowcaseItem(item);
     setActiveSlideIndex(slideIdx);
@@ -177,14 +275,16 @@ export default function Work() {
           </div>
         </div>
 
-        {/* Full-width sticky stacked card list */}
-        <div className="flex flex-col relative w-full pt-2">
+        {/* Proportionally scaled (~86%) vertical curved wheel card list */}
+        <div
+          ref={listRef}
+          className="mx-auto flex w-[90%] sm:w-[86%] flex-col gap-5 sm:gap-6 md:gap-7 relative pt-3 sm:pt-5 pb-4 sm:pb-8"
+        >
           {workData.map((item: WorkItem, index) => (
             <ProjectCard
               key={item.id}
               item={item}
               index={index}
-              totalItems={workData.length}
               handleMouseMove={handleMouseMove}
               onOpenShowcase={(slideIdx) => openShowcase(item, slideIdx ?? 0)}
               onOpenToast={(msg) => setToast(msg)}

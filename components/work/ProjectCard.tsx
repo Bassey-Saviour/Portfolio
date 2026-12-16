@@ -149,7 +149,6 @@ function ActionLink({
 interface ProjectCardProps {
   item: WorkItem;
   index: number;
-  totalItems?: number;
   handleMouseMove: (e: React.MouseEvent<HTMLElement>) => void;
   onOpenShowcase: (slideIndex?: number) => void;
   onOpenToast: (msg: string) => void;
@@ -158,7 +157,6 @@ interface ProjectCardProps {
 export default function ProjectCard({
   item,
   index,
-  totalItems,
   handleMouseMove,
   onOpenShowcase,
   onOpenToast,
@@ -167,133 +165,126 @@ export default function ProjectCard({
   const hasShowcase = Boolean(item.showcaseItems && item.showcaseItems.length > 0);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLElement | null>(null);
+  const isCenteredRef = useRef(false);
 
-  // Silky scroll-driven scale entrance and deck-stacking exit animation per project card
+  // Front-facing vertical drum curve driven by each card's distance from viewport center
   useEffect(() => {
-    let ticking = false;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      if (innerRef.current) {
+        innerRef.current.style.transform = "none";
+        innerRef.current.style.opacity = "1";
+      }
+      isCenteredRef.current = true;
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateCurve = () => {
+      rafId = 0;
+      if (!cardRef.current || !innerRef.current) return;
+
+      const rect = cardRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const isMobile = window.innerWidth < 640;
+
+      const viewportCenter = windowHeight * 0.5;
+      const cardCenter = rect.top + rect.height * 0.5;
+      const distance = cardCenter - viewportCenter;
+      const range = Math.max(
+        windowHeight * (isMobile ? 0.44 : 0.42),
+        rect.height * 1.15
+      );
+
+      // Normalized offset from center: negative = above center, positive = below center
+      const t = Math.max(-1.25, Math.min(1.25, distance / range));
+      const absT = Math.min(Math.abs(t), 1);
+
+      // Front-facing cylinder curve: center sits at 1.00/1.00 flat, top/bottom shrink, fade, and tilt subtly
+      const scale = 1 - Math.pow(absT, 1.3) * (isMobile ? 0.14 : 0.20);
+      const opacity = 1 - Math.pow(absT, 1.15) * (isMobile ? 0.58 : 0.68);
+      const rotateX = -Math.sign(t) * Math.pow(absT, 1.15) * (isMobile ? 4 : 6);
+      const translateY = -t * Math.pow(absT, 1.15) * (isMobile ? 6 : 12);
+
+      isCenteredRef.current = Math.abs(t) < 0.28;
+      innerRef.current.style.transform = `perspective(1800px) translate3d(0, ${translateY.toFixed(1)}px, 0) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      innerRef.current.style.opacity = opacity.toFixed(3);
+    };
 
     const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (cardRef.current && innerRef.current) {
-            const rect = cardRef.current.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            const isMobile = window.innerWidth < 640;
-            const baseTop = isMobile ? 56 : 72;
-            const step = isMobile ? 12 : 20;
-            const stickyTop = baseTop + index * step;
-
-            if (rect.top >= windowHeight) {
-              // Below viewport: waiting to enter
-              innerRef.current.style.transform = "scale(0.92)";
-              innerRef.current.style.opacity = "0.20";
-            } else if (rect.top > stickyTop) {
-              // Rising up into viewport: pure smooth scale entrance from 0.92 to 1.00
-              const startEntry = windowHeight * 0.96;
-              const endEntry = stickyTop + 24;
-              const entryProgress = Math.min(
-                Math.max((startEntry - rect.top) / (startEntry - endEntry), 0),
-                1
-              );
-              const eased = Math.pow(entryProgress, 1.25);
-              const scale = 0.92 + eased * 0.08;
-              const opacity = 0.20 + eased * 0.80;
-
-              innerRef.current.style.transform = `scale(${scale.toFixed(4)})`;
-              innerRef.current.style.opacity = `${opacity.toFixed(3)}`;
-            } else {
-              // Locked in sticky position: check if the next card is arriving to cover it
-              const nextCard = cardRef.current.nextElementSibling as HTMLElement | null;
-              if (nextCard) {
-                const nextRect = nextCard.getBoundingClientRect();
-                const nextStickyTop = baseTop + (index + 1) * step;
-                const startCover = windowHeight * (isMobile ? 0.75 : 0.70);
-                const endCover = nextStickyTop + (isMobile ? 12 : 20);
-
-                if (nextRect.top < startCover && nextRect.top > endCover) {
-                  const coverProgress = Math.min(
-                    Math.max((startCover - nextRect.top) / (startCover - endCover), 0),
-                    1
-                  );
-                  const coverEased = Math.pow(coverProgress, 1.2);
-                  const exitScale = 1.00 - coverEased * 0.05;
-                  const exitOpacity = 1.00 - coverEased * 0.25;
-
-                  innerRef.current.style.transform = `scale(${exitScale.toFixed(4)})`;
-                  innerRef.current.style.opacity = `${exitOpacity.toFixed(3)}`;
-                } else if (nextRect.top <= endCover) {
-                  // Fully covered by next card: resting deck layer
-                  innerRef.current.style.transform = "scale(0.95)";
-                  innerRef.current.style.opacity = "0.75";
-                } else {
-                  // Next card hasn't reached cover zone yet
-                  innerRef.current.style.transform = "scale(1.00)";
-                  innerRef.current.style.opacity = "1";
-                }
-              } else {
-                // Final project card in the stack
-                innerRef.current.style.transform = "scale(1.00)";
-                innerRef.current.style.opacity = "1";
-              }
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateCurve);
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    updateCurve();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, [index]);
+
+  const handleCardClick = (e: React.MouseEvent<HTMLElement>) => {
+    // Clicking an off-center card's surface smoothly brings it into center focus
+    if (isCenteredRef.current) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("a, button")) return;
+    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
     <div
       ref={cardRef}
-      className="sticky w-full mb-10 sm:mb-18 md:mb-28 last:mb-0 [--card-top:3.5rem] sm:[--card-top:4.5rem] [--card-step:0.75rem] sm:[--card-step:1.25rem]"
-      style={{
-        top: `calc(var(--card-top) + ${index} * var(--card-step))`,
-        zIndex: index + 1,
-      }}
+      className="relative w-full snap-center"
     >
       <article
         ref={innerRef}
         onMouseMove={handleMouseMove}
+        onClick={handleCardClick}
         style={{
-          transformOrigin: "top center",
+          transformOrigin: "center center",
           willChange: "transform, opacity",
         }}
-        className="spotlight-card group relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#171717]/[0.07] bg-[#E9E6DD] hover:bg-[#E4E1D8] backdrop-blur-md p-4 min-[380px]:p-5 sm:p-7 lg:p-8 shadow-[0_-12px_44px_rgba(0,0,0,0.55)] hover:shadow-[0_-16px_52px_rgba(0,0,0,0.7)] transition-all duration-500 ease-out"
+        className="spotlight-card group relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#171717]/[0.07] bg-[#E9E6DD] hover:bg-[#E4E1D8] backdrop-blur-md p-3.5 min-[380px]:p-4 sm:p-6 lg:p-7 shadow-[0_-12px_44px_rgba(0,0,0,0.55)] hover:shadow-[0_-16px_52px_rgba(0,0,0,0.7)] transition-colors duration-300 ease-out"
       >
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] lg:grid-cols-[0.9fr_1.1fr] gap-4 sm:gap-6 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] lg:grid-cols-[0.9fr_1.1fr] gap-3.5 sm:gap-5 lg:gap-7 items-center">
           {/* Left Column: Text & Meta */}
-          <div className="order-2 md:order-1 flex flex-col justify-between h-full min-h-[140px] sm:min-h-[200px]">
+          <div className="order-2 md:order-1 flex flex-col justify-between h-full min-h-[120px] sm:min-h-[172px]">
             <div>
               {/* Project Index & Role */}
-              <div className="flex items-center gap-2.5 sm:gap-3">
-                <span className="font-mono text-xs sm:text-sm text-[#D92D27]/90 font-medium">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <span className="font-mono text-xs sm:text-[13px] text-[#D92D27]/90 font-medium">
                   0{index + 1}
                 </span>
                 {/* <span className="w-1 h-1 rounded-full bg-[#66645D]/30" /> */}
-                <span className="text-[10px] min-[360px]:text-[11px] font-mono uppercase tracking-widest text-[#66645D]/75">
+                <span className="text-[9.5px] min-[360px]:text-[10px] font-mono uppercase tracking-widest text-[#66645D]/75">
                   {item.roleTag}
                 </span>
               </div>
 
               {/* Title */}
-              <h3 className="font-display font-bold text-xl min-[380px]:text-2xl sm:text-3xl text-[#171717] group-hover:text-[#D92D27] transition-colors duration-300 tracking-tight mt-2 sm:mt-3">
+              <h3 className="font-display font-bold text-lg min-[380px]:text-xl sm:text-[1.7rem] text-[#171717] group-hover:text-[#D92D27] transition-colors duration-300 tracking-tight mt-1.5 sm:mt-2.5">
                 {item.title}
               </h3>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-[#66645D] leading-relaxed mt-2 sm:mt-2.5 max-w-md transition-colors duration-300 group-hover:text-[#3F3E39]">
+              <p className="text-xs sm:text-[13px] text-[#66645D] leading-relaxed mt-1.5 sm:mt-2 max-w-md transition-colors duration-300 group-hover:text-[#3F3E39]">
                 {item.description}
               </p>
             </div>
 
             {/* Bottom Meta & Links */}
-            <div className="pt-4 sm:pt-6 flex flex-col gap-3 sm:gap-4">
+            <div className="pt-3.5 sm:pt-5 flex flex-col gap-2.5 sm:gap-3.5">
               {/* Minimal Tags */}
               <div className="flex flex-wrap gap-1.5">
                 {item.tags.map((tag) => (
