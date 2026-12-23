@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Roboto_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -24,9 +25,13 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Saviour Bassey — Systems & Product",
   description:
     "First-Class CS graduate with real infrastructure experience and a track record of shaping technical work — from network operations to product interfaces — into something usable.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Saviour Bassey",
     "Systems Engineer",
@@ -42,8 +47,16 @@ export const metadata: Metadata = {
     title: "Saviour Bassey — Systems & Product",
     description:
       "I build systems, then make them make sense. First-Class CS graduate with real infrastructure experience and a track record of shaping technical work into usable products.",
+    url: SITE_URL,
+    siteName: "Saviour Bassey",
     type: "website",
     locale: "en_NG",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saviour Bassey — Systems & Product",
+    description:
+      "I build systems, then make them make sense. First-Class CS graduate with infrastructure and product design experience.",
   },
 };
 
