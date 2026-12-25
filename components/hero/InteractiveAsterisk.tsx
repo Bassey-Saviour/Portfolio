@@ -357,10 +357,10 @@ export default function InteractiveAsterisk() {
       <g
         fill={
           phase === "loading"
-            ? "#171717"
+            ? "var(--ink)"
             : isMobileScreen
-            ? "#D92D27"
-            : "#171717"
+            ? "var(--signal)"
+            : "var(--ink)"
         }
         opacity={
           phase === "loading"

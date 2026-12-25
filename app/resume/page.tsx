@@ -6,16 +6,16 @@ const resumeFile = "/Saviour%27s%20%20new%20CV.pdf";
 
 export default function ResumePage() {
   return (
-    <main className="min-h-screen bg-[#F1EFE8] text-[#171717]">
-      <header className="sticky top-0 z-40 border-b border-[#171717]/15 bg-[#F1EFE8]">
+    <main className="min-h-screen bg-paper text-ink">
+      <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" className="font-mono text-xs text-[#66645D] transition-colors hover:text-[#171717]">
+          <Link href="/" className="font-mono text-xs text-muted transition-colors hover:text-ink">
             ← Back to portfolio
           </Link>
           <a
             href={resumeFile}
             download="Saviour_Bassey_CV.pdf"
-            className="inline-flex items-center gap-2 rounded-md bg-[#171717] px-3.5 py-2 text-xs font-semibold text-[#F1EFE8] transition-colors hover:bg-[#D92D27]"
+            className="inline-flex items-center gap-2 rounded-md bg-ink px-3.5 py-2 text-xs font-semibold text-paper transition-colors hover:bg-signal hover:text-[#121110]"
           >
             <IconDownload className="h-3.5 w-3.5" />
             Download CV
@@ -26,10 +26,10 @@ export default function ResumePage() {
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">Curriculum vitae</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">Curriculum vitae</p>
             <h1 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">Saviour Bassey</h1>
           </div>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.1em] text-[#66645D] sm:block">PDF preview</span>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:block">PDF preview</span>
         </div>
 
         <div className="space-y-6 p-2 sm:p-5">

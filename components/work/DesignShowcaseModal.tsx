@@ -154,18 +154,18 @@ export default function DesignShowcaseModal({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl max-h-[92vh] my-auto flex flex-col rounded-2xl sm:rounded-3xl border border-[#171717]/15 bg-[#E9E6DD]/95 backdrop-blur-2xl shadow-[0_30px_100px_rgba(0,0,0,0.9)] overflow-hidden"
+          className="relative w-full max-w-4xl max-h-[92vh] my-auto flex flex-col rounded-2xl sm:rounded-3xl border border-ink/15 bg-surface/95 overflow-hidden"
         >
           {/* Modal Header */}
-          <div className="flex items-center justify-between border-b border-[#171717]/[0.08] px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between border-b border-ink/[0.08] px-5 py-4 sm:px-6">
             <div>
-              <h3 className="font-display font-semibold text-lg sm:text-xl text-[#171717]">
+              <h3 className="font-display font-semibold text-lg sm:text-xl text-ink">
                 {item.title}
               </h3>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <span className="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-sans font-medium text-[#171717]/80">
+              <span className="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-sans font-medium text-ink/80">
                 {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
               </span>
 
@@ -173,7 +173,7 @@ export default function DesignShowcaseModal({
                 type="button"
                 onClick={() => setIsZoomed(true)}
                 title="Expand Artwork"
-                className="h-8 w-8 rounded-full border border-white/10 bg-white/[0.05] text-[#66645D] hover:text-black/70 hover:border-white/70 hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-ink/15 bg-ink/[0.05] text-muted hover:text-ink hover:border-ink/40 hover:bg-ink/10 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Enlarge artwork view"
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -185,7 +185,7 @@ export default function DesignShowcaseModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close design showcase"
-                className="h-8 w-8 rounded-full  border border-white/10 bg-white/[0.05] text-[#66645D] hover:text-[#D92D27] hover:bg-white/10 hover:font-bold hover:border-2xl hover:border-[#D92D27] flex items-center justify-center transition-colors cursor-pointer"
+                className="h-8 w-8 rounded-full border border-ink/15 bg-ink/[0.05] text-muted hover:text-signal hover:bg-ink/10 hover:font-bold hover:border-signal flex items-center justify-center transition-colors cursor-pointer"
               >
                 ✕
               </button>
@@ -194,11 +194,11 @@ export default function DesignShowcaseModal({
 
           {/* Modal Body */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5 no-scrollbar">
-            {/* Artwork Stage with Ambient Glow & Floating Navigation */}
+            {/* Artwork Stage */}
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="relative aspect-[4/3] sm:aspect-[16/10] md:h-[46vh] max-h-[500px] w-full rounded-2xl overflow-hidden bg-[#E4E1D8] border border-white/[0.08] flex items-center justify-center group/viewer select-none shadow-[inset_0_2px_24px_rgba(0,0,0,0.7)]"
+              className="relative aspect-[4/3] sm:aspect-[16/10] md:h-[46vh] max-h-[500px] w-full rounded-2xl overflow-hidden bg-surface-mid border border-ink/10 flex items-center justify-center group/viewer select-none"
             >
               {/* Dynamic ambient color glow from flyer itself */}
               <Image
@@ -227,7 +227,7 @@ export default function DesignShowcaseModal({
               </div>
 
               {/* Slide Counter on stage for mobile */}
-              <span className="sm:hidden absolute bottom-3 right-3 z-10 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-[#171717]/80 border border-white/10">
+              <span className="sm:hidden absolute bottom-3 right-3 z-10 rounded-full bg-paper/85 px-2.5 py-1 text-[11px] font-mono text-ink border border-ink/15">
                 {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
               </span>
 
@@ -241,9 +241,9 @@ export default function DesignShowcaseModal({
                   }}
                   disabled={!canGoPrev}
                   aria-label="Previous artwork"
-                  className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full backdrop-blur-xl border transition-all duration-200 shadow-xl ${canGoPrev
-                    ? "bg-[#F1EFE8]/85 text-[#171717] hover:text-[#D92D27] border-white/15 hover:border-[#D92D27]/50 hover:scale-105 active:scale-95 cursor-pointer"
-                    : "bg-[#F1EFE8]/30 text-[#171717]/20 border-white/5 cursor-not-allowed opacity-30"
+                  className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border transition-all duration-200 ${canGoPrev
+                    ? "bg-paper/85 text-ink hover:text-signal border-ink/15 hover:border-signal/50 hover:scale-105 active:scale-95 cursor-pointer"
+                    : "bg-paper/30 text-ink/20 border-ink/5 cursor-not-allowed opacity-30"
                     }`}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -262,9 +262,9 @@ export default function DesignShowcaseModal({
                   }}
                   disabled={!canGoNext}
                   aria-label="Next artwork"
-                  className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full backdrop-blur-xl border transition-all duration-200 shadow-xl ${canGoNext
-                    ? "bg-[#F1EFE8]/85 text-[#171717] hover:text-[#D92D27] border-white/15 hover:border-[#D92D27]/50 hover:scale-105 active:scale-95 cursor-pointer"
-                    : "bg-[#F1EFE8]/30 text-[#171717]/20 border-white/5 cursor-not-allowed opacity-30"
+                  className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border transition-all duration-200 ${canGoNext
+                    ? "bg-paper/85 text-ink hover:text-signal border-ink/15 hover:border-signal/50 hover:scale-105 active:scale-95 cursor-pointer"
+                    : "bg-paper/30 text-ink/20 border-ink/5 cursor-not-allowed opacity-30"
                     }`}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -277,52 +277,14 @@ export default function DesignShowcaseModal({
             {/* Silky Filmstrip Thumbnail Catalog */}
             {slides.length > 1 && (
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#66645D]/60 px-1">
-                  <div className="flex items-center gap-2">
-                    {/* <span>Deliverables</span>
-                    <span className="text-[#171717]/50 font-mono">
-                      {formatIdx(activeIndex + 1)} / {formatIdx(slides.length)}
-                    </span> */}
-                  </div>
-
-                  {/* Quick scroll arrows for easy end-to-end navigation */}
-                  <div className="flex items-center gap-1">
-                    {/* <button
-                      type="button"
-                      onClick={() => {
-                        if (thumbnailsRef.current) {
-                          thumbnailsRef.current.scrollBy({ left: -260, behavior: "smooth" });
-                        }
-                      }}
-                      aria-label="Scroll thumbnails left"
-                      title="Previous thumbnails"
-                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#D92D27]/40 text-[#66645D] hover:text-[#171717] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
-                    >
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (thumbnailsRef.current) {
-                          thumbnailsRef.current.scrollBy({ left: 260, behavior: "smooth" });
-                        }
-                      }}
-                      aria-label="Scroll thumbnails right"
-                      title="Next thumbnails"
-                      className="h-6 w-6 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-[#D92D27]/40 text-[#66645D] hover:text-[#171717] flex items-center justify-center text-xs transition-colors cursor-pointer text-lg"
-                    >
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button> */}
-                  </div>
+                <div className="flex items-center justify-between text-[11px] font-mono text-muted/60 px-1">
+                  <div className="flex items-center gap-2"></div>
+                  <div className="flex items-center gap-1"></div>
                 </div>
 
                 <div
                   ref={thumbnailsRef}
-                  className="flex items-center gap-2.5 sm:gap-2.5 overflow-x-auto px-2 py-2.5 scroll-px-2 scrollbar-thin scrollbar-thumb-black/85 scroll-smooth"
+                  className="flex items-center gap-2.5 sm:gap-2.5 overflow-x-auto px-2 py-2.5 scroll-px-2 scroll-smooth"
                 >
                   {slides.map((slide, idx) => {
                     const isActive = idx === activeIndex;
@@ -335,8 +297,8 @@ export default function DesignShowcaseModal({
                           scrollThumbnailIntoView(idx);
                         }}
                         className={`group/thumb relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border transition-all duration-200 cursor-pointer ${isActive
-                          ? "border-[#D92D27] ring-2 ring-[#D92D27]/40 scale-[1.03] shadow-[0_4px_16px_rgba(232,150,60,0.25)]"
-                          : "border-white/10 hover:border-white/30 opacity-60 hover:opacity-100"
+                          ? "border-signal ring-2 ring-signal/40 scale-[1.03]"
+                          : "border-ink/15 hover:border-ink/40 opacity-60 hover:opacity-100"
                           }`}
                       >
                         <Image
@@ -352,9 +314,6 @@ export default function DesignShowcaseModal({
                             : "bg-black/40 group-hover/thumb:bg-transparent"
                             }`}
                         />
-                        {/* <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 py-0.2 text-[9px] font-mono text-[#171717]/90 border border-white/10">
-                          {formatIdx(idx + 1)}
-                        </span> */}
                       </button>
                     );
                   })}
@@ -363,38 +322,26 @@ export default function DesignShowcaseModal({
             )}
 
             {/* Narrative & Contribution Breakdown */}
-            <div className="rounded-2xl border border-[#171717]/[0.08] bg-white/[0.02] p-4 sm:p-5 space-y-3">
+            <div className="rounded-2xl border border-ink/[0.08] bg-ink/[0.02] p-4 sm:p-5 space-y-3">
               <div>
-                <h4 className="font-display font-semibold text-base sm:text-lg text-[#171717]">
+                <h4 className="font-display font-semibold text-base sm:text-lg text-ink">
                   {activeSlide.title}
                 </h4>
               </div>
-              <p className="text-xs sm:text-sm text-[#66645D] leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
                 {activeSlide.description}
               </p>
-              {/* {activeSlide.tags && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {activeSlide.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-block rounded-md bg-white/[0.04] border border-white/[0.06] text-[10.5px] font-mono text-[#66645D]/75 px-2.5 py-0.5 pointer-events-none select-none"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )} */}
             </div>
           </div>
 
           {/* Modal Footer Actions */}
-          <div className="flex items-center justify-between border-t border-[#171717]/[0.08] px-5 py-3.5 sm:px-6 bg-[#F1EFE8]">
+          <div className="flex items-center justify-between border-t border-ink/[0.08] px-5 py-3.5 sm:px-6 bg-paper">
             {item.links?.secondary ? (
               <a
                 href={item.links.secondary.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/ext inline-flex items-center gap-2 text-xs font-mono text-[#171717] hover:text-[#D92D27] transition-colors"
+                className="group/ext inline-flex items-center gap-2 text-xs font-mono text-ink hover:text-signal transition-colors"
               >
                 {item.links.secondary.type === "instagram" ? (
                   <>
@@ -408,10 +355,10 @@ export default function DesignShowcaseModal({
                     <span className="sm:hidden">{item.links.secondary.label}</span>
                   </>
                 )}
-                <IconArrowUpRight className="h-3.5 w-3.5 text-[#D92D27] transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
+                <IconArrowUpRight className="h-3.5 w-3.5 text-signal transition-transform duration-200 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
               </a>
             ) : (
-              <span className="text-xs font-mono text-[#66645D]/60">
+              <span className="text-xs font-mono text-muted/60">
                 Production Design Archive
               </span>
             )}

@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { IconGithub, IconLinkedin, IconCheck } from "../Icons";
+import { IconGithub, IconLinkedin, IconCheck, IconSun, IconMoon } from "../Icons";
+import { applyColorScheme, toggleColorScheme } from "@/lib/theme";
 
 export interface CommandItem {
   id: string;
@@ -305,6 +306,37 @@ export default function CommandPalette() {
 
       // ACTIONS
       {
+        id: "act-toggle-theme",
+        category: "ACTIONS",
+        label: "Toggle dark / light mode",
+        keywords: ["theme", "dark", "light", "mode", "color", "appearance"],
+        icon: (
+          <>
+            <span className="theme-when-light">
+              <IconMoon className="w-4 h-4" />
+            </span>
+            <span className="theme-when-dark">
+              <IconSun className="w-4 h-4" />
+            </span>
+          </>
+        ),
+        perform: ({ showToast }) => {
+          const next = toggleColorScheme();
+          showToast(`Switched to ${next} mode`);
+        },
+      },
+      {
+        id: "act-system-theme",
+        category: "ACTIONS",
+        label: "Follow system theme",
+        keywords: ["system", "auto", "theme", "dark", "light", "reset"],
+        icon: <IconSun className="w-4 h-4" />,
+        perform: ({ showToast }) => {
+          const next = applyColorScheme("system");
+          showToast(`Following system theme (${next})`);
+        },
+      },
+      {
         id: "act-copy-email",
         category: "ACTIONS",
         label: "Copy email address",
@@ -437,11 +469,11 @@ export default function CommandPalette() {
     >
       {/* Sleek, compact command modal (max-w-[440px]) */}
       <div
-        className="command-dialog-enter relative w-full max-w-[440px] rounded-xl border border-white/[0.12] bg-[#ECEAE3]/95 shadow-[0_24px_64px_rgba(0,0,0,0.85),0_0_24px_rgba(0,0,0,0.5)] backdrop-blur-2xl overflow-hidden flex flex-col"
+        className="command-dialog-enter relative w-full max-w-[440px] rounded-xl border border-rule bg-surface-elevated overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Bar */}
-        <div className="flex items-center px-4 py-3 border-b border-white/[0.08] bg-[#E9E6DD]/50">
+        <div className="flex items-center px-4 py-3 border-b border-rule bg-surface/60">
           <input
             ref={inputRef}
             type="text"
@@ -450,14 +482,14 @@ export default function CommandPalette() {
             onKeyDown={handleInputKeyDown}
             placeholder="Where to?"
             style={{ outline: "none", boxShadow: "none" }}
-            className="w-full bg-transparent text-[13px] sm:text-sm font-normal text-[#171717] placeholder-[#66645D]/45 placeholder:text-xs border-none outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 tracking-normal shadow-none"
+            className="w-full bg-transparent text-[13px] sm:text-sm font-normal text-ink placeholder-muted/55 placeholder:text-xs border-none outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 tracking-normal shadow-none"
           />
 
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-[10px] font-mono text-[#66645D]/60 hover:text-[#171717] px-1 py-0.5 rounded cursor-pointer"
+              className="text-[10px] font-mono text-muted/70 hover:text-ink px-1 py-0.5 rounded cursor-pointer"
             >
               ✕
             </button>
@@ -466,8 +498,8 @@ export default function CommandPalette() {
 
         {/* Toast confirmation */}
         {toastMessage && (
-          <div className="mx-3 mt-2 py-1.5 px-2.5 rounded-lg bg-[#D92D27]/15 border border-[#D92D27]/30 flex items-center gap-2 text-[11px] font-mono text-[#171717]">
-            <IconCheck className="w-3.5 h-3.5 text-[#D92D27] shrink-0" />
+          <div className="mx-3 mt-2 py-1.5 px-2.5 rounded-lg bg-signal/15 border border-signal/35 flex items-center gap-2 text-[11px] font-mono text-ink">
+            <IconCheck className="w-3.5 h-3.5 text-signal shrink-0" />
             <span className="truncate">{toastMessage}</span>
           </div>
         )}
@@ -479,14 +511,14 @@ export default function CommandPalette() {
         >
           {filteredCommands.length === 0 ? (
             <div className="py-8 px-4 text-center">
-              <p className="text-xs text-[#66645D]">
+              <p className="text-xs text-muted">
                 No commands matching &ldquo;{query}&rdquo;
               </p>
             </div>
           ) : (
             Object.entries(groupedCategories).map(([category, items]) => (
               <div key={category} className="mb-1.5 last:mb-0">
-                <div className="px-2.5 pt-2 pb-1 text-[10px] font-mono font-medium tracking-widest text-[#66645D]/45 uppercase">
+                <div className="px-2.5 pt-2 pb-1 text-[10px] font-mono font-medium tracking-widest text-muted/55 uppercase">
                   {category}
                 </div>
 
@@ -505,12 +537,12 @@ export default function CommandPalette() {
                         onMouseEnter={() => setActiveId(cmd.id)}
                         onMouseLeave={() => setActiveId(null)}
                         className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center gap-2.5 transition-colors duration-100 cursor-pointer ${isHoveredOrActive
-                          ? "bg-[#DEDAD0] text-[#171717]"
-                          : "text-[#66645D] hover:bg-[#E4E1D8] hover:text-[#171717]"
+                          ? "bg-surface-strong text-ink"
+                          : "text-muted hover:bg-surface-mid hover:text-ink"
                           }`}
                       >
                         <span
-                          className={`shrink-0 transition-colors ${isHoveredOrActive ? "text-[#D92D27]" : "text-[#66645D]/70"
+                          className={`shrink-0 transition-colors ${isHoveredOrActive ? "text-signal" : "text-muted/75"
                             }`}
                         >
                           {cmd.icon}
@@ -528,7 +560,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Minimal Footer */}
-        <div className="px-3.5 py-2 bg-[#E9E6DD]/80 border-t border-white/[0.06] flex items-center gap-4 text-[9.5px] font-mono tracking-wider text-[#66645D]/45 select-none">
+        <div className="px-3.5 py-2 bg-surface/80 border-t border-rule flex items-center gap-4 text-[9.5px] font-mono tracking-wider text-muted/60 select-none">
           <span>↑↓ NAVIGATE</span>
           <span>↵ SELECT</span>
           <span>ESC CLOSE</span>

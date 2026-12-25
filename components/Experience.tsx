@@ -78,16 +78,16 @@ export default function Experience() {
             }}
             aria-hidden="true"
           >
-            <span className="font-display font-black uppercase text-[clamp(3.0rem,13.5vw,7.8rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
+            <span className="font-display font-black uppercase text-[clamp(3.0rem,13.5vw,7.8rem)] leading-none tracking-[-0.03em] inline-block text-ink select-none whitespace-nowrap">
               EXPERIENCE
             </span>
           </div>
 
           <div className="relative z-10 pt-1.5 sm:pt-4">
-            <h2 className="font-display text-3xl min-[360px]:text-4xl sm:text-5xl font-bold tracking-tight text-[#171717]">
-              Experience,<br /><span className="text-[#1F3A62]">distilled.</span>
+            <h2 className="font-display text-3xl min-[360px]:text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+              Experience,<br /><span className="text-system">distilled.</span>
             </h2>
-            <p className="mt-4 sm:mt-5 max-w-xs text-xs min-[380px]:text-sm leading-relaxed text-[#66645D]">
+            <p className="mt-4 sm:mt-5 max-w-xs text-xs min-[380px]:text-sm leading-relaxed text-muted">
               My professional journey working in teams and institutions, coupled with my impact.
             </p>
           </div>
@@ -102,8 +102,8 @@ export default function Experience() {
                 key={item.id}
                 id={`exp-${item.id}`}
                 className={`scroll-mt-28 overflow-hidden rounded-2xl border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen
-                  ? "border-[#171717]/18 bg-[#DEDAD0]/75 shadow-[0_20px_50px_rgba(0,0,0,.22)]"
-                  : "border-[#171717]/[0.07] bg-[#E9E6DD]/35 hover:border-[#171717]/16 hover:bg-[#DEDAD0]/45"
+                  ? "border-ink/20 bg-surface-strong/75"
+                  : "border-ink/[0.08] bg-surface/40 hover:border-ink/16 hover:bg-surface-strong/50"
                   }`}
               >
                 <button
@@ -112,19 +112,19 @@ export default function Experience() {
                   aria-expanded={isOpen}
                   className="group flex w-full items-start gap-3 min-[380px]:gap-4 p-4 min-[380px]:p-5 sm:p-6 text-left cursor-pointer focus:outline-none"
                 >
-                  <span className="mt-0.5 font-mono text-[11px] text-[#D92D27] transition-transform duration-300 group-hover:scale-110">
+                  <span className="mt-0.5 font-mono text-[11px] text-signal transition-transform duration-300 group-hover:scale-110">
                     0{index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <span className="font-display text-lg min-[380px]:text-xl font-semibold tracking-tight text-[#171717] sm:text-2xl transition-colors duration-300 group-hover:text-[#171717]">
+                      <span className="font-display text-lg min-[380px]:text-xl font-semibold tracking-tight text-ink sm:text-2xl transition-colors duration-300 group-hover:text-ink">
                         {item.company}
                       </span>
-                      <span className="font-mono text-[11px] text-[#66645D]">
+                      <span className="font-mono text-[11px] text-muted">
                         {item.dateRange}
                       </span>
                     </span>
-                    <span className="mt-1 block text-xs min-[380px]:text-sm text-[#D92D27]">
+                    <span className="mt-1 block text-xs min-[380px]:text-sm text-signal">
                       {item.title}
                     </span>
                     <div
@@ -136,16 +136,16 @@ export default function Experience() {
                     >
                       <span
                         id={`exp-teaser-inner-${item.id}`}
-                        className="overflow-hidden block max-w-xl text-xs leading-relaxed text-[#66645D]"
+                        className="overflow-hidden block max-w-xl text-xs leading-relaxed text-muted"
                       >
                         {shortSummary}
                       </span>
                     </div>
                   </span>
                   <span
-                    className={`mt-1 flex h-7 w-7 shrink-0 items-center text-sm justify-center rounded-full border border-[#171717]/10 text-[#66645D] transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isOpen
-                      ? "rotate-45 bg-[#D92D27] text-[#F1EFE8] border-transparent scale-105 shadow-[0_0_12px_rgba(232,150,60,0.2)]"
-                      : "group-hover:border-[#D92D27]/50 group-hover:text-[#171717]"
+                    className={`mt-1 flex h-7 w-7 shrink-0 items-center text-sm justify-center rounded-full border border-ink/10 text-muted transition-all duration-400 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isOpen
+                      ? "rotate-45 bg-signal text-[#121110] border-transparent scale-105"
+                      : "group-hover:border-signal/50 group-hover:text-ink"
                       }`}
                   >
                     +
@@ -159,8 +159,8 @@ export default function Experience() {
                   data-open={isOpen ? "true" : "false"}
                 >
                   <div id={`exp-inner-${item.id}`} className="accordion-inner">
-                    <div className="border-t border-[#171717]/8 px-4 pb-5 pt-4 min-[380px]:px-5 min-[380px]:pb-6 sm:px-6">
-                      <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#66645D]">
+                    <div className="border-t border-ink/8 px-4 pb-5 pt-4 min-[380px]:px-5 min-[380px]:pb-6 sm:px-6">
+                      <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-muted">
                         {item.summary}
                       </p>
                       {item.highlights && item.highlights.length > 0 && (
@@ -168,9 +168,9 @@ export default function Experience() {
                           {item.highlights.map((highlight) => (
                             <div
                               key={highlight}
-                              className="group/item rounded-xl bg-[#171717]/4.5 p-3 text-xs leading-relaxed text-[#171717]/85 transition-all duration-300 hover:bg-[#171717]/8 hover:-translate-y-0.5"
+                              className="group/item rounded-xl bg-ink/[0.045] p-3 text-xs leading-relaxed text-ink/85 transition-all duration-300 hover:bg-ink/[0.08] hover:-translate-y-0.5"
                             >
-                              <span className="mr-1 text-[#D92D27] inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
+                              <span className="mr-1 text-signal inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
                                 *
                               </span>
                               {highlight}
@@ -186,17 +186,17 @@ export default function Experience() {
                               href={sub.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group flex items-center justify-between gap-4 rounded-xl border border-[#171717]/[0.07] bg-[#F1EFE8]/35 px-4 py-3 transition-all duration-300 hover:border-[#1F3A62]/45 hover:bg-[#F1EFE8]/60 hover:-translate-y-0.5"
+                              className="group flex items-center justify-between gap-4 rounded-xl border border-ink/[0.08] bg-paper/45 px-4 py-3 transition-all duration-300 hover:border-system/45 hover:bg-paper/75 hover:-translate-y-0.5"
                             >
                               <span>
-                                <span className="block text-sm font-medium text-[#171717] transition-colors group-hover:text-[#1F3A62]">
+                                <span className="block text-sm font-medium text-ink transition-colors group-hover:text-system">
                                   {sub.title}
                                 </span>
-                                <span className="mt-0.5 block text-xs text-[#66645D]">
+                                <span className="mt-0.5 block text-xs text-muted">
                                   {sub.description}
                                 </span>
                               </span>
-                              <IconArrowUpRight className="h-4 w-4 shrink-0 text-[#1F3A62] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                              <IconArrowUpRight className="h-4 w-4 shrink-0 text-system transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                             </a>
                           ))}
                         </div>
@@ -205,7 +205,7 @@ export default function Experience() {
                         {item.tags?.map((tag) => (
                           <span
                             key={tag}
-                            className="soft-chip px-2.5 py-1 text-[10px] font-mono text-[#66645D]"
+                            className="soft-chip px-2.5 py-1 text-[10px] font-mono text-muted"
                           >
                             {tag}
                           </span>

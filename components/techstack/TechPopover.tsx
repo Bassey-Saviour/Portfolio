@@ -24,17 +24,17 @@ export default function TechPopover({ tool, index, totalInRow = 11, onClose }: T
       className={`popover-enter absolute bottom-[calc(100%+10px)] ${alignClass} pointer-events-auto z-50 select-none`}
       role="tooltip"
     >
-      <div className="relative min-w-60 w-max overflow-hidden rounded-2xl bg-[#222222] p-3.5 text-[#F1EFE8] shadow-[0_14px_28px_rgba(23,23,23,0.18)]">
+      <div className="relative min-w-60 w-max overflow-hidden rounded-2xl border border-rule bg-ink p-3.5 text-paper">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F1EFE8]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-paper">
               <BrandMark type={tool.type} color={tool.color} className="h-3.5 w-3.5" />
             </div>
             <div>
-            <h3 className="font-display text-sm font-bold tracking-tight text-[#F1EFE8] truncate">
+            <h3 className="font-display text-sm font-bold tracking-tight text-paper truncate">
               {tool.name}
             </h3>
-            <p className="text-xs leading-relaxed text-[#F1EFE8]/70 text-nowrap">
+            <p className="text-xs leading-relaxed text-paper/70 text-nowrap">
               {tool.category}
             </p>
             </div>
@@ -48,16 +48,12 @@ export default function TechPopover({ tool, index, totalInRow = 11, onClose }: T
                   onClose();
                 }}
                 aria-label="Dismiss inspector"
-                className="h-5 w-5 rounded-sm flex items-center justify-center text-[#F1EFE8]/60 hover:text-[#171717] hover:bg-[#F1EFE8] transition-colors text-[10px]"
+                className="h-5 w-5 rounded-sm flex items-center justify-center text-paper/60 hover:text-ink hover:bg-paper transition-colors text-[10px]"
               >
                 ✕
               </button>
             )}
         </div>
-        {/* <p className="pt-2.5 text-xs leading-relaxed text-[#F1EFE8]/70">
-          {tool.category}
-        </p> */}
-
       </div>
     </div>
   );

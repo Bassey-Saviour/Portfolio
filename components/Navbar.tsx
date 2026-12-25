@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { IconBrandMark, IconDownload, IconCommand } from "./Icons";
+import { IconBrandMark, IconDownload, IconCommand, IconSun, IconMoon } from "./Icons";
 import { openCommandPalette } from "./command/CommandPalette";
+import { toggleColorScheme } from "@/lib/theme";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("hero");
@@ -112,7 +113,7 @@ export default function Navbar() {
         ? "translate-y-0 opacity-100"
         : "-translate-y-full opacity-0 pointer-events-none"
         } ${isScrolled
-          ? "bg-[#F1EFE8] border-b border-[#171717]/20 py-3 sm:py-2.5"
+          ? "bg-paper border-b border-ink/20 py-3 sm:py-2.5"
           : "bg-transparent py-4 sm:py-5 border-b border-transparent"
         }`}
     >
@@ -125,9 +126,9 @@ export default function Navbar() {
         >
           <IconBrandMark className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
           <div>
-            <div className="font-display font-bold text-xl sm:text-2xl text-[#171717] tracking-tight">
-              <span className="text-[#D92D27] transition-colors group-hover:text-[#D92D27]">Saviour</span>{" "}
-              <span className="transition-colors group-hover:text-[#D92D27]">Bassey</span>
+            <div className="font-display font-bold text-xl sm:text-2xl text-ink tracking-tight">
+              <span className="text-signal transition-colors group-hover:text-signal">Saviour</span>{" "}
+              <span className="transition-colors group-hover:text-signal">Bassey</span>
             </div>
           </div>
         </Link>
@@ -142,8 +143,8 @@ export default function Navbar() {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href, link.id)}
                 className={`relative py-1 text-xs font-medium transition-colors duration-200 ${isActive
-                  ? "text-[#D92D27] font-semibold animated-underline"
-                  : "text-[#66645D] hover:text-[#171717] animated-underline"
+                  ? "text-signal font-semibold animated-underline"
+                  : "text-muted hover:text-ink animated-underline"
                   }`}
               >
                 {link.label}
@@ -152,12 +153,37 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Actions: Command Palette Trigger & Desktop Resume Button */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Actions: Theme Toggle, Command Palette Trigger & Desktop Resume Button */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={() => toggleColorScheme()}
+            className={`flex items-center justify-center p-2 transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95 ${
+              isScrolled
+                ? "text-muted hover:text-ink"
+                : "text-ink hover:text-ink lg:text-[#121110] lg:hover:text-[#121110]"
+            }`}
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <span className="theme-when-light items-center justify-center">
+              <IconMoon className="w-4 h-4 text-current" />
+              <span className="sr-only">Switch to dark mode</span>
+            </span>
+            <span className="theme-when-dark items-center justify-center">
+              <IconSun className="w-4 h-4 text-current" />
+              <span className="sr-only">Switch to light mode</span>
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={openCommandPalette}
-            className={`flex items-center justify-center p-2 hover:text-[#171717] transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95 ${isScrolled? "text-[#66645D]" : "text-[#171717]"}`}
+            className={`flex items-center justify-center p-2 transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95 ${
+              isScrolled
+                ? "text-muted hover:text-ink"
+                : "text-ink hover:text-ink lg:text-[#121110] lg:hover:text-[#121110]"
+            }`}
             aria-label="Open command palette (Cmd+K)"
             title="Command Palette (Cmd+K)"
           >
@@ -166,9 +192,9 @@ export default function Navbar() {
 
           <a
             href="/resume"
-            className={`hidden sm:flex btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-[#F1EFE8] bg-[#171717] px-4 py-2 sm:px-5 transition-all duration-200 ${isScrolled ? "hover:bg-[#D92D27]" : "-hover:translate-y-0.5 hover:scale-102"}`}
+            className={`hidden sm:flex btn-tactile group items-center gap-1.5 text-xs font-display font-medium text-paper bg-ink px-4 py-2 sm:px-5 transition-all duration-200 ${isScrolled ? "hover:bg-signal hover:text-[#121110]" : "-hover:translate-y-0.5 hover:scale-102"}`}
           >
-            <IconDownload className={`w-3.5 h-3.5 text-[#D92D27] transition-transform duration-200 group-hover:translate-y-0.5  ${isScrolled && "group-hover:text-[#171717]" }`} />
+            <IconDownload className={`w-3.5 h-3.5 text-signal transition-transform duration-200 group-hover:translate-y-0.5 ${isScrolled && "group-hover:text-[#121110]"}`} />
             <span>Resume</span>
           </a>
         </div>

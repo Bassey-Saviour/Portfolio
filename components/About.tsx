@@ -108,16 +108,16 @@ export default function About() {
         <div className="lg:sticky lg:top-28 lg:self-start flex flex-col gap-5 sm:gap-6">
           <div className="reveal-on-scroll">
             <span className="section-kicker">About Me</span>
-            <h2 className="mt-2.5 sm:mt-3 font-display text-2xl min-[360px]:text-3xl font-bold tracking-tight text-[#171717] sm:text-5xl">
+            <h2 className="mt-2.5 sm:mt-3 font-display text-2xl min-[360px]:text-3xl font-bold tracking-tight text-ink sm:text-5xl">
               Meet
               <br />
-              <span className="text-[#D92D27]">Saviour.</span>
+              <span className="text-signal">Saviour.</span>
             </h2>
           </div>
 
           {/* Grounded Operating Principles on the Sticky Rail */}
-          <div className="reveal-on-scroll pt-5 sm:pt-6 border-t border-[#171717]/10">
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#D92D27]">
+          <div className="reveal-on-scroll pt-5 sm:pt-6 border-t border-ink/10">
+            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-signal">
               Operating principles
             </p>
             <div className="mt-3.5 sm:mt-4 space-y-2 sm:space-y-2.5">
@@ -126,10 +126,10 @@ export default function About() {
                   key={principle}
                   className="group/principle flex items-center gap-3 py-0.5 sm:py-1 transition-colors duration-200"
                 >
-                  <span className="font-mono text-xs text-[#D92D27]/70">
+                  <span className="font-mono text-xs text-signal/70">
                     0{index + 1}
                   </span>
-                  <span className="font-display text-xs min-[360px]:text-sm sm:text-base font-medium text-[#171717] transition-colors duration-200 group-hover/principle:text-[#D92D27]">
+                  <span className="font-display text-xs min-[360px]:text-sm sm:text-base font-medium text-ink transition-colors duration-200 group-hover/principle:text-signal">
                     {principle}
                   </span>
                 </div>
@@ -140,25 +140,22 @@ export default function About() {
 
         <div>
           {/* Natural, grounded lead without designer title */}
-          <p className="reveal-on-scroll font-display text-[clamp(1.25rem,2.4vw,2.15rem)] font-bold leading-[1.3] tracking-tight text-[#171717]">
+          <p className="reveal-on-scroll font-display text-[clamp(1.25rem,2.4vw,2.15rem)] font-bold leading-[1.3] tracking-tight text-ink">
             I build interfaces, manage{" "}
-            <span className="text-[#D92D27]">network infrastructure</span>, and collect skills along the way. Most of all, I turn people&apos;s abstractions into things that work.
+            <span className="text-signal">network infrastructure</span>, and collect skills along the way. Most of all, I turn people&apos;s abstractions into things that work.
           </p>
 
           {/* Real, human narrative with zero AI buzzwords */}
-          <div className="reveal-on-scroll reveal-delay-150 mt-3.5 sm:mt-5 max-w-xl text-xs sm:text-[13.5px] leading-relaxed text-[#66645D]/90">
+          <div className="reveal-on-scroll reveal-delay-150 mt-3.5 sm:mt-5 max-w-xl text-xs sm:text-[13.5px] leading-relaxed text-muted/90">
             <p>
               First-class computer Science graduate with a habit of picking up whatever skills a project demands. That ranges from configuring networks at total energies, designing and building web interfaces and developing backend systems. I care about things that feel solid and actually work.
             </p>
           </div>
 
           <div className="reveal-on-scroll reveal-delay-350 mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
-            {/* <span className="rounded-full border border-[#171717]/15 bg-[#E9E6DD] px-3 py-1.5 text-[10px] font-mono font-medium uppercase tracking-[0.1em] text-[#171717]">
-              First-Class Honours · 4.87 CGPA
-            </span> */}
             <a
               href="/resume"
-              className="btn-shimmer btn-tactile group inline-flex items-center gap-2 rounded-full bg-[#D92D27] px-5 py-2.5 text-xs font-display font-semibold text-[#171717] shadow-[0_2px_12px_rgba(232,150,60,0.25)] hover:shadow-[0_4px_24px_rgba(232,150,60,0.45)]"
+              className="btn-shimmer btn-tactile group inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-xs font-display font-semibold text-[#121110]"
             >
               <IconDownload className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
               <span>View Full Resume</span>
@@ -170,7 +167,7 @@ export default function About() {
                 document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 window.history.pushState(null, "", "/contact");
               }}
-              className="btn-tactile group inline-flex items-center gap-2 rounded-full bg-[#DEDAD0]/75 hover:bg-[#E0DCD2] border border-[#171717]/15 hover:border-[#D92D27]/50 px-5 py-2.5 text-xs font-display font-medium text-[#171717] transition-all duration-300"
+              className="btn-tactile group inline-flex items-center gap-2 rounded-full bg-surface-strong/75 hover:bg-surface-strong border border-ink/15 hover:border-signal/50 px-5 py-2.5 text-xs font-display font-medium text-ink transition-all duration-300"
             >
               <span>Get in touch</span>
             </a>

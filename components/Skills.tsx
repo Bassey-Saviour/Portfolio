@@ -26,13 +26,13 @@ const proficiencies = [
   {
     title: "Networking & infra",
     copy: "Calm, methodical problem-solving from the cable to the console.",
-    accent: "#1F3A62",
+    accent: "var(--system)",
     tools: ["Cisco CLI", "LAN / WAN", "SSH", "Diagnostics"],
   },
   {
     title: "Leadership",
     copy: "Turning ambiguity into a plan a team can move with.",
-    accent: "#D92D27",
+    accent: "var(--signal)",
     tools: ["Roadmaps", "Prioritisation", "Documentation", "Coordination"],
   },
 ];
@@ -63,7 +63,7 @@ export default function Skills() {
           }}
           aria-hidden="true"
         >
-          <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
+          <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-ink select-none whitespace-nowrap">
             SKILLS
           </span>
         </div>
@@ -71,8 +71,8 @@ export default function Skills() {
         {/* Reframed header text: sits with crystal clarity in front */}
         <div className="reveal-on-scroll relative z-10 pt-1.5 sm:pt-4">
           <div>
-            <h2 className="font-display text-3xl min-[360px]:text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl">
-              A versatile <span className="text-[#D92D27]">build kit.</span>
+            <h2 className="font-display text-3xl min-[360px]:text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              A versatile <span className="text-signal">build kit.</span>
             </h2>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function Skills() {
             key={item.title}
             onMouseMove={handleMouseMove}
             style={{ transitionDelay: `${index * 130}ms` }}
-            className="reveal-on-scroll group relative min-h-56 sm:min-h-64 sm:last:col-span-2 lg:last:col-span-1 overflow-hidden rounded-[1rem] border border-[#171717]/[0.08] bg-[#E9E6DD]/45 p-4 min-[380px]:p-5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-[#171717]/25 hover:bg-[#DEDAD0]/70"
+            className="reveal-on-scroll group relative min-h-56 sm:min-h-64 sm:last:col-span-2 lg:last:col-span-1 overflow-hidden rounded-[1rem] border border-ink/[0.08] bg-surface/55 p-4 min-[380px]:p-5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-ink/25 hover:bg-surface-strong/75"
           >
             {/* Watermark Number with 3D Depth Shift */}
             <span
@@ -100,10 +100,10 @@ export default function Skills() {
               style={{ color: item.accent, backgroundColor: item.accent }}
             />
 
-            <h3 className="relative mt-10 font-display text-2xl font-semibold leading-none tracking-tight text-[#171717] transition-colors duration-300 group-hover:text-[#D92D27]">
+            <h3 className="relative mt-10 font-display text-2xl font-semibold leading-none tracking-tight text-ink transition-colors duration-300 group-hover:text-signal">
               {item.title}
             </h3>
-            <p className="relative mt-3 text-xs leading-relaxed text-[#66645D] transition-colors duration-300 group-hover:text-[#171717]/90">
+            <p className="relative mt-3 text-xs leading-relaxed text-muted transition-colors duration-300 group-hover:text-ink/90">
               {item.copy}
             </p>
 
@@ -111,7 +111,7 @@ export default function Skills() {
               {item.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-sm border border-[#171717]/15 bg-transparent px-2 py-1 text-[10px] font-mono text-[#171717]/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#171717]/35 hover:text-[#D92D27] hover:bg-[#F1EFE8]"
+                  className="rounded-sm border border-ink/15 bg-transparent px-2 py-1 text-[10px] font-mono text-ink/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/35 hover:text-signal hover:bg-paper"
                 >
                   {tool}
                 </span>

@@ -70,7 +70,7 @@ export default function SectionTracker() {
         {/* Delicate vertical spine line on the right */}
         <div
           aria-hidden="true"
-          className="absolute right-0 top-3 bottom-3 w-px bg-[#171717]/20"
+          className="absolute right-0 top-3 bottom-3 w-px bg-ink/20"
         />
 
         {SECTIONS.map((section, idx) => {
@@ -83,17 +83,17 @@ export default function SectionTracker() {
               key={section.id}
               href={sectionPath}
               onClick={(e) => scrollToSection(e, section.id)}
-              className="group flex items-center justify-end gap-3 cursor-pointer py-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D92D27]/40 transition-transform duration-200"
+              className="group flex items-center justify-end gap-3 cursor-pointer py-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-signal/40 transition-transform duration-200"
             >
               {/* Section label with persistent padding and chill spring pill entrance */}
               <div className="relative flex items-center justify-end">
                 <span
                   className={`relative z-10 inline-block py-1 text-[11px] font-display transition-colors duration-200 select-none ${
                     isActive
-                      ? "text-[#D92D27] font-semibold tracking-wide"
+                      ? "text-signal font-semibold tracking-wide"
                       : isPassed
-                      ? "text-[#66645D]/45 font-normal tracking-normal group-hover:text-[#171717]/80"
-                      : "text-[#66645D]/20 font-normal tracking-normal group-hover:text-[#66645D]/60"
+                      ? "text-muted/45 font-normal tracking-normal group-hover:text-ink/80"
+                      : "text-muted/20 font-normal tracking-normal group-hover:text-muted/60"
                   }`}
                 >
                   {section.label}
@@ -104,10 +104,10 @@ export default function SectionTracker() {
                 <span
                   className={`transition-all duration-350 block ${
                     isActive
-                      ? "w-2 h-2 bg-[#D92D27]"
+                      ? "w-2 h-2 bg-signal"
                       : isPassed
-                      ? "w-1.5 h-1.5 bg-[#66645D]/40 group-hover:bg-[#D92D27]"
-                      : "w-1.5 h-1.5 bg-[#171717]/20 group-hover:bg-[#66645D]"
+                      ? "w-1.5 h-1.5 bg-muted/40 group-hover:bg-signal"
+                      : "w-1.5 h-1.5 bg-ink/20 group-hover:bg-muted"
                   }`}
                   style={{
                     transitionTimingFunction: "cubic-bezier(0.34, 1.38, 0.64, 1)",

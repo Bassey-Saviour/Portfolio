@@ -221,21 +221,7 @@ export default function Work() {
     >
       {/* 1. Hairline Horizon Seam: Delicate, clean gradient rule */}
       <div
-        className="absolute top-0 left-0 right-0 w-full h-[1px] pointer-events-none z-10"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(232, 150, 60, 0.08) 20%, rgba(242, 233, 220, 0.18) 50%, rgba(232, 150, 60, 0.08) 80%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 2. Very subtle ambient dawn: strictly below the seam (above stays sharp dark), feathers naturally to 0% with no cut */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-32 pointer-events-none z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 55% 100% at 50% 0%, rgba(232, 150, 60, 0.07) 0%, rgba(232, 150, 60, 0.018) 45%, transparent 80%)",
-        }}
+        className="absolute top-0 left-0 right-0 w-full h-[1px] pointer-events-none z-10 bg-gradient-to-r from-transparent via-ink/15 to-transparent"
         aria-hidden="true"
       />
 
@@ -259,17 +245,17 @@ export default function Work() {
             }}
             aria-hidden="true"
           >
-            <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
+            <span className="font-display font-black uppercase text-[clamp(3.8rem,18.5vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-ink select-none whitespace-nowrap">
               PROJECTS
             </span>
           </div>
 
           {/* Reframed header text: sits with crystal clarity in front */}
           <div className="reveal-on-scroll relative z-10 pt-1.5 sm:pt-4">
-            <h2 className="text-2xl min-[360px]:text-3xl sm:text-5xl font-display font-bold text-[#171717] tracking-tight">
-              Work worth<br /><span className="text-[#D92D27]">opening up.</span>
+            <h2 className="text-2xl min-[360px]:text-3xl sm:text-5xl font-display font-bold text-ink tracking-tight">
+              Work worth<br /><span className="text-signal">opening up.</span>
             </h2>
-            <p className="text-[#66645D] text-xs min-[380px]:text-sm sm:text-base mt-2.5 sm:mt-3 max-w-lg leading-relaxed">
+            <p className="text-muted text-xs min-[380px]:text-sm sm:text-base mt-2.5 sm:mt-3 max-w-lg leading-relaxed">
               Systems, web interfaces, and network infrastructure.
             </p>
           </div>
@@ -298,13 +284,13 @@ export default function Work() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-[#D92D27]/30 bg-[#E9E6DD]/95 backdrop-blur-md px-4 py-3 text-xs font-mono text-[#171717] shadow-[0_10px_30px_rgba(0,0,0,0.5)] animate-fade-in"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-signal/35 bg-surface/95 backdrop-blur-md px-4 py-3 text-xs font-mono text-ink animate-fade-in"
         >
-          <span className="h-2 w-2 rounded-full bg-[#D92D27] animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-signal animate-pulse" />
           <span>{toast}</span>
           <button
             onClick={() => setToast(null)}
-            className="ml-2 text-[#66645D] hover:text-[#171717] p-0.5 transition-colors cursor-pointer"
+            className="ml-2 text-muted hover:text-ink p-0.5 transition-colors cursor-pointer"
             aria-label="Dismiss notification"
           >
             ✕

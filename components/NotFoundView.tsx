@@ -16,17 +16,17 @@ export default function NotFoundView() {
   const pathname = usePathname();
 
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#F1EFE8] text-[#171717]">
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-paper text-ink">
       {/* Minimal Top Bar */}
-      <header className="relative z-20 border-b border-[#171717]/15">
+      <header className="relative z-20 border-b border-ink/15">
         <div className="mx-auto flex max-w-5xl lg:max-w-6xl items-center px-4 min-[380px]:px-6 sm:px-8 lg:px-12 py-3">
           <Link
             href="/"
             className="group inline-flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]"
           >
             <IconBrandMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-transform duration-300 group-hover:-rotate-3" />
-            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#171717]">
-              <span className="text-[#D92D27]">Saviour</span> Bassey
+            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-ink">
+              <span className="text-signal">Saviour</span> Bassey
             </span>
           </Link>
         </div>
@@ -47,7 +47,7 @@ export default function NotFoundView() {
             }}
             className="shrink-0 select-none motion-safe:animate-[spin_60s_linear_infinite]"
           >
-            <g fill="#171717" opacity="0.065">
+            <g fill="var(--ink)" opacity="0.065">
               {[0, 60, 120].map((angle) => (
                 <rect
                   key={angle}
@@ -70,7 +70,7 @@ export default function NotFoundView() {
           >
             <span
               style={{ fontSize: "clamp(6.5rem, 16vw, 11.5rem)" }}
-              className="font-display font-black leading-none tracking-tight text-[#171717]"
+              className="font-display font-black leading-none tracking-tight text-ink"
             >
               4
             </span>
@@ -85,7 +85,7 @@ export default function NotFoundView() {
               }}
               className="shrink-0 motion-safe:animate-[spin_24s_linear_infinite]"
             >
-              <g fill="#D92D27">
+              <g fill="var(--signal)">
                 {[0, 60, 120].map((angle) => (
                   <rect
                     key={angle}
@@ -101,20 +101,20 @@ export default function NotFoundView() {
 
             <span
               style={{ fontSize: "clamp(6.5rem, 16vw, 11.5rem)" }}
-              className="font-display font-black leading-none tracking-tight text-[#171717]"
+              className="font-display font-black leading-none tracking-tight text-ink"
             >
               4
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#171717]">
+          <h1 className="mt-4 font-display text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-ink">
             Page Not Found
           </h1>
 
-          <p className="mt-1.5 max-w-sm text-[11px] sm:text-xs leading-relaxed text-[#66645D]">
+          <p className="mt-1.5 max-w-sm text-[11px] sm:text-xs leading-relaxed text-muted">
             Sorry, we couldn&apos;t find anything at{" "}
             {pathname ? (
-              <code className="font-mono text-[#171717] break-all">
+              <code className="font-mono text-ink break-all">
                 {pathname}
               </code>
             ) : (
@@ -125,20 +125,20 @@ export default function NotFoundView() {
 
           <Link
             href="/"
-            className="btn-tactile mt-4 inline-flex items-center justify-center bg-[#D92D27] px-4 py-2 font-display text-[11px] font-semibold tracking-tight text-[#F1EFE8] transition-colors duration-200 hover:bg-[#171717]"
+            className="btn-tactile mt-4 inline-flex items-center justify-center bg-signal px-4 py-2 font-display text-[11px] font-semibold tracking-tight text-[#121110] transition-colors duration-200 hover:bg-ink hover:text-paper"
           >
             Back To Home
           </Link>
 
           <nav
             aria-label="Quick portfolio links"
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] text-[#66645D]"
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] text-muted"
           >
             {QUICK_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="animated-underline transition-colors hover:text-[#171717]"
+                className="animated-underline transition-colors hover:text-ink"
               >
                 {link.label}
               </Link>

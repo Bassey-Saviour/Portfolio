@@ -71,7 +71,7 @@ export default function TechStack() {
           }}
           aria-hidden="true"
         >
-          <span className="font-display font-black uppercase text-[clamp(4.0rem,19vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-[#171717] select-none whitespace-nowrap">
+          <span className="font-display font-black uppercase text-[clamp(4.0rem,19vw,9.5rem)] leading-none tracking-[-0.03em] inline-block text-ink select-none whitespace-nowrap">
             TOOLS
           </span>
         </div>
@@ -79,8 +79,8 @@ export default function TechStack() {
         {/* Reframed header text: sits with crystal clarity in front */}
         <div className="reveal-on-scroll relative z-10 pt-1.5 sm:pt-4">
           <div>
-            <h2 className="font-display text-3xl min-[360px]:text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl">
-              Tools with <span className="text-[#D92D27]">taste.</span>
+            <h2 className="font-display text-3xl min-[360px]:text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              Tools with <span className="text-signal">taste.</span>
             </h2>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function TechStack() {
         <div className="reveal-on-scroll reveal-delay-200 flex flex-col gap-6 sm:gap-8 max-w-4xl mx-auto">
           {toolRows.map((row) => (
             <div key={row.id} className="flex flex-col items-center">
-              <span className="text-[10px] sm:text-[10.5px] font-mono tracking-widest uppercase text-[#66645D]/60 mb-2.5 sm:mb-3">
+              <span className="text-[10px] sm:text-[10.5px] font-mono tracking-widest uppercase text-muted/65 mb-2.5 sm:mb-3">
                 {row.label}
               </span>
               <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
@@ -110,13 +110,13 @@ export default function TechStack() {
           ))}
         </div>
         {activeTool && (
-          <div className="mt-5 flex items-center gap-3 rounded-lg border border-[#171717]/15 bg-[#DEDAD0] px-4 py-3 lg:hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F1EFE8]">
+          <div className="mt-5 flex items-center gap-3 rounded-lg border border-ink/15 bg-surface-strong px-4 py-3 lg:hidden">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-paper">
               <BrandMark type={activeTool.type} color={activeTool.color} className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-sm font-bold tracking-tight text-[#171717]">{activeTool.name}</p>
-              <p className="mt-0.5 text-xs text-[#66645D]">{activeTool.category}</p>
+              <p className="font-display text-sm font-bold tracking-tight text-ink">{activeTool.name}</p>
+              <p className="mt-0.5 text-xs text-muted">{activeTool.category}</p>
             </div>
           </div>
         )}

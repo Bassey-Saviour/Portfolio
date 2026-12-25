@@ -61,7 +61,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1EFE8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F1EFE8" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -77,11 +80,20 @@ export default function RootLayout({
       className={`${archivo.variable} ${archivoBody.variable} ${robotoMono.variable} scroll-smooth`}
     >
       <head>
+        <meta name="color-scheme" content="light" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
+                  var stored = localStorage.getItem('color-scheme');
+                  if (stored === 'light' || stored === 'dark' || stored === 'light dark') {
+                    var meta = document.querySelector('meta[name="color-scheme"]');
+                    if (meta) meta.setAttribute('content', stored);
+                    document.documentElement.setAttribute('data-color-scheme', stored === 'light dark' ? 'system' : stored);
+                  } else {
+                    document.documentElement.setAttribute('data-color-scheme', 'light');
+                  }
                   if (sessionStorage.getItem('portfolio_intro_seen')) {
                     document.documentElement.classList.add('intro-done');
                   }
@@ -91,7 +103,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#F1EFE8] text-[#171717] font-body min-h-screen antialiased selection:bg-[#D92D27] selection:text-[#F1EFE8]">
+      <body className="bg-paper text-ink font-body min-h-screen antialiased selection:bg-signal selection:text-paper">
         {children}
       </body>
     </html>

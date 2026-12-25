@@ -21,7 +21,7 @@ export default function Home() {
       {/* Editorial Minimal Loading Screen (Clean white curtain with kinetic asterisk & progress) */}
       <LoadingScreen />
 
-      <div className="site-shell relative min-h-screen text-[#171717] selection:bg-[#D92D27] selection:text-[#F1EFE8]">
+      <div className="site-shell relative min-h-screen text-ink selection:bg-signal selection:text-paper">
         <Noise
           patternSize={250}
           patternRefreshInterval={3}
@@ -50,8 +50,8 @@ export default function Home() {
           <Work />
           <Experience />
           <Contact />
-          <Footer />
         </div>
+        <Footer />
       </main>
       </div>
     </IntroProvider>

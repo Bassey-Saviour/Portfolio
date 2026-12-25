@@ -137,6 +137,48 @@ export function IconCommand({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+export function IconSun({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+  );
+}
+
+export function IconMoon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
+
 export function IconBrandMark({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg
@@ -147,13 +189,13 @@ export function IconBrandMark({ className = "w-6 h-6" }: { className?: string })
     >
       <path
         d="M 22 22 H 80 A 22 22 0 0 1 102 44 V 48 H 86 V 44 A 6 6 0 0 0 80 38 H 38 Z"
-        fill="#171717"
+        fill="var(--ink)"
       />
       <path
         d="M 22 56 H 82 A 22 22 0 0 1 104 78 V 84 A 22 22 0 0 1 82 106 H 68 L 52 90 H 82 A 6 6 0 0 0 88 84 V 78 A 6 6 0 0 0 82 72 H 38 Z"
-        fill="#D92D27"
+        fill="var(--signal)"
       />
-      <polygon points="22,90 40,90 56,106 38,106" fill="#171717" />
+      <polygon points="22,90 40,90 56,106 38,106" fill="var(--ink)" />
     </svg>
   );
 }

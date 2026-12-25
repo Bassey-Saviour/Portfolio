@@ -242,7 +242,7 @@ export default function CurrentlyWidget() {
       <div
         role="tablist"
         aria-label="Currently in rotation"
-        className="mb-6 flex flex-nowrap items-center justify-center overflow-x-auto border-b border-[#171717]/15 gap-x-6 sm:gap-x-8"
+        className="mb-6 flex flex-nowrap items-center justify-center overflow-x-auto border-b border-ink/15 gap-x-6 sm:gap-x-8"
       >
         {items.map((item, idx) => {
           const isSelected = item.id === activeId;
@@ -261,8 +261,8 @@ export default function CurrentlyWidget() {
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={`shrink-0 border-b-2 pb-3 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors duration-200 ${
                 isSelected
-                  ? "border-[#D92D27] text-[#171717]"
-                  : "border-transparent text-[#66645D]/65 hover:text-[#171717]"
+                  ? "border-signal text-ink"
+                  : "border-transparent text-muted/65 hover:text-ink"
               }`}
             >
               {item.category}
@@ -297,8 +297,8 @@ export default function CurrentlyWidget() {
                             onClick={() => setSpotifyView(view.id)}
                             className={`font-mono text-[10px] font-normal uppercase tracking-[0.12em] transition-colors ${
                               active
-                                ? "text-[#D92D27] underline decoration-[#D92D27] underline-offset-3 decoration-1"
-                                : "text-[#66645D]/70 hover:text-[#171717]"
+                                ? "text-signal underline decoration-signal underline-offset-3 decoration-1"
+                                : "text-muted/70 hover:text-ink"
                             }`}
                           >
                             {view.label}
@@ -314,16 +314,16 @@ export default function CurrentlyWidget() {
                       aria-label="Loading Spotify playback"
                       className="flex items-center gap-4 sm:gap-5"
                     >
-                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0]/50 animate-pulse sm:w-40" />
+                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-surface-strong/50 animate-pulse sm:w-40" />
                       <div className="min-w-0 flex-1 max-w-xs space-y-2.5">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#66645D]">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                           Syncing Spotify…
                         </p>
-                        <div className="h-7 w-48 rounded-sm bg-[#DEDAD0]/80 animate-pulse sm:h-8 sm:w-56" />
-                        <div className="h-4 w-32 rounded-sm bg-[#DEDAD0]/60 animate-pulse" />
-                        <div className="h-3 w-24 rounded-sm bg-[#DEDAD0]/40 animate-pulse" />
+                        <div className="h-7 w-48 rounded-sm bg-surface-strong/80 animate-pulse sm:h-8 sm:w-56" />
+                        <div className="h-4 w-32 rounded-sm bg-surface-strong/60 animate-pulse" />
+                        <div className="h-3 w-24 rounded-sm bg-surface-strong/40 animate-pulse" />
                         <div className="pt-1">
-                          <div className="h-3.5 w-28 rounded-sm bg-[#DEDAD0]/50 animate-pulse" />
+                          <div className="h-3.5 w-28 rounded-sm bg-surface-strong/50 animate-pulse" />
                         </div>
                       </div>
                     </div>
@@ -331,7 +331,7 @@ export default function CurrentlyWidget() {
 
                   {activeSpotifyView === "now" && !isLoadingSpotify && (
                     <div className="flex items-center gap-4 sm:gap-5">
-                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-40">
+                      <div className="relative aspect-square w-40 shrink-0 overflow-hidden rounded-sm bg-surface-strong sm:w-40">
                         {primaryTrack.cover && (
                           <img
                             src={primaryTrack.cover}
@@ -344,7 +344,7 @@ export default function CurrentlyWidget() {
                         {primaryTrack.isLivePlaying && (
                           <span
                             aria-hidden="true"
-                            className="absolute bottom-2 left-2 flex h-5.5 items-end gap-[2px] bg-[#171717]/15 px-1.5 py-1"
+                            className="absolute bottom-2 left-2 flex h-5.5 items-end gap-[2px] bg-[#171717]/65 px-1.5 py-1"
                           >
                             <i className="h-2 w-[2px] bg-[#F1EFE8] animate-[musicBar_0.8s_ease-in-out_infinite_alternate]" />
                             <i className="h-4 w-[2px] bg-[#F1EFE8] animate-[musicBar_1.1s_ease-in-out_infinite_alternate_0.2s]" />
@@ -353,17 +353,17 @@ export default function CurrentlyWidget() {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
                           {primaryTrack.kicker}
                         </p>
-                        <h3 className="mt-2 truncate font-display text-2xl font-bold leading-[1.05] tracking-tight text-[#171717] sm:text-3xl">
+                        <h3 className="mt-2 truncate font-display text-2xl font-bold leading-[1.05] tracking-tight text-ink sm:text-3xl">
                           {primaryTrack.title}
                         </h3>
-                        <p className="mt-0 truncate text-sm text-[#66645D]">
+                        <p className="mt-0 truncate text-sm text-muted">
                           {primaryTrack.subtitle}
                         </p>
                         {primaryTrack.badge && (
-                          <p className="mt-2 truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#171717]/65">
+                          <p className="mt-2 truncate font-mono text-[10px] uppercase tracking-[0.1em] text-ink/65">
                             {primaryTrack.badge}
                           </p>
                         )}
@@ -372,7 +372,7 @@ export default function CurrentlyWidget() {
                             href={primaryTrack.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-3 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
+                            className="mt-3 inline-block font-mono text-xs text-signal transition-colors hover:text-ink"
                             aria-label={`Open ${primaryTrack.title} on Spotify`}
                           >
                             Open in Spotify ↗
@@ -388,9 +388,9 @@ export default function CurrentlyWidget() {
                         (track: SpotifyRecentTrack) => (
                           <li
                             key={`${track.id}-${track.playedAt}`}
-                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                            className="flex items-center gap-3 border-b border-ink/10 pb-3"
                           >
-                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-surface-strong">
                               {track.albumArt && (
                                 <img
                                   src={track.albumArt}
@@ -402,13 +402,13 @@ export default function CurrentlyWidget() {
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                              <p className="truncate font-display text-sm font-bold text-ink">
                                 {track.title}
                               </p>
-                              <p className="truncate text-xs text-[#66645D]">
+                              <p className="truncate text-xs text-muted">
                                 {track.artist}
                               </p>
-                              <p className="mt-0.5 font-mono text-[10px] text-[#66645D]/75">
+                              <p className="mt-0.5 font-mono text-[10px] text-muted/75">
                                 {formatRelativeTime(track.playedAt)}
                               </p>
                             </div>
@@ -418,7 +418,7 @@ export default function CurrentlyWidget() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${track.title} on Spotify`}
-                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                                className="shrink-0 font-mono text-xs text-signal hover:text-ink"
                               >
                                 ↗
                               </a>
@@ -435,12 +435,12 @@ export default function CurrentlyWidget() {
                         (track: SpotifyTrack, idx: number) => (
                           <li
                             key={track.id}
-                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                            className="flex items-center gap-3 border-b border-ink/10 pb-3"
                           >
-                            <span className="w-5 shrink-0 font-mono text-[11px] text-[#D92D27]">
+                            <span className="w-5 shrink-0 font-mono text-[11px] text-signal">
                               0{idx + 1}
                             </span>
-                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-surface-strong">
                               {track.albumArt && (
                                 <img
                                   src={track.albumArt}
@@ -452,10 +452,10 @@ export default function CurrentlyWidget() {
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                              <p className="truncate font-display text-sm font-bold text-ink">
                                 {track.title}
                               </p>
-                              <p className="truncate text-xs text-[#66645D]">
+                              <p className="truncate text-xs text-muted">
                                 {track.artist}
                               </p>
                             </div>
@@ -465,7 +465,7 @@ export default function CurrentlyWidget() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${track.title} on Spotify`}
-                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                                className="shrink-0 font-mono text-xs text-signal hover:text-ink"
                               >
                                 ↗
                               </a>
@@ -482,9 +482,9 @@ export default function CurrentlyWidget() {
                         (playlist: SpotifyPlaylist) => (
                           <li
                             key={playlist.id}
-                            className="flex items-center gap-3 border-b border-[#171717]/10 pb-3"
+                            className="flex items-center gap-3 border-b border-ink/10 pb-3"
                           >
-                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#DEDAD0]">
+                            <div className="h-12 w-12 shrink-0 overflow-hidden bg-surface-strong">
                               {playlist.image && (
                                 <img
                                   src={playlist.image}
@@ -496,10 +496,10 @@ export default function CurrentlyWidget() {
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-display text-sm font-bold text-[#171717]">
+                              <p className="truncate font-display text-sm font-bold text-ink">
                                 {playlist.name}
                               </p>
-                              <p className="truncate font-mono text-[10px] uppercase tracking-[0.08em] text-[#66645D]">
+                              <p className="truncate font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                                 {playlist.trackCount !== null
                                   ? `${playlist.trackCount} tracks`
                                   : "Playlist"}
@@ -512,7 +512,7 @@ export default function CurrentlyWidget() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${playlist.name} playlist on Spotify`}
-                                className="shrink-0 font-mono text-xs text-[#D92D27] hover:text-[#171717]"
+                                className="shrink-0 font-mono text-xs text-signal hover:text-ink"
                               >
                                 ↗
                               </a>
@@ -543,9 +543,9 @@ export default function CurrentlyWidget() {
                     {readingBooks.map((book) => (
                       <li
                         key={book.id}
-                        className="flex items-start gap-4 border-b border-[#171717]/10 pb-5 md:border-b-0 md:pb-0"
+                        className="flex items-start gap-4 border-b border-ink/10 pb-5 md:border-b-0 md:pb-0"
                       >
-                        <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-sm bg-[#DEDAD0] sm:w-25">
+                        <div className="aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-sm bg-surface-strong sm:w-25">
                           <BookCover
                             key={`${book.id}-${book.cover ?? ""}-${book.isbn ?? ""}`}
                             book={book}
@@ -553,35 +553,25 @@ export default function CurrentlyWidget() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.14em]">
-                            {/* <span
-                              className={
-                                book.status === "Reading" ||
-                                book.status === "Re-reading"
-                                  ? "text-[#D92D27]"
-                                  : "text-[#66645D]"
-                              }
-                            >
-                              {book.status}
-                            </span> */}
                             {typeof book.progress === "number" && (
-                              <span className="text-[#66645D]">
+                              <span className="text-muted">
                                 · {book.progress}%
                               </span>
                             )}
                           </div>
-                          <h3 className="mt-1.5 font-display text-xl font-bold leading-[1.08] tracking-tight text-[#171717] sm:text-2xl">
+                          <h3 className="mt-1.5 font-display text-xl font-bold leading-[1.08] tracking-tight text-ink sm:text-2xl">
                             {book.title}
                           </h3>
-                          <p className="mt-1 text-sm text-[#171717]/80">
+                          <p className="mt-1 text-sm text-ink/80">
                             {book.author}
                           </p>
                           {(book.genre || book.year) && (
-                            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#66645D]">
+                            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                               {[book.genre, book.year].filter(Boolean).join(" · ")}
                             </p>
                           )}
                           {book.note && (
-                            <p className="mt-2 text-xs leading-relaxed text-[#66645D]">
+                            <p className="mt-2 text-xs leading-relaxed text-muted">
                               {book.note}
                             </p>
                           )}
@@ -591,7 +581,7 @@ export default function CurrentlyWidget() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open link for ${book.title}`}
-                              className="mt-2 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
+                              className="mt-2 inline-block font-mono text-xs text-signal transition-colors hover:text-ink"
                             >
                               Open ↗
                             </a>
@@ -616,15 +606,12 @@ export default function CurrentlyWidget() {
           >
             {isActive && (
               <div className="max-w-2xl animate-[softFadeIn_0.4s_cubic-bezier(0.16,1,0.3,1)_both]">
-                {/* <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D92D27]">
-                  {[item.category, item.badge].filter(Boolean).join(" · ")}
-                </p> */}
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#66645D]">{item.subtitle}</p>
+                <p className="mt-2 text-sm text-muted">{item.subtitle}</p>
                 {item.details && (
-                  <p className="mt-2 text-xs leading-relaxed text-[#66645D]/85">
+                  <p className="mt-2 text-xs leading-relaxed text-muted/85">
                     {item.details}
                   </p>
                 )}
@@ -634,7 +621,7 @@ export default function CurrentlyWidget() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open link for ${item.title}`}
-                    className="mt-3 inline-block font-mono text-xs text-[#D92D27] transition-colors hover:text-[#171717]"
+                    className="mt-3 inline-block font-mono text-xs text-signal transition-colors hover:text-ink"
                   >
                     Github ↗
                   </a>
