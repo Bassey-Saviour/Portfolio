@@ -163,19 +163,21 @@ export default function Experience() {
                       <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-[#66645D]">
                         {item.summary}
                       </p>
-                      <div className="mt-5 grid gap-2 sm:grid-cols-3">
-                        {item.highlights.map((highlight) => (
-                          <div
-                            key={highlight}
-                            className="group/item rounded-xl bg-[#171717]/4.5 p-3 text-xs leading-relaxed text-[#171717]/85 transition-all duration-300 hover:bg-[#171717]/8 hover:-translate-y-0.5"
-                          >
-                            <span className="mr-1 text-[#D92D27] inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
-                              *
-                            </span>
-                            {highlight}
-                          </div>
-                        ))}
-                      </div>
+                      {item.highlights && item.highlights.length > 0 && (
+                        <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                          {item.highlights.map((highlight) => (
+                            <div
+                              key={highlight}
+                              className="group/item rounded-xl bg-[#171717]/4.5 p-3 text-xs leading-relaxed text-[#171717]/85 transition-all duration-300 hover:bg-[#171717]/8 hover:-translate-y-0.5"
+                            >
+                              <span className="mr-1 text-[#D92D27] inline-block transition-transform duration-300 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5">
+                                *
+                              </span>
+                              {highlight}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                       {item.subItems && (
                         <div className="mt-5 space-y-2">
                           {item.subItems.map((sub) => (

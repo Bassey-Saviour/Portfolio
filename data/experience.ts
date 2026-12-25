@@ -11,7 +11,7 @@ export interface ExperienceItem {
   title: string;
   dateRange: string;
   summary: string;
-  highlights: string[];
+  highlights?: string[];
   subItems?: SubItem[];
   status?: string;
   tags?: string[];
@@ -31,6 +31,15 @@ export const experienceData: ExperienceItem[] = [
       "Prepared incident and maintenance reports from infrastructure site visits.",
     ],
     tags: ["Cisco CLI", "PuTTY", "Switch & Router Config", "LAN/WAN Diagnostics", "Data Room Operations", "Server Deployment"],
+  },
+  {
+    id: "excellium",
+    company: "Excellium Business Limited",
+    title: "Software Developer (NYSC)",
+    dateRange: "Dec 2026–present",
+    summary:
+      "Joined the software team for my NYSC service year, building enterprise business applications and internal software tools.",
+    tags: ["Enterprise Software", "Software Development", "ERP / CRM"],
   },
   {
     id: "gdg-babcock",
