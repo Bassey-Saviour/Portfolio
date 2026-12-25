@@ -40,9 +40,9 @@ export const experienceData: ExperienceItem[] = [
     summary:
       "Led design for GDG Babcock, a university-wide developer community. Worked across Orbit, BIV Innovation Summit, Babcock 100, and the chapter's everyday event materials.",
     highlights: [
-      "Led design across flagship initiatives including Orbit, BIV Innovation Summit 2026, and Babcock 100.",
-      "Established community design standards for event branding, presentation decks, and web portals.",
-      "Mentored student designers and coordinated cross-functional creative delivery for campus-wide developer events.",
+      "Directed design for Orbit, BIV Innovation Summit 2026, and Babcock 100.",
+      "Set shared templates and visual guidelines for event branding, slide decks, and web portals.",
+      "Mentored student designers and helped organize design handoffs across campus developer events.",
     ],
     subItems: [
       {
@@ -75,9 +75,9 @@ export const experienceData: ExperienceItem[] = [
     summary:
       "Co-founded EventNav and led day-to-day operations, product direction, feature priorities, and roadmap decisions. The project is paused, but the work built a practical habit of turning ambiguous ideas into decisions a small team could act on.",
     highlights: [
-      "Defined product architecture and core feature scope for MVP, balancing technical feasibility against launch timelines.",
-      "Spearheaded user research and produced Figma interface designs for discovery, ticketing, and interactive venue navigation.",
-      "Managed team operational workflows, maintaining documentation clarity and feature backlog prioritization.",
+      "Scoped the MVP feature set and product structure around what a small team could realistically ship.",
+      "Ran early user research and designed discovery, ticketing, and venue navigation flows in Figma.",
+      "Kept team documentation and the feature backlog organized so everyone knew what was next.",
     ],
     tags: ["Product Strategy", "UI/UX Design", "Figma", "Feature Prioritization", "Operations Management"],
   },
@@ -89,9 +89,9 @@ export const experienceData: ExperienceItem[] = [
     summary:
       "Designed digital and print materials for Imprint Global, including programme flyers, YouTube thumbnails, birthday graphics, and institutional branding.",
     highlights: [
-      "Created graphics for programmes and events across digital and print formats.",
-      "Produced YouTube thumbnails, promotional flyers, and presentation slides.",
-      "Designed and maintained the ministry's visual identity across digital and print platforms.",
+      "Created event and service graphics tailored for both social feeds and print.",
+      "Designed YouTube thumbnails, programme flyers, and Sunday presentation slides.",
+      "Helped keep the ministry's look consistent across its weekly media and print campaigns.",
     ],
     tags: ["Figma", "Canva", "Graphics Design", "Youtube Thumbnails", "Promotional Flyers", "Design Systems"],
   },

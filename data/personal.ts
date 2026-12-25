@@ -70,7 +70,7 @@ export const personalData: PersonalInfo = {
   initials: "SB",
   headline: "I build systems, then make them make sense.",
   subline:
-    "First-Class CS graduate with real infrastructure experience and a track record of shaping technical work — from network operations to product interfaces — into something usable.",
+    "First-Class CS graduate with hands-on infrastructure experience, turning complex network operations and product ideas into interfaces people can actually use.",
   badge: "Available for NYSC / Roles · Lagos",
   location: "Lagos, Nigeria",
   education: {
