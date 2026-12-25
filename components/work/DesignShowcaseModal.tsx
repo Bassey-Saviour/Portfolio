@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { WorkItem, ShowcaseSlide } from "@/data/work";
@@ -33,7 +33,11 @@ export default function DesignShowcaseModal({
         },
       ];
 
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [activeIndex, setActiveIndex] = useState(
     Math.min(Math.max(0, initialIndex), slides.length - 1)
   );
@@ -64,7 +68,6 @@ export default function DesignShowcaseModal({
 
   // Mount & modal-open lifecycle for body & navbar coordination
   useEffect(() => {
-    setMounted(true);
     document.body.classList.add("modal-open");
     document.body.style.overflow = "hidden";
 
@@ -88,7 +91,7 @@ export default function DesignShowcaseModal({
   //   return () => el.removeEventListener("wheel", onWheel);
   // }, [slides.length]);
 
-  const scrollThumbnailIntoView = (idx: number) => {
+  const scrollThumbnailIntoView = useCallback((idx: number) => {
     if (!thumbnailsRef.current) return;
     const thumbButtons = thumbnailsRef.current.querySelectorAll("button");
     if (thumbButtons[idx]) {
@@ -98,23 +101,23 @@ export default function DesignShowcaseModal({
         inline: "center",
       });
     }
-  };
+  }, []);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (canGoPrev) {
       const nextIdx = activeIndex - 1;
       setActiveIndex(nextIdx);
       scrollThumbnailIntoView(nextIdx);
     }
-  };
+  }, [canGoPrev, activeIndex, scrollThumbnailIntoView]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (canGoNext) {
       const nextIdx = activeIndex + 1;
       setActiveIndex(nextIdx);
       scrollThumbnailIntoView(nextIdx);
     }
-  };
+  }, [canGoNext, activeIndex, scrollThumbnailIntoView]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -137,7 +140,7 @@ export default function DesignShowcaseModal({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isZoomed, activeIndex, slides.length, canGoPrev, canGoNext, onClose]);
+  }, [isZoomed, handlePrev, handleNext, onClose]);
 
   if (!mounted) return null;
 

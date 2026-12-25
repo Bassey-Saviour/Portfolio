@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { IconGithub, IconLinkedin, IconCheck } from "../Icons";
 
@@ -28,14 +28,24 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
+  const openPalette = useCallback(() => {
+    setQuery("");
+    setActiveId(null);
+    setIsOpen(true);
+  }, []);
+
+  const closePalette = useCallback(() => {
+    setIsOpen(false);
+    setToastMessage(null);
   }, []);
 
   // Global keyboard shortcuts (Cmd+K, Ctrl+K, Escape) and custom event listener
@@ -43,15 +53,19 @@ export default function CommandPalette() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        if (isOpen) {
+          closePalette();
+        } else {
+          openPalette();
+        }
       } else if (e.key === "Escape" && isOpen) {
         e.preventDefault();
-        setIsOpen(false);
+        closePalette();
       }
     };
 
     const handleCustomOpen = () => {
-      setIsOpen(true);
+      openPalette();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -61,19 +75,16 @@ export default function CommandPalette() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-command-palette", handleCustomOpen);
     };
-  }, [isOpen]);
+  }, [isOpen, openPalette, closePalette]);
 
-  // Handle body scroll locking and autofocus
+  // Handle body scroll locking
   useEffect(() => {
     if (isOpen) {
       document.body.classList.add("modal-open");
       document.body.style.overflow = "hidden";
-      setQuery("");
-      setActiveId(null);
     } else {
       document.body.classList.remove("modal-open");
       document.body.style.overflow = "unset";
-      setToastMessage(null);
     }
 
     return () => {
@@ -82,13 +93,17 @@ export default function CommandPalette() {
     };
   }, [isOpen]);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
-    if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
-    toastTimeoutRef.current = setTimeout(() => {
+  }, []);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = setTimeout(() => {
       setToastMessage(null);
     }, 2400);
-  };
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
 
   const scrollToElement = (id: string) => {
     const el = document.getElementById(id);
@@ -397,7 +412,7 @@ export default function CommandPalette() {
         filteredCommands[0];
 
       if (targetCmd) {
-        targetCmd.perform({ close: () => setIsOpen(false), showToast });
+        targetCmd.perform({ close: closePalette, showToast });
       }
     }
   };
@@ -418,7 +433,7 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Command Palette"
       className="fixed inset-0 z-[100] flex items-start justify-center p-4 sm:p-6 pt-20 sm:pt-28 bg-black/75 backdrop-blur-md pointer-events-auto"
-      onClick={() => setIsOpen(false)}
+      onClick={closePalette}
     >
       {/* Sleek, compact command modal (max-w-[440px]) */}
       <div
@@ -485,7 +500,7 @@ export default function CommandPalette() {
                         data-command-item
                         type="button"
                         onClick={() =>
-                          cmd.perform({ close: () => setIsOpen(false), showToast })
+                          cmd.perform({ close: closePalette, showToast })
                         }
                         onMouseEnter={() => setActiveId(cmd.id)}
                         onMouseLeave={() => setActiveId(null)}

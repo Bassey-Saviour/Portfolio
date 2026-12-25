@@ -38,7 +38,7 @@ export default function About() {
               sectionRef.current.style.opacity = "0";
               const maskValue = "linear-gradient(118deg, #171717 -45%, transparent -10%)";
               sectionRef.current.style.maskImage = maskValue;
-              (sectionRef.current.style as any).webkitMaskImage = maskValue;
+              sectionRef.current.style.setProperty("-webkit-mask-image", maskValue);
               sectionRef.current.style.clipPath = "none";
             } else if (rect.top > endEntryY) {
               // Active Entrance Wipe & Scale-up
@@ -59,7 +59,7 @@ export default function About() {
               sectionRef.current.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, ${translateY.toFixed(1)}px, 0)`;
               sectionRef.current.style.opacity = `${opacity}`;
               sectionRef.current.style.maskImage = maskValue;
-              (sectionRef.current.style as any).webkitMaskImage = maskValue;
+              sectionRef.current.style.setProperty("-webkit-mask-image", maskValue);
               sectionRef.current.style.clipPath = "none";
             } else if (rect.top < 50 && rect.bottom < startExitY) {
               // Active Exit Scale-down & Drift towards next section
@@ -75,14 +75,14 @@ export default function About() {
               sectionRef.current.style.transform = `scale(${exitScale.toFixed(4)}) translate3d(0, ${exitTranslateY.toFixed(1)}px, 0)`;
               sectionRef.current.style.opacity = `${exitOpacity.toFixed(3)}`;
               sectionRef.current.style.maskImage = "none";
-              (sectionRef.current.style as any).webkitMaskImage = "none";
+              sectionRef.current.style.setProperty("-webkit-mask-image", "none");
               sectionRef.current.style.clipPath = "none";
             } else {
               // Active Reading Zone: transform and mask are completely cleared for 100% native sticky scroll
               sectionRef.current.style.transform = "none";
               sectionRef.current.style.opacity = "1";
               sectionRef.current.style.maskImage = "none";
-              (sectionRef.current.style as any).webkitMaskImage = "none";
+              sectionRef.current.style.setProperty("-webkit-mask-image", "none");
               sectionRef.current.style.clipPath = "none";
             }
           }

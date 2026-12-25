@@ -27,7 +27,10 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(0);
 
   const phaseRef = useRef<IntroPhase>("loading");
-  phaseRef.current = phase;
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   const skipIntro = useCallback(() => {
     setPhase("complete");
@@ -42,7 +45,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   // Expose replay function on window for interactive testing and debugging
   useEffect(() => {
     if (typeof window !== "undefined") {
-      (window as any).replayIntro = replayIntro;
+      (window as Window & { replayIntro?: () => void }).replayIntro = replayIntro;
     }
   }, [replayIntro]);
 
@@ -99,10 +102,12 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
     if (prefersReducedMotion) {
       // Fast track for reduced motion
-      setProgress(100);
-      setPhase("complete");
-      document.body.style.overflow = originalOverflow;
-      return;
+      const immediate = requestAnimationFrame(() => {
+        setProgress(100);
+        setPhase("complete");
+        document.body.style.overflow = originalOverflow;
+      });
+      return () => cancelAnimationFrame(immediate);
     }
 
     const tick = (now: number) => {

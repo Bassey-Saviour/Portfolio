@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useIntro } from "@/components/loading/IntroContext";
 
@@ -20,13 +20,16 @@ export default function InteractiveAsterisk() {
   const portalContainerRef = useRef<HTMLDivElement | null>(null);
 
   const { phase } = useIntro();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [isMobileScreen, setIsMobileScreen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isDraggingState, setIsDraggingState] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const checkMobile = () => setIsMobileScreen(window.innerWidth < 768);
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -259,27 +262,8 @@ export default function InteractiveAsterisk() {
     p.lastPointerTime = performance.now();
   }, []);
 
-  const handlePointerUp = useCallback((e: React.PointerEvent) => {
-    const p = physicsRef.current;
-    if (!p.isDragging) return;
-
-    p.isDragging = false;
-    setIsDraggingState(false);
-    p.targetScale = 1.0;
-
-    try {
-      (e.target as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
-
-    if (p.dragDistance < 6) {
-      handleBobAway(e.clientX, e.clientY);
-    }
-  }, []);
-
   // Bob-Away / Click Reaction
-  const handleBobAway = (clickX: number, clickY: number) => {
+  const handleBobAway = useCallback((clickX: number, clickY: number) => {
     const p = physicsRef.current;
     if (!anchorRef.current) return;
 
@@ -305,7 +289,29 @@ export default function InteractiveAsterisk() {
     p.scale = 0.92;
     p.scaleVelocity = 0.12;
     p.targetScale = 1.0;
-  };
+  }, []);
+
+  const handlePointerUp = useCallback(
+    (e: React.PointerEvent) => {
+      const p = physicsRef.current;
+      if (!p.isDragging) return;
+
+      p.isDragging = false;
+      setIsDraggingState(false);
+      p.targetScale = 1.0;
+
+      try {
+        (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+
+      if (p.dragDistance < 6) {
+        handleBobAway(e.clientX, e.clientY);
+      }
+    },
+    [handleBobAway]
+  );
 
   const ARM_LENGTH = 180; // half-bar length from center to tip
   const BAR_THICKNESS = isMobileScreen ? 64 : 36; // chunky brutalist on mobile, original slender on desktop

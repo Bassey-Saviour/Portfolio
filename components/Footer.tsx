@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { personalData } from "@/data/personal";
 import CurrentlyWidget from "./CurrentlyWidget";
 import { useSectionScale } from "@/hooks/useSectionScale";
@@ -54,7 +55,7 @@ export default function Footer() {
 
       <div className="reveal-on-scroll relative z-10 mt-6 flex flex-col gap-8 border-t border-[#171717]/10 pt-6 sm:mt-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <a
+          <Link
             href="/"
             onClick={(e) => {
               if (typeof window !== "undefined") {
@@ -72,7 +73,7 @@ export default function Footer() {
             <span className="text-[#D92D27] inline-block transition-transform duration-300 group-hover:scale-125">
               .
             </span>
-          </a>
+          </Link>
           <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#66645D]">
             Systems, product, and the space where they become useful.
           </p>

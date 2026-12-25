@@ -67,7 +67,23 @@ export default function CursorGrid({
   });
   const wakeRef = useRef<(() => void) | null>(null);
 
-  propsRef.current = {
+  useEffect(() => {
+    propsRef.current = {
+      cellSize,
+      color,
+      radius,
+      falloff,
+      holdTime,
+      fadeDuration,
+      lineWidth,
+      maxOpacity,
+      fillOpacity,
+      gridOpacity,
+      cellRadius,
+      clickPulse,
+      pulseSpeed,
+    };
+  }, [
     cellSize,
     color,
     radius,
@@ -81,7 +97,7 @@ export default function CursorGrid({
     cellRadius,
     clickPulse,
     pulseSpeed,
-  };
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -322,7 +338,6 @@ export default function CursorGrid({
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cellSize]);
 
   // Repaint static layers when visual props change while idle

@@ -1,19 +1,22 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { IconBrandMark, IconDownload, IconCommand } from "./Icons";
 import { openCommandPalette } from "./command/CommandPalette";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
-  const [mounted, setMounted] = useState<boolean>(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-
     const checkModal = () => {
       setIsModalOpen(document.body.classList.contains("modal-open"));
     };
@@ -115,7 +118,7 @@ export default function Navbar() {
     >
       <div className="max-w-5xl lg:max-w-6xl mx-auto px-4 min-[380px]:px-6 sm:px-8 lg:px-12 flex items-center justify-between">
         {/* Brand */}
-        <a
+        <Link
           href="/"
           onClick={handleLogoClick}
           className="group flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
@@ -127,7 +130,7 @@ export default function Navbar() {
               <span className="transition-colors group-hover:text-[#D92D27]">Bassey</span>
             </div>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8 px-3 py-1.5">

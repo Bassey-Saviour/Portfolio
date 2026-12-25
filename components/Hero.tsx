@@ -133,8 +133,10 @@ export default function Hero() {
   // - On "complete": trigger immediately (e.g. returning visitor or skipped intro)
   useEffect(() => {
     if (phase === "loading") {
-      setHasEntered(false);
-      return;
+      const timer = setTimeout(() => {
+        setHasEntered(false);
+      }, 0);
+      return () => clearTimeout(timer);
     }
 
     if (phase === "transitioning") {
